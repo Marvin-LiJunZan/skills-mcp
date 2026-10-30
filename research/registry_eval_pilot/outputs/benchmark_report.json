@@ -1,0 +1,28 @@
+{
+  "suite": "registry_smoke_v0",
+  "scope": "registry integrity checks only; no agent efficacy claims",
+  "passed": 4,
+  "total": 4,
+  "results": [
+    {
+      "id": "registry_schema_present",
+      "passed": true
+    },
+    {
+      "id": "skill_paths_relative",
+      "passed": true
+    },
+    {
+      "id": "skill_ids_unique",
+      "passed": true
+    },
+    {
+      "id": "mcp_paths_relative",
+      "passed": true
+    }
+  ],
+  "registry_counts": {
+    "skills": 463,
+    "mcp_directories": 10
+  }
+}

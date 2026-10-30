@@ -1,0 +1,49 @@
+{
+  "warning": "Synthetic fixture tests — this is not measured agent performance",
+  "group_leakage": {
+    "check": "group_split_nonoverlap",
+    "passed": false,
+    "train_rows": 2,
+    "test_rows": 2,
+    "group_columns": [
+      "MixID"
+    ],
+    "overlap": {
+      "MixID": [
+        "m02"
+      ]
+    }
+  },
+  "numerical_claims": {
+    "check": "numeric_claim_source_consistency",
+    "passed": false,
+    "details": [
+      {
+        "id": "mismatched_rmse",
+        "passed": false,
+        "claimed": 6.8,
+        "reference": 6.08,
+        "source": "metrics.json",
+        "source_key": "test.rmse_mpa",
+        "abs_tolerance": 0.01
+      }
+    ]
+  },
+  "artifact_manifest": {
+    "check": "artifact_manifest",
+    "passed": false,
+    "details": [
+      {
+        "path": "metrics.json",
+        "passed": true,
+        "sha256_actual": "ed7e089908d9c52727db9b32131950f933dccaadb8526234a2762cb53ef7d39f",
+        "digest_checked": false
+      },
+      {
+        "path": "not_created.png",
+        "passed": false,
+        "error": "Artifact not found"
+      }
+    ]
+  }
+}

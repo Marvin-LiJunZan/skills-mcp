@@ -1,0 +1,43 @@
+{
+  "listed_files": 581,
+  "readable_files": 581,
+  "parsed_turns": 8097,
+  "user_segments": 2229,
+  "no_adjacent_assistant": 398,
+  "candidate_events": 266,
+  "duplicate_user_segments": 237,
+  "zero_role_files": 321,
+  "quarantined_candidate_events": 0,
+  "cross_partition_duplicate_turn_hashes": 12,
+  "unique_source_hashes": 581,
+  "unique_user_segments": 1992,
+  "parsed_user": 2229,
+  "parsed_assistant": 5868,
+  "by_type": {
+    "ambiguous_candidate": 123,
+    "explicit_candidate": 143
+  },
+  "by_category": {
+    "figure_manuscript": 49,
+    "other": 93,
+    "execution_verification": 71,
+    "evidence_provenance": 19,
+    "delivery_completeness": 15,
+    "scientific_validity": 15,
+    "data_integrity": 4
+  },
+  "by_partition": {
+    "train": 196,
+    "test": 49,
+    "validation": 21
+  },
+  "limitations": [
+    "Markdown headings can miss nested/raw exported message markers.",
+    "Keyword-selected events are NOT manually confirmed corrections.",
+    "A reported fix is not necessarily executed or verified.",
+    "Text snippets may contain sensitive project data; keep outputs local.",
+    "Chronology cannot be established reliably for all source files.",
+    "Deduplication is exact after whitespace normalisation, not semantic.",
+    "Identical user segments across project partitions are quarantined from candidate outputs."
+  ]
+}

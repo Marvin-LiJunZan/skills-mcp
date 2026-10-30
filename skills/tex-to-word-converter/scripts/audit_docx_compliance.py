@@ -58,6 +58,18 @@ def audit_docx(docx_path, check_apps=True):
     has_subfigure_tables = False
     print(f"[*] Found {total_tables} table(s) to inspect.")
 
+    # Check pageBreakBefore in any table
+    tables_with_pbb = []
+    for t_idx, table in enumerate(doc.tables):
+        tbl_xml = table._tbl.xml
+        if "<w:pageBreakBefore" in tbl_xml:
+            tables_with_pbb.append(t_idx + 1)
+    
+    if tables_with_pbb:
+        issues.append(f"Pagination Disaster: Tables {tables_with_pbb} contain <w:pageBreakBefore/> inside cells! Word will chop rows into standalone pages leaving 80% blank space.")
+    else:
+        passes.append("Pagination Cleanliness: Zero <w:pageBreakBefore/> found inside table cells across all tables.")
+
     for t_idx, table in enumerate(doc.tables):
         tbl_xml = table._tbl.xml
         

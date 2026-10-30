@@ -1,0 +1,11 @@
+figure_id,headline,status,priority,panels,source_or_planned_data,gate
+"F1","real anonymized correction case","DERIVABLE","P0","conversation failure, user correction, executable contract","consented de-identified provenance","permission and privacy review"
+"F2","corpus parse coverage","READY","P0","581 file funnel, 260 parsed vs 321 not, candidate status","outputs/audit.json","parser coverage not recall"
+"F3","human annotation taxonomy","NEEDS_DATA","P0","class taxonomy, annotator agreement, edge cases","independent double annotation","64 queue not gold labels"
+"F4","typed skill grounded pipeline","DERIVABLE","P0","evidence linking, typed skill, validation gates","pilot.py and skill_proposals.json","separate implemented vs planned stages"
+"F5","independent benchmark protocol","DERIVABLE","P0","held-out projects, hidden tests, five baselines","BENCHMARK_SPEC.md","actual benchmark yet to be built"
+"F6","paired benchmark success","NEEDS_DATA","P0","B0-B4 success, paired flips, task-family CI","real controlled agent runs","six smoke tasks are not evidence"
+"F7","causal ablation on corrections","NEEDS_DATA","P1","no correction, no evidence, no verifier, full","paired task logs","identical budgets"
+"F8","cross-project transfer matrix","NEEDS_DATA","P1","train-heldout domains, gains, negative transfer","project-heldout benchmark runs","near-duplicate contamination"
+"F9","audited repair cases","NEEDS_DATA","P1","bug fix, actual artifact, hidden tests, failure trace","agent run artifacts","private text must be anonymized"
+"F10","cost quality frontier","NEEDS_DATA","P2","token cost vs pass, violations, evidence rate","true tool and usage logs","not fake a graph from estimates"

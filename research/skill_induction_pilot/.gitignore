@@ -1,0 +1,9 @@
+# Private archival excerpts. Never publish without explicit permission.
+outputs/private_*.csv
+outputs/*raw*.jsonl
+seed_benchmark/private_gold.json
+seed_benchmark/predictions.json
+__pycache__/
+*.pyc
+.DS_Store
+# Keep public-facing aggregate audit, SVG, and demo synthetic fixtures.

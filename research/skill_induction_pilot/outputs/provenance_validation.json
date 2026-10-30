@@ -1,0 +1,7 @@
+{
+  "train_only_references": true,
+  "broken_reference_count": 0,
+  "unique_reference_count": 45,
+  "skill_scaffolds": 5,
+  "all_skills_require_review": true
+}

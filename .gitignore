@@ -1,36 +1,27 @@
-# Environments & dependencies
-.venv/
-venv/
-env/
-ENV/
-*.env
-node_modules/
-
-# Python cache & build
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.pytest_cache/
-.coverage
-htmlcov/
-build/
-dist/
-*.egg-info/
-
-# Binary & executable tools
-mcp/colmap-4.0.3/bin/
-*.exe
-*.dll
-
-# IDE / OS files
-.DS_Store
-Thumbs.db
-*.tmp
-*.temp
-.vscode/
-.idea/
-
-# Private chats and transcripts
-chats/
-
+﻿
+# Nested repos / environments managed separately (own Gitee/GitHub remotes)
+python/
+latex/
+tools/
+.continue/
+.workbuddy/
+dist_zips/
+# Nested git repos under skills/ (third-party clones)
+skills/academic-figure-skills/
+skills/academic-research-skills-codex/
+skills/anti-defensive-writing-Skill/
+skills/journal-recommender/
+skills/lieflat-less-ai-tone/
+skills/paperjury/
+skills/scientific-agent-skills/
+skills/spark-to-paper-skills/
+# Secrets / large artifacts
+.env
+.env.*
+auth.json
+*.db
+*.sqlite*
+*.pb
+*.log
+skills/vivid-illustration-skill/
+distill/

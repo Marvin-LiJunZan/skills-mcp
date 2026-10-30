@@ -1,0 +1,80 @@
+[
+  {
+    "id": "todo-1",
+    "title": "掌子面分割训练与 paper6 章节内容规划",
+    "desc": "完成新数据集第二轮正式训练，调用 ccc-skills 完善深度学习掌子面检测与岩土分割相关章节。",
+    "project": "深南项目",
+    "priority": "P0",
+    "status": "in_progress",
+    "starred": true,
+    "path": "C:\\JunzanLi_project\\深南项目\\paper\\paper6",
+    "due_date": "2026-10-28",
+    "created_at": "2026-10-25 10:00:00",
+    "tags": ["科研论文", "模型训练", "掌子面"]
+  },
+  {
+    "id": "todo-2",
+    "title": "WorkBuddy 每日双账号自动签到与领积分巡检",
+    "desc": "两个账号 (UIN 330100735038 与 330101336006) 每日自动完成加油站签到、成长任务与开盲盒。",
+    "project": "skills_mcp",
+    "priority": "P1",
+    "status": "in_progress",
+    "starred": true,
+    "path": "C:\\JunzanLi_project\\skills_mcp\\tools\\workbuddy-auto-signin",
+    "due_date": "2026-10-27",
+    "created_at": "2026-10-25 11:30:00",
+    "tags": ["自动化", "WorkBuddy", "定时任务"]
+  },
+  {
+    "id": "todo-3",
+    "title": "WeldVision 软著正式申报材料规范版核验",
+    "desc": "检查软著申请材料的格式与标准截图项，确认官网申报材料无遗漏并生成最终 PDF 送审包。",
+    "project": "WeldVision",
+    "priority": "P1",
+    "status": "todo",
+    "starred": false,
+    "path": "C:\\JunzanLi_project\\WeldVision_V1.4.0_软著老师审核包_20261019",
+    "due_date": "2026-10-29",
+    "created_at": "2026-10-24 16:00:00",
+    "tags": ["软著", "专利", "材料审核"]
+  },
+  {
+    "id": "todo-4",
+    "title": "毕业论文与本构关系开题报告章节完善",
+    "desc": "根据开题文件夹要求整理本构关系文献调研结果与研究技术路线。",
+    "project": "论文与科研",
+    "priority": "P1",
+    "status": "todo",
+    "starred": false,
+    "path": "C:\\JunzanLi_project\\constitutive_relation\\毕业论文\\开题文件夹",
+    "due_date": "2026-10-30",
+    "created_at": "2026-10-24 18:20:00",
+    "tags": ["毕业论文", "开题报告", "本构关系"]
+  },
+  {
+    "id": "todo-5",
+    "title": "多电脑连接器 (DeviceHub) 跨机协同网络连接测试",
+    "desc": "验证两台电脑之间 8787 端口通信、心跳采集与文件同步调度。",
+    "project": "多机与网关",
+    "priority": "P2",
+    "status": "todo",
+    "starred": false,
+    "path": "C:\\JunzanLi_project\\多电脑连接器",
+    "due_date": "2026-11-02",
+    "created_at": "2026-10-24 20:00:00",
+    "tags": ["DeviceHub", "分布式", "局域网"]
+  },
+  {
+    "id": "todo-6",
+    "title": "完成 AI 对话历史全量多工程归档备份",
+    "desc": "全量扫描 43 个历史对话并按 10 个项目分类导出为 Markdown 并更新总览索引。",
+    "project": "skills_mcp",
+    "priority": "P0",
+    "status": "done",
+    "starred": true,
+    "path": "C:\\JunzanLi_project\\skills_mcp\\chats\\Antigravity",
+    "due_date": "2026-10-26",
+    "created_at": "2026-10-26 09:00:00",
+    "tags": ["归档", "AI对话", "已完成"]
+  }
+]

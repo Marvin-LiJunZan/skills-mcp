@@ -1,0 +1,147 @@
+[
+  {
+    "skill_id": "draft_execution_verification",
+    "status": "template_scaffold_not_a_learned_or_validated_skill",
+    "category": "execution_verification",
+    "trigger": "An agent claims a code change, model run, or experiment is complete.",
+    "procedure": [
+      "Preserve the executable command, environment, configuration, and outputs.",
+      "Execute an appropriate test or reproduction check.",
+      "Report pass/fail evidence and distinguish unexecuted code from verified code."
+    ],
+    "acceptance_checks": [
+      "Command exit code and artifact paths recorded.",
+      "Reported metrics can be traced to generated outputs."
+    ],
+    "candidate_evidence_ids": [
+      "ev_00cfe73fd095da20",
+      "ev_1125e94a5620586f",
+      "ev_13c2cb523c0d9ece",
+      "ev_1e5139f1fd256359",
+      "ev_1ef6692224f2ebc5",
+      "ev_1f9080398417d829",
+      "ev_29d0c7e181a097a9",
+      "ev_4750da7585516688",
+      "ev_4a03caa5389bf623",
+      "ev_4c960ca44adff1bb",
+      "ev_548bfd2ebecad40e",
+      "ev_5db8b63ac9629ae0"
+    ],
+    "total_train_candidate_evidence_count": 34,
+    "annotation_required": true,
+    "validation_required": true
+  },
+  {
+    "skill_id": "draft_evidence_provenance",
+    "status": "template_scaffold_not_a_learned_or_validated_skill",
+    "category": "evidence_provenance",
+    "trigger": "An agent writes scientific claims, references, or evidence summaries.",
+    "procedure": [
+      "Resolve each claim to an identifiable source or result artifact.",
+      "Verify citation identity and relevance instead of inventing metadata.",
+      "Retain evidence IDs for each generated claim."
+    ],
+    "acceptance_checks": [
+      "Every bibliographic entry has a verifiable source.",
+      "Unsupported claims explicitly marked."
+    ],
+    "candidate_evidence_ids": [
+      "ev_080ab40b706ee729",
+      "ev_09ecb4374df156ed",
+      "ev_2248298ccbff3645",
+      "ev_367cc8d4519c5f1d",
+      "ev_92c42be686ca3ceb",
+      "ev_a29229acf59b06ea",
+      "ev_be71af32c628ef56",
+      "ev_c9b8b4bdde0d7bf1"
+    ],
+    "total_train_candidate_evidence_count": 8,
+    "annotation_required": true,
+    "validation_required": true
+  },
+  {
+    "skill_id": "draft_scientific_validity",
+    "status": "template_scaffold_not_a_learned_or_validated_skill",
+    "category": "scientific_validity",
+    "trigger": "A scientific or engineering model is proposed or modified.",
+    "procedure": [
+      "List the relevant physical/numerical invariants and expected units.",
+      "Run checks on representative and failure cases.",
+      "Separate numerical fit from physical validity."
+    ],
+    "acceptance_checks": [
+      "Relevant invariant checks executed with documented tolerances.",
+      "Reported scientific conclusion supported by validation."
+    ],
+    "candidate_evidence_ids": [
+      "ev_2f633629d8f15b10",
+      "ev_760ba203693e27fd",
+      "ev_a24c37c5c0852f74",
+      "ev_d8cdb73da639b866",
+      "ev_fbaf8d297b5433ce",
+      "ev_fccf9e372746c2a7"
+    ],
+    "total_train_candidate_evidence_count": 6,
+    "annotation_required": true,
+    "validation_required": true
+  },
+  {
+    "skill_id": "draft_figure_manuscript",
+    "status": "template_scaffold_not_a_learned_or_validated_skill",
+    "category": "figure_manuscript",
+    "trigger": "Computational results are incorporated into scientific figures or a manuscript.",
+    "procedure": [
+      "Freeze a canonical numerical result set.",
+      "Generate charts and tables directly from recorded outputs.",
+      "Check captions, units, labels, and text-result consistency."
+    ],
+    "acceptance_checks": [
+      "Numerical table entries match stored computations.",
+      "Figure files and plotted quantities can be regenerated."
+    ],
+    "candidate_evidence_ids": [
+      "ev_0edb6e02394d1202",
+      "ev_1f88bac9fc42a70f",
+      "ev_22984194d35765df",
+      "ev_325886ad57370ec2",
+      "ev_391afe75c0bbc76d",
+      "ev_415f7b2608bf34f0",
+      "ev_4c12329955f38d23",
+      "ev_4eabb3db05122dc5",
+      "ev_5430de6c271dba64",
+      "ev_6f5cf2e9a63ed95b",
+      "ev_7c819fbc366e8e52",
+      "ev_a673ab696a5fe0f5"
+    ],
+    "total_train_candidate_evidence_count": 19,
+    "annotation_required": true,
+    "validation_required": true
+  },
+  {
+    "skill_id": "draft_delivery_completeness",
+    "status": "template_scaffold_not_a_learned_or_validated_skill",
+    "category": "delivery_completeness",
+    "trigger": "An agent announces final delivery of a multi-artifact research task.",
+    "procedure": [
+      "Enumerate requested deliverables and required validations.",
+      "Verify that every file exists and necessary checks were run.",
+      "Report incomplete steps rather than claiming full completion."
+    ],
+    "acceptance_checks": [
+      "All requested deliverables accounted for.",
+      "Unverified steps and limitations explicitly disclosed."
+    ],
+    "candidate_evidence_ids": [
+      "ev_23f8685dde2df0dd",
+      "ev_614b458a42550930",
+      "ev_84a56734d1635b91",
+      "ev_91e6e0cf60838cda",
+      "ev_94614cec2aed65f3",
+      "ev_ae635fdf42e52345",
+      "ev_dd17606fc13d114b"
+    ],
+    "total_train_candidate_evidence_count": 7,
+    "annotation_required": true,
+    "validation_required": true
+  }
+]

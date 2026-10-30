@@ -1,6 +1,6 @@
 ---
 name: ccc-ui
-description: Design, redesign, and review high-quality interfaces for building and structural digital-twin applications. Use for dashboards, monitoring consoles, sensor telemetry, 3D model views, alarms, and desktop delivery. Default desktop shell is Electron; default test build is a portable, no-install package.
+description: Design, redesign, and review high-quality interfaces for building and structural digital-twin applications. Use for dashboards, monitoring consoles, sensor telemetry, 3D model views, alarms, desktop delivery, and AI-native semantic control (Command Bus, Control Tree snapshot, MCP integration). Default desktop shell is Electron; default test build is a portable, no-install package.
 ---
 
 # CCC-UI
@@ -109,6 +109,23 @@ Engineering panels must adapt to the user's working task without hiding health o
 - Splitters are keyboard accessible: focusable, named with the regions they resize, and adjustable with arrow keys plus a larger step with `Shift`. Do not make drag the only way to resize.
 - Respect responsive breakpoints: when columns stack on a narrow window, hide or disable horizontal splitters and use the natural vertical layout. Do not allow resizing to obscure critical alarms or connection status.
 - Verify resize behavior at default, minimum, maximum, narrow-window, maximized, keyboard-focus, and reduced-motion states.
+
+## AI-native semantic control and command bus standard
+
+Desktop software surfaces must be designed for both human operators and AI agents (internal assistants or external agents like Claude/Cursor) to control without brittle coordinate clicking or token-heavy vision pipelines.
+
+- **Command Bus over direct event callbacks**:
+  - Decouple all user-triggerable operations (importing files, switching views, modifying parameters, triggering pipelines, exporting reports) from raw DOM event handlers.
+  - Route every action through a centralized command dispatcher: `executeCommand(commandId, args)`.
+  - Maintain a manifest of registered commands with typed JSON schemas so AI tools can introspect and execute capabilities deterministically.
+- **Semantic Control Tree snapshot**:
+  - Expose a lightweight `getControlTree()` snapshot method that returns structured state: active view ID, project context, and interactive control states (control IDs, current values, enabled/disabled status, and bound command IDs).
+  - Never require the AI agent to parse raw screenshots or pixel coordinates when a 1KB semantic JSON snapshot yields 100% accurate, sub-10ms comprehension.
+- **Unified configuration schema**:
+  - Store workspace defaults, engine limits, telemetry ports, and AI model configurations in a root config file (e.g. `app.config.json` or `mlstudio.config.json`) backed by a strict JSON Schema.
+- **MCP protocol integration**:
+  - Provide a local stdio/WebSocket MCP (Model Context Protocol) bridge exposing `get_ui_control_tree` and `execute_ui_command` as native MCP tools, allowing standard AI coding assistants to operate the desktop surface plug-and-play.
+- See detailed architectural reference at `skills/software-design-workflow/references/ai-native-architecture.md`.
 
 ## Delivery convention
 
