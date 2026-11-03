@@ -224,11 +224,14 @@ class WoSClarivateFetcher:
                     for doc in hits:
                         title = doc.get("title", "")
                         authors = [a.get("displayName", "") for a in doc.get("names", {}).get("authors", [])]
-                        pub = doc.get("publication", {})
-                        year = pub.get("year")
+                        # WoS Starter API v1 returns bibliographic fields under
+                        # "source" and "identifiers" (not "publication"/"links.doi").
+                        pub = doc.get("publication") or doc.get("source") or {}
+                        year = pub.get("year") or pub.get("publishYear")
                         journal = pub.get("sourceTitle", "")
-                        doi = doc.get("links", {}).get("doi", "")
-                        abstract = doc.get("abstract", "")
+                        identifiers = doc.get("identifiers") or {}
+                        doi = identifiers.get("doi", "") or doc.get("links", {}).get("doi", "")
+                        abstract = doc.get("abstract", "") or doc.get("abstracts", "")
                         cites = 0
                         if doc.get("citations"):
                             cites = doc["citations"][0].get("count", 0)
