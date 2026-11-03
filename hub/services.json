@@ -94,6 +94,17 @@
     "open_dir": "tools/workbuddy-auto-signin"
   },
   {
+    "id": "doubao_signin",
+    "name": "豆包 (Doubao) 多账号自动领算力",
+    "category": "微信与AI协作",
+    "icon": "🥟",
+    "desc": "全自动轮询豆包个人账号，每日自动领取 +200 算力额度 (周一翻倍+400)，连续签到30天最高可获 8800 算力。",
+    "is_service": false,
+    "cwd": "tools/doubao-auto-signin",
+    "command": ["python/miniconda3/python.exe", "tools/doubao-auto-signin/multi_signin.py", "auto"],
+    "open_dir": "tools/doubao-auto-signin"
+  },
+  {
     "id": "res_downloader",
     "name": "视频号与媒体下载助手 (res-downloader)",
     "category": "微信与AI协作",
@@ -105,6 +116,18 @@
     "cwd": "tools/res-downloader",
     "command": ["tools/res-downloader/res-downloader.exe"],
     "open_dir": "tools/res-downloader"
+  },
+  {
+    "id": "scholar_studio",
+    "name": "Scholar Studio 全功能科研版 VS Code",
+    "category": "学术与文献工具",
+    "icon": "🎓",
+    "desc": "集文献检索(WoS/OpenAlex)、中科院分区显示、右键PDF双语翻译(8317网关+PDF2zh)、MinerU深度OCR、阅读进度看板与Office(Word/LaTeX)互转于一体的科研IDE。",
+    "is_service": false,
+    "is_gui": true,
+    "cwd": "tools/vscode-scholar-studio",
+    "command": ["python/miniconda3/python.exe", "tools/vscode-scholar-studio/install_and_launch.py", "--launch"],
+    "open_dir": "tools/vscode-scholar-studio"
   },
   {
     "id": "pdf2zh",

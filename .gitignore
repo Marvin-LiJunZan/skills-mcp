@@ -25,3 +25,16 @@ auth.json
 *.log
 skills/vivid-illustration-skill/
 distill/
+
+# Local exports, runtime caches and private configuration
+__pycache__/
+*.py[cod]
+*.bak_*
+/chat/
+/downloads/
+/.vscode/
+/skills/Light-skills/
+/skills/agent-mail-delivery/config.json
+
+# Local exporter contains private project names and paths
+/skills/export-ai-conversations/scripts/export_project_chat.py

@@ -1,0 +1,10 @@
+{
+  "smtp": {
+    "host": "smtp.qq.com",
+    "port": 465,
+    "user": "你的QQ号@qq.com",
+    "pass": "你的QQ邮箱授权码（非登录密码）",
+    "use_ssl": true,
+    "use_tls": false
+  }
+}

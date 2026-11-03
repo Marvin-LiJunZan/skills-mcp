@@ -1,4 +1,4 @@
-"""Export local AI assistant records to Markdown without network access."""
+"""Export local AI assistant records to Markdown with incremental updates and credential redaction."""
 
 from __future__ import annotations
 
@@ -8,6 +8,8 @@ import json
 import os
 import re
 import sqlite3
+import subprocess
+import sys
 import urllib.parse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -18,7 +20,7 @@ REPO_ROOT = SKILL_DIR.parent.parent
 USER_HOME = Path.home()
 
 
-def configured_path(name, default):
+def configured_path(name: str, default: Path) -> Path:
     value = os.environ.get(name)
     return Path(value).expanduser() if value else default
 
@@ -31,6 +33,8 @@ RE_CREDENTIALS = [
     (re.compile(r"sk-[a-zA-Z0-9_\-]{20,}"), "[已隐藏API_KEY]"),
     (re.compile(r"ghp_[a-zA-Z0-9]{36}"), "[已隐藏GITHUB_TOKEN]"),
     (re.compile(r"gho_[a-zA-Z0-9]{36}"), "[已隐藏GITHUB_TOKEN]"),
+    (re.compile(r"Bearer\s+[a-zA-Z0-9_\-\.]{25,}", re.IGNORECASE), "Bearer [已隐藏TOKEN]"),
+    (re.compile(r"AKIA[0-9A-Z]{16}"), "[已隐藏AWS_KEY]"),
     (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----"), "[已隐藏私钥]"),
 ]
 
@@ -56,9 +60,16 @@ def local_time(value):
         return "未知时间", datetime.min.replace(tzinfo=TZ)
     try:
         if isinstance(value, (int, float)):
-            dt = datetime.fromtimestamp(value, tz=timezone.utc).astimezone(TZ)
+            num = float(value)
+            if num > 1e16:
+                num = num / 1e9
+            elif num > 1e11:
+                num = num / 1e3
+            dt = datetime.fromtimestamp(num, tz=timezone.utc).astimezone(TZ)
             return dt.strftime("%Y-%m-%d %H:%M:%S"), dt
-        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        s_val = str(value).replace("Z", "+00:00")
+        s_val = re.sub(r"(\.\d{6})\d+", r"\1", s_val)
+        dt = datetime.fromisoformat(s_val)
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
         dt = dt.astimezone(TZ)
@@ -67,23 +78,24 @@ def local_time(value):
         return str(value), datetime.min.replace(tzinfo=TZ)
 
 
-def clean_title(value, fallback):
+def clean_title(value, fallback: str) -> str:
     value = re.sub(r"<[^>]+>", " ", text(value))
     value = re.sub(r"[\\/:*?\"<>|\r\n\t#*`]+", " ", value)
     value = re.sub(r"\s+", " ", value).strip(" ._")
     return (value[:50] or fallback)
 
 
-def filename(value):
+def filename(value: str) -> str:
     return re.sub(r"[\\/:*?\"<>|\r\n]+", "_", value).strip(" .")[:80]
 
 
-def read_jsonl(path):
+def read_jsonl(path: Path):
     rows = []
     try:
         with path.open("r", encoding="utf-8", errors="ignore") as handle:
             for line in handle:
-                if not line.strip():
+                line = line.strip()
+                if not line:
                     continue
                 try:
                     rows.append(json.loads(line))
@@ -94,7 +106,7 @@ def read_jsonl(path):
     return rows
 
 
-def md_header(app, title, record_id, created, extra=None):
+def md_header(app: str, title: str, record_id: str, created: str, extra: dict | None = None) -> list[str]:
     lines = [
         f"# [{app}] 对话记录: {title}",
         "",
@@ -107,18 +119,124 @@ def md_header(app, title, record_id, created, extra=None):
     return lines + ["", "---", ""]
 
 
-def export_antigravity(output):
+class IncrementalArchive:
+    """Manages incremental file writes, deduplication, and stats tracking."""
+
+    def __init__(self, output_dir: Path):
+        self.output_dir = output_dir
+        self.existing_by_id: dict[tuple[str, str], Path] = {}
+        self.stats: dict[str, dict[str, int]] = {
+            "Antigravity": {"total": 0, "new": 0, "updated": 0, "unchanged": 0},
+            "Codex": {"total": 0, "new": 0, "updated": 0, "unchanged": 0},
+            "Cursor": {"total": 0, "new": 0, "updated": 0, "unchanged": 0},
+            "WorkBuddy": {"total": 0, "new": 0, "updated": 0, "unchanged": 0},
+            "DeepSeek": {"total": 0, "new": 0, "updated": 0, "unchanged": 0},
+        }
+        self._scan_existing()
+
+    def _scan_existing(self):
+        bt = chr(96)
+        pattern = re.compile(r"-\s+\*\*[^*]*ID[^*]*\*\*[:：]\s*" + bt + r"?([a-zA-Z0-9_\-]+)" + bt + r"?")
+        for p in self.output_dir.glob("*.md"):
+            if p.name in {
+                "AI_ARCHIVE_INDEX.md",
+                "README.md",
+                "Latex compilation recommendations.md",
+                "Project pull request.md",
+                "Thesis framework review.md",
+                "TODO_待办工作清单_2026-10-26.md",
+            }:
+                continue
+            prefix = p.name.split("_")[0]
+            if prefix not in self.stats:
+                continue
+            try:
+                head = p.read_text(encoding="utf-8-sig", errors="ignore")[:1000]
+                m = pattern.search(head)
+                if m:
+                    cid = m.group(1).strip()
+                    self.existing_by_id[(prefix, cid)] = p
+                    if (prefix, cid[:8]) not in self.existing_by_id:
+                        self.existing_by_id[(prefix, cid[:8])] = p
+                    if (prefix, cid[-8:]) not in self.existing_by_id:
+                        self.existing_by_id[(prefix, cid[-8:])] = p
+                else:
+                    parts = p.name.rsplit("_", 1)
+                    if len(parts) == 2 and parts[1].endswith(".md"):
+                        sid = parts[1][:-3]
+                        if (prefix, sid) not in self.existing_by_id:
+                            self.existing_by_id[(prefix, sid)] = p
+            except Exception:
+                pass
+
+    def save(self, app: str, record_id: str, target_filename: str, new_content: str) -> str:
+        self.stats[app]["total"] += 1
+        target_path = self.output_dir / target_filename
+        normalized_new = new_content.replace("\r\n", "\n").replace("\r", "\n").strip() + "\n"
+
+        old_path = self.existing_by_id.get((app, record_id))
+        if not old_path and len(record_id) >= 8:
+            old_path = self.existing_by_id.get((app, record_id[-8:])) or self.existing_by_id.get((app, record_id[:8]))
+
+        if old_path and old_path.exists():
+            try:
+                old_content = old_path.read_text(encoding="utf-8-sig", errors="ignore").replace("\r\n", "\n").replace("\r", "\n").strip() + "\n"
+            except Exception:
+                old_content = ""
+
+            if old_path.resolve() == target_path.resolve() and old_content == normalized_new:
+                self.stats[app]["unchanged"] += 1
+                return "unchanged"
+
+            # If filename or location changed, unlink stale file
+            if old_path.resolve() != target_path.resolve():
+                try:
+                    old_path.unlink()
+                except OSError:
+                    pass
+
+            target_path.write_text(normalized_new, encoding="utf-8", newline="\n")
+            self.existing_by_id[(app, record_id)] = target_path
+            self.existing_by_id[(app, record_id[:8])] = target_path
+            self.stats[app]["updated"] += 1
+            return "updated"
+        else:
+            if target_path.exists():
+                try:
+                    old_content = target_path.read_text(encoding="utf-8-sig", errors="ignore").replace("\r\n", "\n").replace("\r", "\n").strip() + "\n"
+                except Exception:
+                    old_content = ""
+                if old_content == normalized_new:
+                    self.stats[app]["unchanged"] += 1
+                    return "unchanged"
+                else:
+                    target_path.write_text(normalized_new, encoding="utf-8", newline="\n")
+                    self.existing_by_id[(app, record_id)] = target_path
+                    self.existing_by_id[(app, record_id[:8])] = target_path
+                    self.stats[app]["updated"] += 1
+                    return "updated"
+
+            # Brand new conversation
+            target_path.write_text(normalized_new, encoding="utf-8", newline="\n")
+            self.existing_by_id[(app, record_id)] = target_path
+            self.existing_by_id[(app, record_id[:8])] = target_path
+            self.stats[app]["new"] += 1
+            return "new"
+
+
+def export_antigravity(archive: IncrementalArchive):
     """Export Antigravity conversations from brain transcripts and historical summaries DB."""
     base = configured_path(
         "ANTIGRAVITY_BRAIN_DIR",
         USER_HOME / ".gemini" / "antigravity" / "brain",
     )
-    count = 0
     exported_ids = set()
 
     # 1. Live brain transcripts
     if base.exists():
-        for conv in base.iterdir():
+        for conv in sorted(base.iterdir()):
+            if not conv.is_dir() or conv.name.startswith("."):
+                continue
             logs = conv / ".system_generated" / "logs"
             full, short = logs / "transcript_full.jsonl", logs / "transcript.jsonl"
             source = full if full.is_file() and full.stat().st_size else short
@@ -141,8 +259,8 @@ def export_antigravity(output):
                 elif kind in {"RUN_COMMAND", "VIEW_FILE", "GREP_SEARCH", "LIST_DIRECTORY", "CODE_ACTION", "SEARCH_WEB", "READ_URL_CONTENT"}:
                     clipped = content[:MAX_TOOL_OUTPUT]
                     lines += [f"<details><summary>🔧 工具执行结果: {kind}</summary>", "", "```text", clipped, "```", "</details>", ""]
-            (output / f"Antigravity_{created_dt.strftime('%Y-%m-%d_%H%M%S')}_{filename(title)}_{conv.name[:8]}.md").write_text("\n".join(lines), encoding="utf-8")
-            count += 1
+            target_name = f"Antigravity_{created_dt.strftime('%Y-%m-%d_%H%M%S')}_{filename(title)}_{conv.name[:8]}.md"
+            archive.save("Antigravity", conv.name, target_name, "\n".join(lines))
             exported_ids.add(conv.name)
 
     # 2. Historical sessions from conversation_summaries.db
@@ -181,16 +299,14 @@ def export_antigravity(output):
                         lines += [f"## 👤 用户提问 (片段 #{idx})", "", ub, "", "---", ""]
                     if ab:
                         lines += [f"## 🤖 助手回答 (片段 #{idx})", "", ab, "", "---", ""]
-                (output / f"Antigravity_{created_dt.strftime('%Y-%m-%d_%H%M%S')}_{filename(title)}_{cid[:8]}.md").write_text("\n".join(lines), encoding="utf-8")
-                count += 1
+                target_name = f"Antigravity_{created_dt.strftime('%Y-%m-%d_%H%M%S')}_{filename(title)}_{cid[:8]}.md"
+                archive.save("Antigravity", cid, target_name, "\n".join(lines))
                 exported_ids.add(cid)
         except Exception:
             pass
 
-    return count
 
-
-def export_codex(output):
+def export_codex(archive: IncrementalArchive):
     """Export Codex sessions from local jsonl rollouts."""
     codex_home = configured_path("CODEX_HOME", USER_HOME / ".codex")
     roots = [codex_home / "sessions", codex_home / "archived_sessions"]
@@ -199,13 +315,12 @@ def export_codex(output):
     for row in read_jsonl(index) if index.is_file() else []:
         if row.get("id"):
             titles[row["id"]] = row.get("thread_name", "")
-    count = 0
     paths = {p for root in roots if root.exists() for p in root.rglob("*.jsonl")}
-    for path in paths:
+    for path in sorted(paths):
         rows = read_jsonl(path)
         meta = next((r for r in rows if r.get("type") == "session_meta"), {})
         payload = meta.get("payload", {}) if isinstance(meta.get("payload", {}), dict) else {}
-        sid = payload.get("id") or path.stem
+        sid = str(payload.get("id") or path.stem)
         created, created_dt = local_time(payload.get("created_at") or meta.get("timestamp"))
         title = payload.get("thread_name") or titles.get(sid) or ""
         dialogue = []
@@ -226,7 +341,8 @@ def export_codex(output):
                 dialogue.append((kind, stamp, text(p.get("arguments") or p.get("output") or p.get("summary", ""))))
         if not dialogue:
             continue
-        title = clean_title(title, f"Codex会话_{str(sid)[:8]}")
+        short_id = sid[-8:] if len(sid) >= 8 else sid
+        title = clean_title(title, f"Codex会话_{short_id}")
         lines = md_header("Codex", title, sid, created, {"消息数": len(dialogue), "工作区路径": payload.get("cwd", "")})
         for role, stamp, body in dialogue:
             if role == "user":
@@ -235,12 +351,11 @@ def export_codex(output):
                 lines += [f"## 🤖 Codex 回答 ({stamp})", "", body, "", "---", ""]
             else:
                 lines += [f"<details><summary>🔧 {role}</summary>", "", "```text", body[:MAX_TOOL_OUTPUT], "```", "</details>", ""]
-        (output / f"Codex_{created_dt.strftime('%Y-%m-%d_%H%M%S')}_{filename(title)}_{str(sid)[:8]}.md").write_text("\n".join(lines), encoding="utf-8")
-        count += 1
-    return count
+        target_name = f"Codex_{created_dt.strftime('%Y-%m-%d_%H%M%S')}_{filename(title)}_{short_id}.md"
+        archive.save("Codex", sid, target_name, "\n".join(lines))
 
 
-def export_deepseek(output):
+def export_deepseek(archive: IncrementalArchive):
     """Export DeepSeek conversations from json backups if available."""
     chat_roots = []
     configured_root = os.environ.get("DEEPSEEK_DATA_DIR")
@@ -257,14 +372,13 @@ def export_deepseek(output):
         candidates.extend([root / "conversations.json", *root.glob("deepseek_data-*/conversations.json")])
     source = next((p for p in candidates if p.is_file()), None)
     if not source:
-        return 0
+        return
     try:
         data = json.loads(source.read_text(encoding="utf-8"))
     except Exception:
-        return 0
+        return
     if not isinstance(data, list):
-        return 0
-    count = 0
+        return
     for conv in data:
         cid = str(conv.get("id") or conv.get("conversation_id") or "unknown")
         title = clean_title(conv.get("title") or conv.get("name"), f"DeepSeek会话_{cid[:8]}")
@@ -281,14 +395,12 @@ def export_deepseek(output):
             stamp, _ = local_time(msg.get("created_at") or msg.get("inserted_at"))
             label = "用户提问" if role in {"user", "human"} else "DeepSeek 回答"
             lines += [f"## {'👤' if role in {'user', 'human'} else '🤖'} {label} ({stamp})", "", text(body), "", "---", ""]
-        (output / f"DeepSeek_{created_dt.strftime('%Y-%m-%d_%H%M%S')}_{filename(title)}_{cid[:8]}.md").write_text("\n".join(lines), encoding="utf-8")
-        count += 1
-    return count
+        target_name = f"DeepSeek_{created_dt.strftime('%Y-%m-%d_%H%M%S')}_{filename(title)}_{cid[:8]}.md"
+        archive.save("DeepSeek", cid, target_name, "\n".join(lines))
 
 
-def export_workbuddy(output):
+def export_workbuddy(archive: IncrementalArchive):
     """Export WorkBuddy sessions from ~/.workbuddy/workbuddy.db or Roaming vscdb."""
-    count = 0
     exported_ids = set()
 
     # 1. ~/.workbuddy/workbuddy.db
@@ -311,8 +423,8 @@ def export_workbuddy(output):
                     "状态": status,
                 })
                 lines += ["## 👤 用户任务主题 / 提示词", "", text(display_title), ""]
-                (output / f"WorkBuddy_{created_dt.strftime('%Y-%m-%d_%H%M%S')}_{filename(title)}_{cid[:8]}.md").write_text("\n".join(lines), encoding="utf-8")
-                count += 1
+                target_name = f"WorkBuddy_{created_dt.strftime('%Y-%m-%d_%H%M%S')}_{filename(title)}_{cid[:8]}.md"
+                archive.save("WorkBuddy", cid, target_name, "\n".join(lines))
                 exported_ids.add(cid)
         except Exception:
             pass
@@ -341,25 +453,22 @@ def export_workbuddy(output):
                 created, created_dt = local_time((item.get("createdAt") or 0) / 1000 if item.get("createdAt") else "")
                 lines = md_header("WorkBuddy", title, cid, created, {"状态": item.get("status", "")})
                 lines += ["## 👤 用户任务主题 / 提示词", "", text(title), ""]
-                (output / f"WorkBuddy_{created_dt.strftime('%Y-%m-%d_%H%M%S')}_{filename(title)}_{cid[:8]}.md").write_text("\n".join(lines), encoding="utf-8")
-                count += 1
+                target_name = f"WorkBuddy_{created_dt.strftime('%Y-%m-%d_%H%M%S')}_{filename(title)}_{cid[:8]}.md"
+                archive.save("WorkBuddy", cid, target_name, "\n".join(lines))
                 exported_ids.add(cid)
         except Exception:
             pass
 
-    return count
 
-
-def export_cursor(output):
+def export_cursor(archive: IncrementalArchive):
     """Export Cursor sessions from ~/.cursor/projects agent transcripts and workspaceStorage prompts."""
-    count = 0
     exported_ids = set()
 
     # 1. Projects agent-transcripts
     cursor_projects = configured_path("CURSOR_PROJECTS_DIR", USER_HOME / ".cursor" / "projects")
     if cursor_projects.exists():
         paths = list(cursor_projects.glob("*/agent-transcripts/*/*.jsonl")) + list(cursor_projects.glob("*/agent-transcripts/*/subagents/*.jsonl"))
-        for path in paths:
+        for path in sorted(paths):
             rows = read_jsonl(path)
             if not rows:
                 continue
@@ -409,8 +518,8 @@ def export_cursor(output):
                     lines += ["## 👤 用户提问", "", body, "", "---", ""]
                 else:
                     lines += ["## 🤖 Cursor 回答", "", body, "", "---", ""]
-            (output / f"Cursor_{mtime.strftime('%Y-%m-%d_%H%M%S')}_{filename(title)}_{sid[:8]}.md").write_text("\n".join(lines), encoding="utf-8")
-            count += 1
+            target_name = f"Cursor_{mtime.strftime('%Y-%m-%d_%H%M%S')}_{filename(title)}_{sid[:8]}.md"
+            archive.save("Cursor", sid, target_name, "\n".join(lines))
             exported_ids.add(sid)
 
     # 2. WorkspaceStorage prompts fallback
@@ -419,7 +528,7 @@ def export_cursor(output):
         APPDATA / "Cursor" / "User" / "workspaceStorage",
     )
     if base.exists():
-        for ws in base.iterdir():
+        for ws in sorted(base.iterdir()):
             db = ws / "state.vscdb"
             if not db.is_file():
                 continue
@@ -437,39 +546,81 @@ def export_cursor(output):
             for i, prompt in enumerate(prompts, 1):
                 body = prompt.get("text", "") if isinstance(prompt, dict) else text(prompt)
                 lines += [f"### 💬 历史提问 #{i}", "", body, "", "---", ""]
-            (output / f"Cursor_工作区_{filename(title)}_{ws.name[:8]}.md").write_text("\n".join(lines), encoding="utf-8")
-            count += 1
+            target_name = f"Cursor_工作区_{filename(title)}_{ws.name[:8]}.md"
+            archive.save("Cursor", ws.name, target_name, "\n".join(lines))
             exported_ids.add(ws.name)
-
-    return count
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Export local AI assistant conversations to Markdown")
+    parser = argparse.ArgumentParser(description="Export local AI assistant conversations to Markdown with incremental updates")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--no-project-sync", action="store_true", help="Skip synchronizing Antigravity project categorized chats")
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
-    counts = {
-        "Antigravity": export_antigravity(output),
-        "Codex": export_codex(output),
-        "Cursor": export_cursor(output),
-        "WorkBuddy": export_workbuddy(output),
-        "DeepSeek": export_deepseek(output),
-    }
-    total = sum(counts.values())
-    index = [
+
+    archive = IncrementalArchive(output)
+
+    export_antigravity(archive)
+    export_codex(archive)
+    export_cursor(archive)
+    export_workbuddy(archive)
+    export_deepseek(archive)
+
+    # Synchronize project-categorized Antigravity archive if tools/export_all_chats.py exists
+    project_script = REPO_ROOT / "tools" / "export_all_chats.py"
+    if project_script.is_file() and not args.no_project_sync:
+        try:
+            env = os.environ.copy()
+            env["NO_OPEN"] = "1"
+            subprocess.run([sys.executable, str(project_script), "--no-open"], env=env, check=False)
+        except Exception as e:
+            print(f"[!] 同步项目分类索引提示: {e}", file=sys.stderr)
+
+    # Synchronize project-specific chat folders across all projects
+    project_chat_script = REPO_ROOT / "tools" / "export_project_chat.py"
+    if not project_chat_script.is_file():
+        project_chat_script = SKILL_DIR / "scripts" / "export_project_chat.py"
+    if project_chat_script.is_file() and not args.no_project_sync:
+        try:
+            env = os.environ.copy()
+            env["NO_OPEN"] = "1"
+            subprocess.run([sys.executable, str(project_chat_script), "--all", "--no-open"], env=env, check=False)
+        except Exception as e:
+            print(f"[!] 同步项目独立chat目录提示: {e}", file=sys.stderr)
+
+    # Build AI_ARCHIVE_INDEX.md
+    stats = archive.stats
+    total_all = sum(s["total"] for s in stats.values())
+    new_all = sum(s["new"] for s in stats.values())
+    updated_all = sum(s["updated"] for s in stats.values())
+    unchanged_all = sum(s["unchanged"] for s in stats.values())
+
+    index_lines = [
         "# AI 对话与 Prompt 历史归档全集",
         "",
         f"- **更新时间 (UTC+8)**: {datetime.now(TZ):%Y-%m-%d %H:%M:%S}",
-        f"- **总归档数**: {total}",
+        f"- **总会话数**: {total_all}",
+        f"- **增量变动统计**: 🆕 新增 `{new_all}` 篇 | 📝 更新 `{updated_all}` 篇 | ⚡ 未变跳过 `{unchanged_all}` 篇",
         "",
-        "| 应用 | 导出数量 |",
-        "|---|---:|",
+        "| 应用 / 平台 | 归档总数 | 🆕 新增 | 📝 更新 | ⚡ 未变跳过 |",
+        "|---|---:|---:|---:|---:|",
     ]
-    index += [f"| {app} | {n} |" for app, n in counts.items()]
+    for app, s in stats.items():
+        index_lines.append(f"| {app} | {s['total']} | {s['new']} | {s['updated']} | {s['unchanged']} |")
 
-    # Protect existing project catalog README.md in chats/
+    index_lines += [
+        "",
+        "---",
+        "",
+        "### 📂 目录结构与项目索引导航",
+        "",
+        "- **统一全量平铺归档**: 根目录下所有 `Antigravity_*.md`, `Codex_*.md`, `WorkBuddy_*.md`, `Cursor_*.md`",
+        "- **Antigravity 按项目分类索引**: 详见 [Antigravity/总览](Antigravity/_总览.md) 及各子工程 `_索引.md`",
+        "- **其他工具分类**: 详见 `Codex/`, `Cursor/`, `WorkBuddy/` 对应工程子目录",
+        "",
+    ]
+
     readme_path = output / "README.md"
     is_project_catalog = False
     if readme_path.exists():
@@ -485,8 +636,18 @@ def main():
     else:
         index_path = readme_path
 
-    index_path.write_text("\n".join(index) + "\n", encoding="utf-8")
-    print(json.dumps({"output": str(output), "total": total, "counts": counts, "index": str(index_path)}, ensure_ascii=False))
+    index_path.write_text("\n".join(index_lines) + "\n", encoding="utf-8")
+
+    result_json = {
+        "output": str(output),
+        "total": total_all,
+        "new": new_all,
+        "updated": updated_all,
+        "unchanged": unchanged_all,
+        "breakdown": stats,
+        "index": str(index_path),
+    }
+    print(json.dumps(result_json, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

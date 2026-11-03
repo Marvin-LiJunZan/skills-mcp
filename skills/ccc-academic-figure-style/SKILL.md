@@ -329,3 +329,10 @@ HIGHLIGHT_YELLOW = "#FEC211"  # 专属特别高亮/趋势线/最优标注亮黄�
    - Vivid 架构图主技能文档：[`skills/vivid-illustration-skill/channels/vivid-architecture-diagram-skill/SKILL.md`](file:///C:/JunzanLi_project/skills_mcp/skills/vivid-illustration-skill/channels/vivid-architecture-diagram-skill/SKILL.md)
    - Vivid 196 套 SVG 架构资产目录：[`skills/vivid-illustration-skill/architecture/catalog.json`](file:///C:/JunzanLi_project/skills_mcp/skills/vivid-illustration-skill/architecture/catalog.json)
    - 本机专用 Python 渲染与 PPTX 转换环境：`E:\Restored_work_apps\Python311\python.exe`
+
+## 用户范例：黄蓝 SHAP 组合图与分组气泡相关矩阵
+
+- 绘制 SHAP 总结图、全局重要性图或相关矩阵时，读取 [黄蓝范例与分块规范](references/blue-yellow-shap-and-block-correlation.md)，参考其中两张用户认可的原图。
+- **相关矩阵超过 12 个自变量（p ≥ 13）时默认按变量类型分块**；每块通常 4–8 个变量，保留真实的小类别。9–12 个变量如拥挤也优先分块。此为 CCC 本地绘图约定。
+- 使用黄蓝主题时，本节覆盖蓝红默认色板与一般柱形白心规则；SHAP 分布颜色与类别颜色分别解释，气泡面积正比于相关系数绝对值，各块共享 [-1,1] 色阶。不得隐去跨组相关性：完整矩阵另存，关键跨组关系在主图保留。
+- 范例服务于构图与编码，不照抄原项目数据；标题位置沿用本技能统一题注规范或用户明确要求。
