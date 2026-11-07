@@ -1,6 +1,6 @@
 ---
 name: ccc-academic-figure-style
-description: Publication-grade figure and system architecture diagram design rules for Nature/Elsevier/CCC journals, covering white-center multi-model bars, compact gold/steel-blue paired-bar comparisons, color coordination, 3D consistency, text-first layout, SHAP networks, and Vivid 196-SVG + native editable PPTX/PDF/SVG framework diagrams.
+description: Publication-grade figure design rules for Nature/Elsevier/CCC journals, covering white-center bar charts, color coordination, 3D volumetric consistency, compact layout, and text-first narrative flow.
 ---
 
 # Academic Figure Style & Layout Standards (CCC Persona)
@@ -9,43 +9,12 @@ This skill defines the mandatory design, layout, and narrative rules for creatin
 
 ---
 
-## 0. Academic Visual Paradigms & Palette Selection Rules (学术视觉主题范式与统一配色规范)
+## 0. Universal Mandatory Color Palette & Contrast Selection Rules (全图强制统一色系与对比度选取原则)
 
-CCC 学术图表体系全面支持**两大视觉范式及双柱对照专用样式**。作者与绘图智能体可根据期刊偏好与数据类型选择对应范式：
+**核心法则（全图默认强制执行）**：
+所有学术图表（包括散点图、折线图、柱状图、直方图、时序曲线、等高线、SHAP分析等）**必须且只能遵循以下统一的 6 阶蓝红渐变色阶系统**，辅以专属的高亮亮黄色：
 
----
-
-### 范式一：踏实工科黑白灰度体系 (Grounded Academic Monochrome & Grayscale - 经典工程/物理硬核风)
-> **适用场景**：燃烧学 (*Combustion and Flame*)、火灾安全 (*Fire Safety Journal*)、土木与混凝土工程 (*Cement and Concrete Research*, *CCC*)、流体传热等工程顶刊。特别适用于多工况曲线、试验与数值对标、全黑白复印出版等抗色彩干扰场景。
-
-1. **核心设计准则**：
-   - **零印刷色差**：100% 免疫黑白激光打印、黑白复印与电子墨水屏阅读，不依赖读者色觉感知。
-   - **四面全围合内向刻度**：矩形边框四边完整闭合（线宽 `0.9 pt`，黑色 `#000000`），上下左右四面轴线全部开启朝内刻度（`direction='in'`, `top=True`, `right=True`），并开启内向精细副刻度（`minor.visible=True`）。纯白底色，默认关闭网格线。
-   - **白心黑边几何标记序列 (White-Center Geometric Markers)**：
-     多曲线对比不依赖颜色，统一使用几何标记序列：
-     ```python
-     MONOCHROME_MARKERS = ['s', 'o', '^', 'd', '*', 'v', 'p']  # 方形、圆形、正三角、菱形、五角星、倒三角、多边形
-     # 标记样式：白心黑边
-     LINE_MARKER_KWARGS = dict(color="#000000", lw=0.9, markerfacecolor="#FFFFFF", markeredgecolor="#000000", markeredgewidth=0.9, markersize=5.2)
-     ```
-   - **实测真值 vs 模型预测标准对比对 (Observation vs. Determination)**：
-     - **实验实测/真值 (Observation)**：纯黑实心圆点（`marker='o'`, `markerfacecolor='#000000'`, `markeredgecolor='#000000'`, `s=45`）
-     - **模型推导/预测 (Determination)**：纯白空心圆点（`marker='o'`, `markerfacecolor='#FFFFFF'`, `markeredgecolor='#000000'`, `linewidths=1.2`, `s=45`）
-   - **克制单色微高亮线 (Single-Key Threshold Accent)**：
-     当需要指示临界失效准则（如 400 °C 引燃判据、屈服极限）时，采用唯一的克制单色强调线：深砖红点划线（`#C00000`, `linestyle='-.'`, `linewidth=1.0`）。彩色下鲜明醒目，黑白复印时自动呈现优雅中灰，永不干扰读数。
-   - **工程尺寸标注与投影引导 (CAD-Style Dimension Arrows & Projections)**：
-     关键拐点引出垂直细虚线（`linestyle='--'`, `lw=0.6`），横向配置尺寸标注箭头与白底矩形数字标签框（如 `0.74m`, `1.49m`）。
-   - **现成脚本与指南**：
-     - 详细参考指南：`references/monochrome-academic-style.md`
-     - 可复用代码库：`scripts/monochrome_style.py`
-     - 经典双子图复刻范例：`scripts/demo_fig13_monochrome.py`
-
----
-
-### 范式二：现代蓝红科学渐变体系 (Classic Blue-to-Red 6-Step Palette - 连续/多维/SHAP对比风)
-> **适用场景**：微观水化多相演化堆叠、SHAP 特征贡献度交互分析、三维体积分数渲染、热力梯度云图等。
-
-1. **基础 6 阶蓝红标准色板 (6-Step Blue-to-Red Palette)**
+### 1. 基础 6 阶蓝红标准色板 (6-Step Blue-to-Red Palette)
 ```python
 BLUE_RED_6 = [
     "#2F6AB9",  # 阶1: 深海蓝 (Dark Sapphire Blue - 极低值/基线)
@@ -58,7 +27,7 @@ BLUE_RED_6 = [
 HIGHLIGHT_YELLOW = "#FEC211"  # 专属特别高亮/趋势线/最优标注亮黄色
 ```
 
-2. **颜色数量选取与最大对比度策略 (Color Selection & Maximum Contrast Strategy)**
+### 2. 颜色数量选取与最大对比度策略 (Color Selection & Maximum Contrast Strategy)
 - **物理量含义映射**：
   - **蓝色系（`#2F6AB9` 系列）**：严格代表参数值低（Low Value）、物理量基线（Baseline）、训练集、未受损状态等；
   - **红色系（`#F14040` 系列）**：严格代表参数值高（High Value）、实测/目标对比值、测试集、高应力/高温/高损伤等；
@@ -85,18 +54,31 @@ HIGHLIGHT_YELLOW = "#FEC211"  # 专属特别高亮/趋势线/最优标注亮黄�
 
 ## 2. Text-First Narrative Flow & Anti-Blank Space (先文后图，排版节奏与严禁滥用 FloatBarrier)
 
+- **【核心图表排版硬性禁令：严禁连续无文图表堆叠，落实独立论点与闭环分析】(Anti-Consecutive Figures & Dedicated Analytical Loop Mandate)**:
+  * **硬性禁令（Strict Prohibition）**：
+    1. **绝对禁止两个独立的大型结果图（或大表）连续出现而中间没有解释正文**（严禁“图堆图”，严禁两图之间仅以空段落、纯小节标题或机械过场套话隔开）；
+    2. **严禁多图笼统合并带过**（严禁出现“如 Fig. 8 至 Fig. 10 所示……”后仅用一段泛泛概括应付多张核心结果图）。
+  * **核心原则与深度分析闭环（Dedicated Argumentation & Narrative Loop）**：
+    * **每个核心图/表必须承担一个明确且不可替代的独立论点（Explicit Core Claim）**；
+    * **必须在相邻正文中完成标准的“结果描述 + 物理/模型解释”闭环分析**：
+      1. **显式论点与引导（Core Claim & Lead-in）**：明确指出该图表承担的论证目标与考察维度；
+      2. **定量结果描述（Quantitative Result Description）**：从图表与各子图中提取具体的定量指标（如 $R^2$, RMSE, 覆盖率 PICP, 区间宽度 MPIW、极值、收敛拐点、对角线拟合程度、误差分布等），并对照基线或不同工况展开客观描述；
+      3. **物理机理与模型机理解释（Deep Physical/Mechanistic & Model Explanation）**：将数据现象深入溯源至材料损伤力学（如水–冰相变膨胀 9% 产生的静水压/渗透压、界面过渡区 ITZ 微裂缝成核扩展、均质损伤向主剪切带局部化失稳转变等）或算法动力学机理（如 Copula 相依拓扑保留、门控记忆细胞对不可逆内变量损伤的历史积分、D+P+B 损失边界容许约束、正交解耦调控等）；
+      4. **逻辑过渡衔接（Logical Transition）**：总结当前图表得出的确定性结论，自然引出下一项测试、下一层级演化或下一张图表的论据需求。
 - **Forbidden Rule (忌讳)**: Never place two large figures sequentially back-to-back without analytical paragraphs between them ("图堆图"属于论文排版大忌).
 - **Text-First Principle**: Every figure float (`\begin{figure}`) and table float (`\begin{table}`) must be preceded by 1–2 paragraphs of quantitative analysis explaining:
   1. What evidence the figure/table presents;
   2. The key metrics or trend transitions;
   3. The physical mechanism or engineering implication.
-- **Independent Narrative for Every Table and Figure (一表一文、一图一文，严禁图表合并笼统带过)**:
+- **Independent Narrative for Every Table and Figure (一表一文、一图一文，正文对应描述与深度理论分析)**:
   - **一图一叙事原则（One Figure, One Story）**：每个表格（Table）与每个图表（Figure）**必须各自拥有独立的专属深度分析段落**。**严禁出现“如 Fig. 4 与 Fig. 6 所示……”这种跨多图混合、泛泛而谈的粗糙写法**。
-  - 每张图在正文中必须遵循标准的**四步分析闭环**：
-    1. **引导看图**：明确引出图表（如“基于 Multi-Otsu 分割得到的水泥浆体三相组成随水化时间演化如图 4 所示……”）；
-    2. **定量读数**：从图表与各子图中提取具体数值、变化幅度、特征拐点（如“体积分数由 23 h 的 $23.13\%$ 显著降至 668 h 的 $13.01\%$”）；
-    3. **机理解释**：结合材料科学或物理机制深入阐释现象背后的原因（如“熟料溶解、C-S-H 凝胶沉淀导致毛细孔道充填细化”）；
-    4. **小结与过渡**：得出该图的核心结论，并自然引出下一阶段的分析或后续图表。
+  - **正文对应文字描述与理论机理分析（四步深度闭环）**：
+    针对图和表在正文中**必须有对应的文字描述**，完整覆盖以下四项内容：
+    1. **图（表）是什么图（表）**：明确引出图表（如“基于 Multi-Otsu 分割得到的水泥浆体三相组成随水化时间演化如图 4 所示……”），交代考察维度与测试工况；
+    2. **根据图（表）能够得到什么样的结果（或数据）**：从图表与各子图中提取具体数值、定量指标与变化幅度（如“体积分数由 23 h 的 $23.13\%$ 显著降至 668 h 的 $13.01\%$”）；
+    3. **这一结果能够反映（意味）出什么问题**：揭示该数值反映出的材料损伤、物理演变、趋势拐点或缺陷现象；
+    4. **恰当、深入和充分的理论机理分析**：针对实验结果和反映出的问题展开深入的力学/物理机理分析（如：深入分析出现这一结果的原因是什么，在分析力学或耐久性能时说明与前面的微观孔隙结构分析有何本质联系，等等）。
+    **总之：对图表必须有充分的说明以及深刻的理论分析，严禁将数据孤立留给读者在图表中寻找！**
   - **表格分析段落**：重点聚焦多维度分层数据（Subsets）、横向基线模型衬托对比（突出当前模型在恶劣工况下的断层优势）；
   - **图表分析段落**：必须紧密结合各子图编号（如 (a), (b), (c), (d)）逐面板展开细致拆解，详细说明瞬态时序演化轨迹、单步变化量捕捉、1:1 散点对角线拟合精度以及分层误差柱状图分布。
 - **Caption vs. Body Text Division of Labor (图题注自解释性与正文深度分析的严格职责分工)**:
@@ -139,38 +121,27 @@ HIGHLIGHT_YELLOW = "#FEC211"  # 专属特别高亮/趋势线/最优标注亮黄�
     ```
   - **留足底部间距**：生成图形时必须通过 `fig.tight_layout(rect=[0, 0.05, 1, 1])` 或 `subplots_adjust(bottom=0.20~0.25)` 预留充分的底部空间，杜绝文字被图片边界裁切。
 - **White Interior / Hollow Center (柱体留白/白底)**:
-
-  适用于多模型等一般柱状图。每个指标只有两个离散工况，且用户希望采用浅色实心柱时，优先使用第3.3节的紧凑双柱样式；该样式不受本段白心规则或蓝红默认色板约束。
-
   - **Never** use heavy, dark solid block fills for bars.
   - Set `color='white'` (or very light pastel fill) with bold colored borders (`edgecolor=COLOR`, `linewidth=1.8~2.0`).
   - Subtle academic hatch patterns (`hatch='//'`, `\\\\`, `..`); **all bar hatch/fill lines must be white** (`hatch.color='white'`) so the pattern remains clean and consistent across CCC figures.
 - **Palette Coordination (同组配色一致)**:
   - Match bar border colors strictly to the line plots or scatter markers in adjacent panels within the same figure group.
-- **Universal Inward Tick Marks & Clean Boxed Spines (全图刻度线朝内与边框规范)**:
-  - **刻度线朝内强制规则**：所有学术图表（包括折线、散点、柱状、雷达、SHAP、等高线等）的刻度线**必须严格全部朝内（`direction='in'`）**。Matplotlib 默认的朝外刻度（`out`）属于非专业草稿风格，必须全局覆写为朝内。
-  - **刻度四面分布选择**：
-    - **范式一（经典工科黑白图 / 实验测定图）**：**四面轴线全部开启朝内主副刻度**（`top=True, right=True, minor.visible=True`），完整还原 OriginLab / Physical Review / Elsevier 工科经典的精密仪器测读质感；
-    - **范式二（现代色彩演化图 / SHAP / 蓝红图）**：四周矩形边框保留，但顶部和右侧刻度线关闭（`top=False, right=False`），保持现代清爽；
+- **Universal Inward Tick Marks & Clean Boxed Spines (坐标图标尺线向内，四边闭合，无数字的边框不要有标尺线)**:
+  - **核心铁律**：**坐标图标尺线向内，四边闭合，无数字的边框不要有标尺线！**
+  - **刻度线朝内强制规则**：所有学术图表（包括折线、散点、柱状、雷达、SHAP、等高线等）的标尺线/刻度线**必须严格全部朝内（`direction='in'`）**。Matplotlib 默认的朝外刻度（`out`）属于非专业草稿风格，必须全局覆写为朝内。
+  - **四边完全闭合与上/右边框无标尺线（No Top and Right Ticks）**：四周矩形全围合边框必须保留（`top`, `bottom`, `left`, `right` 边框线宽 $0.8\sim 1.0\,\text{pt}$，颜色中性深灰或黑色 `#222222`），**但无数字的边框（顶部和右侧边框）一律关闭标尺线/刻度线**（除非包含显式 `ax.twinx()` 双坐标轴）：
     ```python
-    # 范式一：经典工科四面内向主副刻度配置
-    ax.tick_params(which="both", direction="in", top=True, right=True)
-    ax.minorticks_on()
-
-    # 范式二：清爽单侧内向刻度配置
-    ax.tick_params(direction="in", top=False, right=False)
+    plt.rcParams['xtick.direction'] = 'in'
+    plt.rcParams['ytick.direction'] = 'in'
+    plt.rcParams['xtick.top'] = False
+    plt.rcParams['ytick.right'] = False
+    plt.rcParams['xtick.minor.visible'] = False
+    plt.rcParams['ytick.minor.visible'] = False
     ```
+    在单个子图内设置时统一使用：`ax.tick_params(direction='in', top=False, right=False)`。确保刻度线仅在左轴与底轴精致内向展示，上/右边框保持干净利落。
 - **Callout Annotations & Arrow Optimization (结论高亮框与指引箭头规范)**:
   - 核心增益指标直接在柱体上方或内部配置高对比度 Callout 框（`bbox=dict(boxstyle="round,pad=0.35", fc="#EFF6FF", ec=COLOR, lw=1.2)`）。
   - **指引箭头严禁交叉乱穿**：箭头必须采用清晰利落的垂直单向指引（如从高亮框垂直指向柱顶 `xytext=(x, y_high), xy=(x, y_bar)`）或规整弧线，严禁箭头横跨其他柱体、穿过数据数值或遮挡图例。对于超高柱体，可直接将 Callout 徽章内嵌于空心柱体内部居中展示。
-
----
-
-### 3.3 Compact Paired Bars (紧凑双柱对照)
-
-每个指标仅比较两个方案/工况，并采用浅色实心柱时，使用浅金 `#F3C172` 与钢蓝 `#7FA5CD`、细灰描边、浅水平虚网格和柱顶数值。柱心0/1，典型柱宽0.52、x范围−0.65至1.65；保持细柱比例，不把两根柱铺成宽色块。面板接近方形，4指标优先1×4紧凑小图；Word等窄版面按最终字号判断是否改为2×2。
-
-子图说明居中置底，长类别标签可分行；保留原单位和零起点，不从参考图搬入百分号、误差棒或样本量。详见[双柱对照规范与典型](references/paired-bar-small-multiples.md)，直接复用 `scripts/paired_bar_style.py`；`scripts/demo_paired_bar.py` 为已核对工程原值的完整示例。
 
 ---
 
@@ -286,53 +257,249 @@ HIGHLIGHT_YELLOW = "#FEC211"  # 专属特别高亮/趋势线/最优标注亮黄�
   fig.tight_layout(pad=0.3, h_pad=0.4, w_pad=0.3)
   ```
 
+---
+
+## 7. Advanced Model Verification & Data Distribution Templates (模型验证与数据分布标准模板)
+
+### 7.1 Strict Axis Tick Rule (全局刻度线铁律)
+> [!IMPORTANT]
+> **绝对禁止在任何坐标轴出现顶部刻度线（Top Ticks）与未授权右侧刻度线（Right Ticks）！**
+> 任何出版级图表必须强制全局配置：
+> ```python
+> plt.rcParams['xtick.top'] = False
+> plt.rcParams['ytick.right'] = False
+> ax.tick_params(axis='both', which='major', direction='in', top=False, right=False)
+> ax.tick_params(axis='both', which='minor', direction='in', top=False, right=False)
+> ```
+> 仅在双 Y 轴（`ax.twinx()`）场景下，右侧坐标轴允许显示专属于右侧度量的刻度线（如 $R^2$ 轴），此时双轴顶部依然严禁出现任何刻度线！
+
+### 7.2 Conformal Prediction Interval Coverage Plot (`plot_conformal_prediction_intervals.py`)
+- **适用场景**：回归模型的不确定性量化（UQ）与经验覆盖率检验（Conformal Prediction Intervals）。
+- **设计标准**：
+  - 测试样本按实测真值单调升序排列，形成平滑递增的对角真值基线。
+  - 浅蓝透明包络带（`#90caf9`, alpha=0.52）展示 $95\%$ 预测区间 $[\hat{y} - q_{0.95}, \hat{y} + q_{0.95}]$。
+  - 空心蓝菱形（`#1976d2`）标示点预测值；空心红圆圈（`#e53935`）标示实测真值。
+  - 红色叉号标记未被区间覆盖的失效样本（Uncovered failure）。
+  - 右下/左下设置独立方框量化指标面板：包含经验覆盖率 $\mathbf{EC}$、平均区间全宽 $\mathbf{MIW}$、$R^2$ 及 $\mathrm{RMSE}$。
+- **运行命令**：
+  ```bash
+  python plot_conformal_prediction_intervals.py --output conformal_uq_standard
+  ```
+
+### 7.3 Sample-Wise Prediction Tracking & Residual Dynamics (`plot_sample_tracking_residuals.py`)
+- **适用场景**：全样本（训练集 + 测试集）序列微观跟踪、逐点拟合精度与残差分布（Residual dynamics）。
+- **设计标准**：
+  - 上方曲线：青色实线（`#00b4d8`）为实测曲线（`Experiment`）；深蓝实线（`#1565c0`）为模型预测曲线（`Model prediction`）。
+  - 分割线：黑色虚线（`linestyle='--'`）贯通上下，清晰划分训练集与测试集；底部安全空余区间标注灰色 `Training Set` 与 `Testing Set`。
+  - 下方残差：珊瑚红圆点线（`#e53935`，半透散点圆），直观展示逐样本偏差 $e_i = \hat{y}_i - y_i$。
+  - 灰色包络虚线标注最大正偏差与最大负偏差界限，右侧边距标注具体数值（如 `+9.6`, `-13.2`）。
+- **运行命令**：
+  ```bash
+  python plot_sample_tracking_residuals.py --output sample_tracking_residuals_standard
+  ```
+
+### 7.4 Multi-Variable Feature Distribution Horizontal Stacked Bars (`plot_feature_distribution_bars.py`)
+- **适用场景**：多输入参数物理区间离散分布与样本量统计（如材料粒径、几何尺寸、力学参数及配比）。
+- **设计标准**：
+  - 水平对齐堆叠长条，总长对应样本总数（如 `Number of specimens = 228` 或 `600`）。
+  - 柔和莫兰迪/柔粉学术色带（杏粉、浅鼠尾绿、淡紫、奶油黄、浅天蓝、柔玫瑰粉）。
+  - 区间分割线顶部标注精确物理阈值切割点；色块内部居中显示本区间离散试件数（Counts）。
+  - 左侧纵轴双行排版：第一行为参数符号与物理单位，第二行为小字 `Counts`。
+  - 底部仅显示零点与总样本数刻度，极简无边框设计。
+- **运行命令**：
+  ```bash
+  python plot_feature_distribution_bars.py --output feature_distribution_bars_standard
+  ```
+
+### 7.5 Dual Y-Axis Multi-Metric Model Evaluation Bar Chart (`plot_dual_axis_model_evaluation_bars.py`)
+- **适用场景**：跨数据集划分（Training Set vs Testing Set）与多模型（如 Model A vs Model B）在多指标（MAE, RMSE, MAPE, $R^2$）下的综合横向性能比对。
+- **设计标准**：
+  - 左侧 Y 轴表征绝对/相对误差指标（MAE, RMSE, MAPE），右侧 Y 轴专用于决定系数 $R^2$（高对比皇家蓝轴线与刻度）。
+  - 柱体采用垂直线性渐变填充（Teal->White, Sky Blue->White, Orange->White, Red->White）搭配 $0.85\mathrm{pt}$ 精致边框。
+  - 柱顶标注数值（$R^2$ 柱顶为深蓝色数值，误差柱顶为深灰/紫数值）。
+  - 柱体底座内部文字旋转 $90^\circ$ 竖排标注模型代号（如 `TL`, `MLP`）。
+  - 左上角 $2\times 2$ 规整图例，白色底色加深灰细边框。
+- **运行命令**：
+  ```bash
+  python plot_dual_axis_model_evaluation_bars.py --output dual_axis_model_evaluation_bars_standard
+  ```
+
+### 7.6 Model Evaluation Matrix Heatmap Table (`plot_model_evaluation_table_heatmap.py`)
+- **适用场景**：多预测模型在多任务（如抗压强度、流动度）与双数据集（Train vs Test）下四大核心指标（MAE, RMSE, MAPE, $R^2$）的紧凑矩阵热图展示。
+- **设计标准**：
+  - **双板块红蓝对称布局（Dual Red-Blue Architecture）**：左侧 `Train` 集合统一采用 CCC 经典深海蓝系，右侧 `Test` 集合统一采用 CCC 经典绯红系，板块间留有微空白间隔，直观建立训练集与测试集的鲜明学术对比。
+  - **表头层次分明**：`Train` 表头采用 CCC 深海蓝（`#1F4E79`），`Test` 表头采用 CCC 深绯红（`#A81C1C`），搭配纯白加粗文字（`MAE`, `RMSE`, `MAPE`, $\mathbf{R^2}$）。
+  - **单元格渐进收敛填充**：
+    - `Train` 单元格填充 CCC 经典深海蓝-冰蓝连续渐变色阶（`#FFFFFF` $\rightarrow$ `#CFE2F7` $\rightarrow$ `#2F6AB9`）；
+    - `Test` 单元格填充 CCC 经典绯红-柔粉连续渐变色阶（`#FFFFFF` $\rightarrow$ `#FAD4D6` $\rightarrow$ `#E63939`）；
+    - 纯白细边框分隔（`linewidth=1.2`），颜色深浅直观对应指标向“理想值（ideal value）”的收敛程度（误差类指标越接近0越深，$R^2$越接近1越深）。
+  - **最优模型黄金徽标双重聚焦**：测试集最优决定系数 $R^2$ 强制以 CCC 专属标志性亮黄色边框（`#FEC211`, `linewidth=2.0`）结合纯白加粗字体高亮醒目标出。
+  - **底部图例栏左右分区对称**：左侧展示 `Train Error` 与 `Train R^2`（深海蓝渐变），右侧展示 `Test Error` 与 `Test R^2`（绯红渐变），右端理想值对齐并在上方清晰标注 `ideal value`。
+- **运行命令**：
+  ```bash
+  python plot_model_evaluation_table_heatmap.py
+  ```
+
+
+### 7.7 Multilevel Parallel Categories Alluvial Sankey Diagram (`plot_parallel_categories_sankey_ccc.py`)
+- **适用场景**：多阶段配比参数与多目标性能之间的流向演化、多层级分类归属、帕累托解集（Pareto Front）物理权衡可视化。
+- **设计标准**：
+  - 7 个连续阶段竖轴，平滑三次贝塞尔多边形流带（`Path.CURVE4`，`dx = (x1 - x0) * 0.48`）。
+  - CCC 经典学术三色：绯红强色（`#F14040`，表征高强优先队列）、深海蓝（`#2F6AB9`，表征高流动/基线队列）、金黄高亮色（`#FEC211`，表征折衷平衡 Knee 点）。
+  - 节点矩形为极浅石板白底色（`#F8FAFC`），细灰边框（`#94A3B8`），文字居中排列，留有充裕白边内边距。
+  - 底部配比参数与性能目标分别设置黑色水平分组框线（Bracket），标明 `Mixture design parameters` 与 `Multi-objective performance`。
+- **运行命令**：
+  ```bash
+  python plot_parallel_categories_sankey_ccc.py
+  ```
+
+### 7.8 6-Panel Composite Material and Property Distribution Plot (`plot_six_panel_material_distribution.py`)
+- **适用场景**：复合胶凝材料/无机灌浆材料多组分原材料分布与多目标力学/工作性演化复合多面板展示（Nature/Elsevier 顶刊经典 6 面板全景）。
+- **设计标准**：
+  - (a) 宏观水胶比与砂胶比：提琴图（Violin）+ 箱线图（Boxplot，白色底色，中位数深红粗线）+ 左侧抖动散点（Jittered Scatter）。
+  - (b) 基础胶凝基质（硅酸盐水泥占比 wt%）：连续核密度估计曲线（KDE，浅蓝柔和半透填充）+ 底部红竖线 Rug 地毯标记。
+  - (c) 微量化学外加剂（减水剂 PCE、消泡剂 Defoamer、稳泡/增稠剂 VMA）：抖动离散点阵 + 均值及标准差红色菱形误差棒（Mean $\pm$ SD）。
+  - (d) 地质聚合物前驱体与矿物掺合料（粉煤灰 FA、矿渣 GGBS、硅灰 SF）：同轴重叠透明直方图（Histograms），清晰展现正偏态掺量级配。
+  - (e) 多龄期力学强度演化（1d, 3d, 7d, 28d）：4 龄期连续半透明提琴图 + 紧凑箱线 + 数据散点。
+  - (f) 新拌工作性流动度分布：柱状图 + KDE 拟合平滑线 + 红色中位数虚线（如 `Median: 307 mm`）+ 金黄色工程设计目标基准虚线（如 `Target: 300 mm`）。
+  - 严格 Times New Roman 字体，全内向刻度线，无上方及右侧刻度。
+- **运行命令**：
+  ```bash
+  python plot_six_panel_material_distribution.py --output distribution_6panel_standard
+  ```
+
+### 7.9 Bivariate 2D Partial Dependence Interaction Surfaces (`plot_bivariate_2d_pdp_interaction.py`)
+- **适用场景**：机器学习黑盒解释性、特征交叉物理交互效应、双参数非线性耦合响应面分析（如龄期与水胶比、水胶比与砂胶比、减水剂与消泡剂）。
+- **设计标准**：
+  - CCC 专属红蓝发散色图（`#2F6AB9` 深蓝 -> `#EAECEF` 极浅灰白中性色 -> `#E63939` 绯红极值），色阶过渡平滑细腻（22 等高阶层）。
+  - 清晰白色等高线网络（`linewidth=0.85`, `alpha=0.90`）搭配白色内嵌数值高程标签（`clabel`）。
+  - 每个子图右侧独立紧贴对齐的纵向 Colorbar（`size="5.5%"`, `pad=0.08`），刻度文字严格采用 Times New Roman 并使用内向刻度线。
+  - 彻底杜绝顶部与右侧刻度冗余（`top=False`, `right=False`）。
+- **运行命令**：
+  ```bash
+  python plot_bivariate_2d_pdp_interaction.py --output pdp_2d_bivariate_standard
+  ```
+
+### 7.10 CCC Red-Blue Diverging Correlation Heatmap (`plot_correlation_matrix_ccc.py`)
+- **适用场景**：多输入特征与多输出目标之间的皮尔逊/斯皮尔曼相关性矩阵分析，或双数据集（如强度数据集 vs 流动度数据集）对角线上下三角矩阵拼合（Split Diagonal Triangle Matrix）。
+- **设计标准**：
+  - 严格采用 CCC 专属红蓝发散渐变色谱（负相关深蓝 `#3172B7` -> 零相关中性灰白 `#EAECEF` -> 正相关艳红 `#E63939`）。
+  - 单元格之间配置高清晰白色网格实线隔离带（`linewidth=1.8`），网格层次立体。
+  - 单元格数值根据背景颜色自适应深浅文本对比（高绝对值区域白字，接近零区域深灰字），显著高相关加粗。
+  - 严格 Times New Roman 字体、倾斜 $45^\circ$ 横轴标签与右侧统一标定色条。
+- **运行命令**：
+  ```bash
+  python plot_correlation_matrix_ccc.py --output correlation_matrix_ccc_standard
+  ```
+
+### 7.11 Joint Parity Plot with Marginal Distributions & Golden Drop Shadow (`plot_parity_with_marginal_distributions.py`)
+- **适用场景**：机器学习与深度学习回归模型 1:1 对角预测拟合分析，兼顾边缘概率密度保持性（Marginal Density Fidelity）。
+- **设计标准**：
+  - 训练集绯红（`#E63939`），测试集皇家蓝（`#2F6AB9`）。
+  - 图例框亮黄 Drop Shadow：`SimplePatchShadow(offset=(2.8,-2.8), shadow_rgbFace="#FEC211", alpha=1.0)`。
+  - 顶部 KDE（实测值）+ 右侧 KDE（预测值）边际分布轴，外框去除。
+  - 中心：黑色对角线 y=x，±15% 误差包络带，空心圆（训练）/ 空心方（测试）。
+  - Times New Roman 全内向刻度，无上/右刻度。
+- **运行命令**：
+  ```bash
+  python plot_parity_with_marginal_distributions.py --output parity_with_marginals_standard
+  ```
 
 ---
 
-## 9. SHAP Second-Order Feature Interaction Network Standards (SHAP 二阶特征交互环形弦网络图标准)
+### 7.12 Loss-Component Ablation Matrix Bar Chart (`plot_loss_ablation_matrix_bars.py`)
 
-当需要解构树模型（XGBoost / LightGBM / CatBoost / Random Forest）各解释变量的主效应贡献（对角线元素 $\mathrm{mean}(|\Phi_{i,i}|)$）及其两两之间的二阶非线性协同作用（非对角线元素 $2\times\mathrm{mean}(|\Phi_{i,j}|)$）时，采用极坐标环形贝塞尔弦网络图（Circular Quadratic Bézier Chord Network）：
+- **适用场景**：多损失项/多模块渐进消融对比，每根柱体对应一个累积激活配置（`D` -> `D+P` -> `D+P+B` -> `D+P+B+S` -> `D+P+B+S+E`），直观展示每个组件对 CV R² 的增量贡献。
+- **核心视觉特征**：
+  - **顶部组件激活矩阵**：彩色格 = 激活，灰底 + 叉号 = 未激活；
+  - **柱宽自适应最宽标签**：测量 `"Boundary"` 渲染宽度 + 6 pt padding，与矩阵格等宽；
+  - **柱内竖排配置名**：`rotation=90`，白色加粗，嵌入柱底；
+  - **柱内顶部数值**：白色加粗显示 R² 值；
+  - **y 轴截断**：从约 0.898 起始，放大各配置间差异。
+- **配色（CCC 标准 5 阶蓝红）**：
+  ```python
+  BAR_COLORS = ["#2F6AB9", "#69AADB", "#97C6E6", "#EA7B7D", "#F14040"]
+  # 深海蓝(D) -> 浅蓝(+P) -> 冰蓝灰(+B) -> 珊瑚粉(+S) -> 绯红(+E)
+  # 与 CCC 6 阶标准一致（阶1,2,3,5,6；跳过阶4#F6B7B2）
 
-- **双通道图例解耦（严禁使用两个雷同的灰度渐变条）**：
-  1. **左侧图例 `Self Interaction Strength (Node)`**：必须直接绘制 **5 级粒径与填充灰度同步递增的双环圆节点**（由小号浅白双环圆递增至大号深炭黑双环圆），直观对应圆周上的特征圆节点；
-  2. **右侧图例 `Cross Interaction Strength (Chord)`**：在圆角胶囊框内绘制 **4 段线型与线宽递进弦样本**（细浅灰点线 `dotted` $\to$ 中灰短虚线 `dashed` $\to$ 深灰粗实线 `solid` $\to$ 纯黑特粗实线 `thick solid`），直观对应圆内的二次贝塞尔交叉弦线。
-- **节点排序与排版**：
-  - 按特征自身主效应强度降序排列，第 1 主导特征固定置于 12 点钟方向（$\theta_0 = \pi/2$），其余特征顺时针均匀排布于半径 $R = 0.76$ 圆周；
-  - 全图强制使用 `Times New Roman` 字体（`mathtext.fontset = 'stix'`），外围配几何虚线外框 `ls=(0, (5, 3))`。
-- **现成指南、范例图片与可复用代码**：
-  - 规范文档：[references/shap-interaction-network.md](references/shap-interaction-network.md)
-  - 单面板与双面板标准范例图：`references/shap-interaction-network-single.png`、`references/shap-interaction-network-dual.png`
-  - 样式组件库与一键运行脚本：`scripts/shap_interaction_network_style.py`、`scripts/demo_shap_interaction_network.py`
+  COMPONENTS = [
+      ("Data",     "D", "#2F6AB9"),   # 阶1 深海蓝
+      ("Prior",    "P", "#69AADB"),   # 阶2 浅蓝
+      ("Boundary", "B", "#97C6E6"),   # 阶3 冰蓝灰
+      ("Shape",    "S", "#EA7B7D"),   # 阶5 珊瑚粉
+      ("Energy",   "E", "#F14040"),   # 阶6 绯红
+  ]
+  ```
+- **关键代码要点**：
+  ```python
+  # 1. 柱宽 = 最宽文字渲染宽度 + 6pt padding，与矩阵格精准对齐
+  probe = ax.text(0, 0, "Boundary", fontsize=6.7, fontweight="bold")
+  fig.canvas.draw()
+  bar_width = probe.get_window_extent(fig.canvas.get_renderer()).width * 72 / fig.dpi + 6.0
+  probe.remove()
 
----
+  # 2. 矩阵格绘制：激活->彩色；禁用->灰底 + 叉号（两条对角线）
+  for row, (name, code, color) in enumerate(COMPONENTS):
+      y = y0 + (len(COMPONENTS) - row - 1) * cell_h
+      enabled = code in set(config.split("+"))
+      rect = Rectangle((x - bar_width/2, y), bar_width, cell_h * 0.92,
+                        facecolor=color if enabled else "#E8EAED",
+                        edgecolor="#202124", linewidth=0.45, zorder=6)
+      ax.add_patch(rect)
+      ax.text(x, y + cell_h * 0.46, name, ha="center", va="center",
+              fontsize=6.7, fontweight="bold",
+              color="white" if enabled else "#777777", zorder=8)
+      if not enabled:
+          ix, iy = bar_width * 0.08, cell_h * 0.08
+          ax.plot([x-bar_width/2+ix, x+bar_width/2-ix], [y+iy, y+cell_h*0.92-iy],
+                  color="#969696", linewidth=0.8, alpha=0.75, zorder=7)
+          ax.plot([x-bar_width/2+ix, x+bar_width/2-ix], [y+cell_h*0.92-iy, y+iy],
+                  color="#969696", linewidth=0.8, alpha=0.75, zorder=7)
 
-## 10. Engineering Framework, Methodology Pipeline & System Architecture Standards (CCC 论文框架图、技术路线图与系统架构图标准 — 融合 Vivid & Academic-Figure)
+  # 3. 柱体用 Rectangle patch（非 ax.bar），精确控制截断起点 ymin
+  bar = Rectangle((xi - bar_width/2, ymin), bar_width, value - ymin,
+                   facecolor=color, edgecolor="#202124", linewidth=0.45, zorder=3)
+  ax.add_patch(bar)
+  ```
+- **必要的 `rcParams`**：
+  ```python
+  plt.rcParams.update({
+      "font.family": "Times New Roman", "mathtext.fontset": "stix",
+      "font.size": 9, "axes.linewidth": 0.9,
+      "xtick.direction": "in", "ytick.direction": "in",
+      "pdf.fonttype": 42, "ps.fonttype": 42,
+  })
+  ```
+- **数据格式（CSV）**：
+  ```csv
+  config,cv_R2
+  D,0.9025
+  D+P,0.9111
+  D+P+B,0.9129
+  D+P+B+S,0.9122
+  D+P+B+S+E,0.9118
+  ```
+- **运行命令**：
+  ```bash
+  python plot_loss_ablation_matrix_bars.py
+  # 输出: Fig_final_loss_ablation.png / .pdf (600 dpi)
+  ```
+- **完整范例文件**：[`plot_loss_ablation_matrix_bars.py`](plot_loss_ablation_matrix_bars.py)（陈灿辉 Paper 3 冻融本构项目，已通过 Elsevier CCC 期刊出版验证）。
 
-当绘制论文的**总体技术路线图 (Research Framework / Technical Route)**、**物理-数据耦合机理框图 (Physics-Guided Coupling Diagram)** 或 **深度学习/混合模型系统架构图 (System / Model Architecture)** 时，CCC 绘图技能已深度整合 [`vivid-illustration-skill`](file:///C:/JunzanLi_project/skills_mcp/skills/vivid-illustration-skill/SKILL.md)（含 [`vivid-architecture-diagram-skill`](file:///C:/JunzanLi_project/skills_mcp/skills/vivid-illustration-skill/channels/vivid-architecture-diagram-skill/SKILL.md) 196 套 SVG 架构资产库与原生可编辑 PPTX 导出引擎）以及 [`academic-figure-skills`](file:///C:/JunzanLi_project/skills_mcp/skills/academic-figure-skills/SKILL.md)（TikZ / Draw.io / Python 现代矢量管线）：
+### 7.7 Concrete Mix Inverse Design & LCA Inventory Breakdown (`plot_mix_lca_inventory_table.py`)
+- **适用场景**：
+  - 混凝土与复合材料智能逆向设计、多目标优化算法（NSGA-II/III、Pareto 候选配合比前沿筛选）；
+  - 生命周期评价（LCA）环境与经济目标权衡（隐含碳 Embodied Carbon、隐含能 Embodied Energy、综合成本 Total Cost）；
+  - 配合比组分清单贡献与敏感性深度归因分析（Constituent Inventory Contribution Breakdown）。
+- **设计标准**：
+  - **图表一体化对齐（Stacked Bar with Aligned Data Table）**：柱体呈现宏观总量与分段占比，表格呈现微观定量数值，彻底免除审稿人来回翻页查表的痛点。
+  - **CCC 科学色阶协同**：大宗胶凝材料（OPC）采用深海蓝稳底，细/粗骨料采用柔和浅冷色，微量高价/高碳组分（纤维 Fiber、减水剂 SP）采用绯红强色作为关键波动标注。
+  - **内嵌微型图例图标（Mini-legend Swatch Icons）**：数据表行标题内直接绘制该组分的填充色与纹理样式，消除图顶拥挤冗余的图例框。
+  - **出版级间距控制**：坐标轴刻度强制朝内（`direction='in'`），上右关闭刻度，精准计算表格与下轴坐标转换，预留充分垂直呼吸间距与子图底部居中编号 `(a)`, `(b)`。
+- **运行命令**：
+  ```bash
+  python plot_mix_lca_inventory_table.py --output mix_lca_inventory_standard
+  # 输出: mix_lca_inventory_standard.png (300 dpi) / .pdf (600 dpi 矢量图)
+  ```
+- **完整范例文件**：[`plot_mix_lca_inventory_table.py`](plot_mix_lca_inventory_table.py)。
 
-1. **四大架构图绘制通道路由 (Routing Rules)**：
-   - **通道 A（Vivid 196 套 SVG 资产库 + A/B 双候选流程）**：适用于复杂多模块神经网络、编码器-解码器、双流耦合与注意力反馈架构。通过 `search_architecture.py` 从 196 套科研 SVG 资产中选型，`prepare_architecture.py` 初始化 A（保留构图）/ B（重组构图）工作副本，选定后通过 `export_architecture_pptx.py` 一键转换为**原生可编辑 `.pptx`（含原生自由形状、文本框与具名组）+ `.svg` + `.pdf`**。
-   - **通道 B（CCC 工程多阶段矢量引擎 + `python-pptx` 原生双轨脚本）**：适用于土木/岩土/材料工程顶刊经典的 `Stage I -> Stage II -> Stage III` 递进式技术路线图与物理约束耦合框图，确保绝对网格对齐、显式数学公式渲染与原生 PPTX 同步生成。
-   - **通道 C（LaTeX TikZ / PGFPlots 矢量编译）**：适用于重度数学公式推导、控制论框图及需要与 LaTeX 正文宏包 100% 字体同步的架构图（调用本机 `C:\texlive\2025\bin\windows\xelatex.exe`）。
-   - **通道 D（Draw.io `.drawio` 原生 XML 通道）**：适用于需要用户在 Draw.io / Visio 中手动拖拽二次微调的流程图。
-
-2. **CCC 架构图 6 条核心铁律**：
-   - **工程平实命名（反 AI 味）**：严禁使用夸张玄学造词（如 `Cosmic Nexus`、`Magic Brain`），统一采用平实工程与数学术语（如 `Stage I: Geotechnical Database & Preprocessing`、`Stage II: Copula Tail Dependence Modeling`）。
-   - **显式张量维度与物理符号闭环**：主干数据流箭头旁必须标注张量维度（如 $\mathbf{X}\in\mathbb{R}^{N\times d}$）或关键物理量符号（如 $c, \varphi, F_s, \mathcal{L}_{\mathrm{total}}$）。
-   - **CCC 语义配色对齐**：支持范式一（高对比度灰白底 + 核心创新模块琥珀金 `#FFFBEB`/`#B45309` 聚焦高亮）与范式二（CCC 蓝红六阶低饱和容器填充 `tone: 0.85` + 深色边框 `tone: 0.0`），确保黑白打印层次分明。
-   - **字号三级层次与字体统一**：全图英文统一使用 `Times New Roman`（STIX 数学字体）或 `Arial`，字号严格遵循：阶段主标题 `10–11 pt Bold` $\to$ 模块标题 `8.5–9.5 pt Bold` $\to$ 公式与注释 `7.5–8.5 pt`。
-   - **正交路由与零碰撞约束**：连接线统一采用正交折线或精确平滑曲线，严禁箭头穿字、文字压框或模块越界，生成后必须通过 `read_file` 视觉审查。
-   - **四格式真可编辑交付**：每次架构图任务默认同步交付 **矢量 `.pdf`**、**600 DPI `.png`**、**保留 `<text>` 标签的 `.svg`（`svg.fonttype = 'none'`）** 以及 **原生可编辑 `.pptx`**。
-
-3. **完整操作手册与命令索引**：
-   - 详见参考指南：[references/ccc-framework-architecture-vivid.md](references/ccc-framework-architecture-vivid.md)
-   - Vivid 架构图主技能文档：[`skills/vivid-illustration-skill/channels/vivid-architecture-diagram-skill/SKILL.md`](file:///C:/JunzanLi_project/skills_mcp/skills/vivid-illustration-skill/channels/vivid-architecture-diagram-skill/SKILL.md)
-   - Vivid 196 套 SVG 架构资产目录：[`skills/vivid-illustration-skill/architecture/catalog.json`](file:///C:/JunzanLi_project/skills_mcp/skills/vivid-illustration-skill/architecture/catalog.json)
-   - 本机专用 Python 渲染与 PPTX 转换环境：`E:\Restored_work_apps\Python311\python.exe`
-
-## 用户范例：黄蓝 SHAP 组合图与分组气泡相关矩阵
-
-- 绘制 SHAP 总结图、全局重要性图或相关矩阵时，读取 [黄蓝范例与分块规范](references/blue-yellow-shap-and-block-correlation.md)，参考其中两张用户认可的原图。
-- **相关矩阵超过 12 个自变量（p ≥ 13）时默认按变量类型分块**；每块通常 4–8 个变量，保留真实的小类别。9–12 个变量如拥挤也优先分块。此为 CCC 本地绘图约定。
-- 使用黄蓝主题时，本节覆盖蓝红默认色板与一般柱形白心规则；SHAP 分布颜色与类别颜色分别解释，气泡面积正比于相关系数绝对值，各块共享 [-1,1] 色阶。不得隐去跨组相关性：完整矩阵另存，关键跨组关系在主图保留。
-- 范例服务于构图与编码，不照抄原项目数据；标题位置沿用本技能统一题注规范或用户明确要求。
