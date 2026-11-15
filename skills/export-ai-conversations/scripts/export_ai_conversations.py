@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+import io
 import json
 import os
 import re
@@ -131,6 +132,7 @@ class IncrementalArchive:
             "Cursor": {"total": 0, "new": 0, "updated": 0, "unchanged": 0},
             "WorkBuddy": {"total": 0, "new": 0, "updated": 0, "unchanged": 0},
             "DeepSeek": {"total": 0, "new": 0, "updated": 0, "unchanged": 0},
+            "Qoder": {"total": 0, "new": 0, "updated": 0, "unchanged": 0},
         }
         self._scan_existing()
 
@@ -356,7 +358,108 @@ def export_codex(archive: IncrementalArchive):
 
 
 def export_deepseek(archive: IncrementalArchive):
-    """Export DeepSeek conversations from json backups if available."""
+    """Export DeepSeek conversations from DSH (.dsh/sessions) and json backups."""
+    exported_ids = set()
+
+    # 1. DeepSeek Harness native local sessions (.dsh/sessions/**/*.v4.jsonl.zstd)
+    try:
+        import zstandard as zstd
+    except ImportError:
+        zstd = None
+
+    dsh_sessions = configured_path("DSH_SESSIONS_DIR", USER_HOME / ".dsh" / "sessions")
+    if zstd is not None and dsh_sessions.is_dir():
+        dctx = zstd.ZstdDecompressor()
+        for zstd_file in sorted(dsh_sessions.rglob("*.v4.jsonl.zstd")):
+            try:
+                sid = zstd_file.parent.name
+                title = ""
+                cwd = ""
+                created_dt = None
+                created = ""
+                dialogue = []
+                with zstd_file.open("rb") as fh:
+                    reader = io.TextIOWrapper(dctx.stream_reader(fh), encoding="utf-8", errors="replace")
+                    for line in reader:
+                        line = line.strip()
+                        if not line:
+                            continue
+                        try:
+                            rec = json.loads(line)
+                        except json.JSONDecodeError:
+                            continue
+                        typ = rec.get("type")
+                        if typ == "session":
+                            sid = rec.get("id") or sid
+                            cwd = rec.get("cwd", "")
+                            if rec.get("createdAt"):
+                                created, created_dt = local_time(rec["createdAt"])
+                        elif typ == "session/title":
+                            t_candidate = rec.get("data", {}).get("title")
+                            if t_candidate:
+                                title = t_candidate
+                        elif typ == "user/message":
+                            data = rec.get("data", {})
+                            if data.get("source", {}).get("kind") == "user":
+                                texts = []
+                                for c in data.get("content", []):
+                                    if isinstance(c, dict):
+                                        if c.get("type") == "text" and c.get("text"):
+                                            texts.append(c["text"])
+                                        elif c.get("type") == "image":
+                                            texts.append("[用户上传图片]")
+                                u_body = "\n".join(texts).strip()
+                                if u_body:
+                                    stamp, s_dt = local_time(rec.get("time"))
+                                    if not created_dt:
+                                        created, created_dt = stamp, s_dt
+                                    dialogue.append(("user", stamp, u_body))
+                                    if not title:
+                                        title = u_body.splitlines()[0]
+                        elif typ == "assistant/message":
+                            data = rec.get("data", {})
+                            msg = data.get("message", {})
+                            stamp, _ = local_time(rec.get("time"))
+                            for c in msg.get("content", []):
+                                if not isinstance(c, dict):
+                                    continue
+                                ct = c.get("type")
+                                if ct == "text":
+                                    t_val = c.get("text", "").strip()
+                                    if t_val:
+                                        dialogue.append(("assistant", stamp, t_val))
+                                elif ct == "reasoning":
+                                    r_val = c.get("text", "").strip()
+                                    if r_val:
+                                        dialogue.append(("reasoning", stamp, r_val))
+                                elif ct == "tool-call":
+                                    t_name = c.get("name", "tool")
+                                    t_args = c.get("arguments", "")
+                                    dialogue.append(("tool_call", stamp, f"{t_name}: {t_args}"))
+                if not dialogue:
+                    continue
+                if not created_dt:
+                    created, created_dt = local_time(zstd_file.stat().st_mtime)
+                short_id = sid[-8:] if len(sid) >= 8 else sid
+                title = clean_title(title, f"DeepSeek会话_{short_id}")
+                lines = md_header("DeepSeek", title, sid, created, {"消息数": len(dialogue), "工作区路径": cwd})
+                for role, stamp, body in dialogue:
+                    if role == "user":
+                        lines += [f"## 👤 用户提问 ({stamp})", "", text(body), "", "---", ""]
+                    elif role == "assistant":
+                        lines += [f"## 🤖 DeepSeek 回答 ({stamp})", "", text(body), "", "---", ""]
+                    elif role == "reasoning":
+                        lines += [f"<details><summary>💭 思考过程 ({stamp})</summary>", "", text(body), "</details>", ""]
+                    elif role == "tool_call":
+                        tool_name = body.split(":", 1)[0]
+                        lines += [f"<details><summary>🔧 工具调用: {tool_name}</summary>", "", "```json", text(body)[:MAX_TOOL_OUTPUT], "```", "</details>", ""]
+                target_name = f"DeepSeek_{created_dt.strftime('%Y-%m-%d_%H%M%S')}_{filename(title)}_{short_id}.md"
+                archive.save("DeepSeek", sid, target_name, "\n".join(lines))
+                exported_ids.add(sid)
+            except Exception:
+                pass
+
+    # 2. Web JSON backups if available
     chat_roots = []
     configured_root = os.environ.get("DEEPSEEK_DATA_DIR")
     if configured_root:
@@ -381,6 +484,8 @@ def export_deepseek(archive: IncrementalArchive):
         return
     for conv in data:
         cid = str(conv.get("id") or conv.get("conversation_id") or "unknown")
+        if cid in exported_ids:
+            continue
         title = clean_title(conv.get("title") or conv.get("name"), f"DeepSeek会话_{cid[:8]}")
         created, created_dt = local_time(conv.get("created_at") or conv.get("createdAt"))
         lines = md_header("DeepSeek", title, cid, created)
@@ -397,6 +502,106 @@ def export_deepseek(archive: IncrementalArchive):
             lines += [f"## {'👤' if role in {'user', 'human'} else '🤖'} {label} ({stamp})", "", text(body), "", "---", ""]
         target_name = f"DeepSeek_{created_dt.strftime('%Y-%m-%d_%H%M%S')}_{filename(title)}_{cid[:8]}.md"
         archive.save("DeepSeek", cid, target_name, "\n".join(lines))
+        exported_ids.add(cid)
+
+
+def export_qoder(archive: IncrementalArchive):
+    """Export Qoder sessions from ~/.qoder/projects."""
+    qoder_root = configured_path("QODER_PROJECTS_DIR", USER_HOME / ".qoder" / "projects")
+    if not qoder_root.is_dir():
+        return
+
+    for p in sorted(qoder_root.rglob("*.jsonl")):
+        try:
+            sid = p.stem
+            cwd = ""
+            title = ""
+            created_dt = None
+            created = ""
+            dialogue = []
+            with p.open("r", encoding="utf-8", errors="ignore") as fh:
+                for line in fh:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        rec = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+                    typ = rec.get("type")
+                    if typ == "workspace-directories":
+                        dirs = rec.get("directories", [])
+                        if dirs:
+                            cwd = dirs[0]
+                    elif typ == "runtime-config":
+                        if rec.get("timestamp") and not created_dt:
+                            created, created_dt = local_time(rec["timestamp"])
+                    elif typ in ("user", "assistant"):
+                        ts = rec.get("timestamp")
+                        stamp, s_dt = local_time(ts) if ts else ("", None)
+                        if not created_dt and s_dt:
+                            created, created_dt = stamp, s_dt
+                        msg = rec.get("message", {})
+                        role = msg.get("role") or typ
+                        content = msg.get("content", [])
+                        if isinstance(content, str) and content.strip():
+                            dialogue.append((role, stamp, content.strip()))
+                            if role == "user" and not title:
+                                title = content.strip().splitlines()[0]
+                        elif isinstance(content, list):
+                            for c in content:
+                                if not isinstance(c, dict):
+                                    continue
+                                ct = c.get("type")
+                                if ct == "text":
+                                    t_val = c.get("text", "").strip()
+                                    if t_val:
+                                        dialogue.append((role, stamp, t_val))
+                                        if role == "user" and not title:
+                                            lines_t = [l for l in t_val.splitlines() if l.strip() and not l.startswith("#")]
+                                            first_clean = lines_t[0] if lines_t else t_val.splitlines()[0]
+                                            m_quote = re.match(r'^["\']?[A-Za-z]:\\[^"\'\r\n]+["\']?\s*(.*)$', first_clean)
+                                            if m_quote and m_quote.group(1).strip():
+                                                title = m_quote.group(1).strip()
+                                            else:
+                                                title = first_clean
+                                elif ct == "tool_use":
+                                    t_name = c.get("name", "tool")
+                                    t_inp = text(c.get("input", {}))
+                                    dialogue.append(("tool_call", stamp, f"{t_name}: {t_inp}"))
+                                elif ct == "tool_result":
+                                    res_content = text(c.get("content", ""))
+                                    if res_content.strip():
+                                        dialogue.append(("tool_result", stamp, res_content.strip()))
+                                elif ct == "thinking":
+                                    th = c.get("thinking", "").strip()
+                                    if th:
+                                        dialogue.append(("reasoning", stamp, th))
+
+            if not dialogue:
+                continue
+            if not created_dt:
+                created, created_dt = local_time(p.stat().st_mtime)
+            short_id = sid[-8:] if len(sid) >= 8 else sid
+            title = clean_title(title, f"Qoder会话_{short_id}")
+            lines = md_header("Qoder", title, sid, created, {"消息数": len(dialogue), "工作区路径": cwd})
+            for role, stamp, body in dialogue:
+                if role == "user":
+                    lines += [f"## 👤 用户提问 ({stamp})", "", text(body), "", "---", ""]
+                elif role == "assistant":
+                    lines += [f"## 🤖 Qoder 回答 ({stamp})", "", text(body), "", "---", ""]
+                elif role == "reasoning":
+                    lines += [f"<details><summary>💭 思考过程 ({stamp})</summary>", "", text(body), "</details>", ""]
+                elif role == "tool_call":
+                    tool_name = body.split(":", 1)[0]
+                    lines += [f"<details><summary>🔧 工具调用: {tool_name}</summary>", "", "```json", text(body)[:MAX_TOOL_OUTPUT], "```", "</details>", ""]
+                elif role == "tool_result":
+                    lines += [f"<details><summary>🔧 工具执行结果</summary>", "", "```text", text(body)[:MAX_TOOL_OUTPUT], "```", "</details>", ""]
+
+            target_name = f"Qoder_{created_dt.strftime('%Y-%m-%d_%H%M%S')}_{filename(title)}_{short_id}.md"
+            archive.save("Qoder", sid, target_name, "\n".join(lines))
+        except Exception:
+            pass
 
 
 def export_workbuddy(archive: IncrementalArchive):
@@ -566,6 +771,7 @@ def main():
     export_cursor(archive)
     export_workbuddy(archive)
     export_deepseek(archive)
+    export_qoder(archive)
 
     # Synchronize project-categorized Antigravity archive if tools/export_all_chats.py exists
     project_script = REPO_ROOT / "tools" / "export_all_chats.py"
@@ -588,6 +794,14 @@ def main():
             subprocess.run([sys.executable, str(project_chat_script), "--all", "--no-open"], env=env, check=False)
         except Exception as e:
             print(f"[!] 同步项目独立chat目录提示: {e}", file=sys.stderr)
+
+    # Point every AI assistant (AGENTS.md / GEMINI.md / CODEBUDDY.md / .qoder rules) at each project's chat/
+    rules_script = REPO_ROOT / "tools" / "sync_chat_rules.py"
+    if rules_script.is_file() and not args.no_project_sync:
+        try:
+            subprocess.run([sys.executable, str(rules_script)], check=False)
+        except Exception as e:
+            print(f"[!] 同步各AI助手规则文件提示: {e}", file=sys.stderr)
 
     # Build AI_ARCHIVE_INDEX.md
     stats = archive.stats
@@ -615,9 +829,9 @@ def main():
         "",
         "### 📂 目录结构与项目索引导航",
         "",
-        "- **统一全量平铺归档**: 根目录下所有 `Antigravity_*.md`, `Codex_*.md`, `WorkBuddy_*.md`, `Cursor_*.md`",
+        "- **统一全量平铺归档**: 根目录下所有 `Antigravity_*.md`, `Codex_*.md`, `WorkBuddy_*.md`, `Cursor_*.md`, `DeepSeek_*.md`, `Qoder_*.md`",
         "- **Antigravity 按项目分类索引**: 详见 [Antigravity/总览](Antigravity/_总览.md) 及各子工程 `_索引.md`",
-        "- **其他工具分类**: 详见 `Codex/`, `Cursor/`, `WorkBuddy/` 对应工程子目录",
+        "- **其他工具分类**: 详见 `Codex/`, `Cursor/`, `WorkBuddy/`, `DeepSeek/`, `Qoder/` 对应工程子目录",
         "",
     ]
 

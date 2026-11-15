@@ -24,6 +24,44 @@ CCC-UI is the project-level design and delivery standard for the building digita
 - Motion must explain state change or data flow, remain fast, and have a reduced-motion fallback.
 - Responsive behavior must preserve the monitoring task: never hide alarm state or latest measurement behind decorative layout.
 
+## Engineering typography & numeric display standard
+
+Engineering consoles, telemetry tables, and cost-efficiency dashboards must adhere to strict Western-first typography and tabular numeral standards:
+
+1. **Western-first font fallback chain (Anti-serif & clean UI)**:
+   - Never allow serif fonts (e.g., `Times New Roman`, `Georgia`, or system serif fallbacks) to pollute software interfaces.
+   - Western fonts must strictly precede Chinese fonts in the fallback chain:
+     ```css
+     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+       "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB",
+       "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+     --font-num: 'Inter', "SF Pro Display", -apple-system, BlinkMacSystemFont,
+       "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+     --font-mono: 'JetBrains Mono', "SF Mono", ui-monospace, Menlo, Consolas,
+       "Cascadia Code", "Liberation Mono", monospace;
+     ```
+   - Always preload `Inter` (weights 400 to 900) and `JetBrains Mono` for maximum rendering fidelity across Windows, macOS, and Linux.
+
+2. **Tabular numeric metrics (`.font-num` & `tabular-nums`)**:
+   - All input controls, KPI metrics, telemetry timestamps, and table figures must enforce tabular lining numbers to guarantee vertical column alignment and prevent digit jitter:
+     ```css
+     .font-num, .font-numeric, .font-tabular, .tabular-nums {
+       font-family: var(--font-num) !important;
+       font-variant-numeric: tabular-nums lining-nums;
+       font-feature-settings: "tnum" 1, "lnum" 1, "cv05" 1, "cv11" 1;
+       letter-spacing: -0.02em;
+     }
+     ```
+   - Commas `,` and decimal dots `.` must remain compact and elegant without wide Asian monospace padding.
+
+3. **Currency & engineering units styling**:
+   - Currency symbols (`¥`, `$`) must never use full-width characters; wrap in `.font-currency` or `.c-cny` to lock half-width Western baseline alignment.
+   - Engineering units (`m³`, `kg/m³`, `tCO₂e`, `%`, `MPa`, `cm`, `kN`) must be cleanly decoupled from numeric values, styled via `.font-unit` at a slightly reduced scale (e.g. 10-11px) with normal font weight.
+
+4. **Table layout & anti-truncation constraints**:
+   - Table cells (`th`, `td`) with mixed numeric and badge content must enforce `whitespace-nowrap` to prevent awkward line breaks or trailing characters.
+   - Never apply `font-mono` globally to table headers or rows containing Chinese characters; monospace is strictly reserved for pure code, hex hashes, or terminal logs.
+
 ## Component and implementation choices
 
 - Inspect the existing stack before changing it. Keep a plain HTML/CSS/JS surface plain unless migration is explicitly requested.

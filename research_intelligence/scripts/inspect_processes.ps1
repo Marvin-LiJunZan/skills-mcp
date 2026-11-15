@@ -1,0 +1,1 @@
+Get-Process -Id 35424,52276,55888,15596 -ErrorAction SilentlyContinue | Select-Object Id,ProcessName,CPU,WorkingSet64,StartTime | ConvertTo-Json -Compress

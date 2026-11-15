@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "project_root": "C:\\JunzanLi_project\\constitutive_relation\\Scientific_Curve_Reconstruction_20261104",
+  "project_readme": "README.md",
+  "manifest_dir": "00_manifest",
+  "canonical_registry": "00_manifest/curve_registry.csv",
+  "joint_registry": "00_manifest/joint_238_curve_registry.csv",
+  "point_level_table": "00_manifest/curve_points_long.csv",
+  "datasets": [
+    {
+      "id": "LSTM94_RAC",
+      "label": "94条文献提取曲线",
+      "count": 94,
+      "material_domain": "再生骨料混凝土（RAC）",
+      "root": "01_LSTM94",
+      "data": "01_LSTM94/data/LSTM94_dataset_curves_final.xlsx",
+      "source_papers": "01_LSTM94/papers/source_papers",
+      "markdown": "01_LSTM94/markdown",
+      "figure_candidates": "01_LSTM94/preferred_figure_crops_v2",
+      "pairing_manifest": "00_manifest/LSTM94_curve_to_figure_pair_status_v2.csv",
+      "independent_unit": "source paper + curve/specimen ID",
+      "use_for": "literature figure-to-data training and cross-paper generalization",
+      "do_not_merge_as_same_material_domain": true
+    },
+    {
+      "id": "Chen144_FreezeThaw",
+      "label": "144条冻融实验曲线",
+      "count": 144,
+      "material_domain": "普通混凝土冻融循环试验",
+      "root": "02_Chen144",
+      "data": "02_Chen144/data/Chen144_raw_curve_wide_144_recovered.csv",
+      "point_data": "02_Chen144/data/Chen144_all_origin_curves_points.csv",
+      "source_papers": "02_Chen144/papers",
+      "markdown": "02_Chen144/markdown",
+      "origin_sources": "02_Chen144/origin_sources",
+      "figure_images": "02_Chen144/figure_images",
+      "training_pairs": "02_Chen144/training_pairs",
+      "independent_unit": "specimen ID / mix / freeze-thaw group",
+      "use_for": "real measured curve and figure correspondence validation",
+      "do_not_merge_as_same_material_domain": true
+    }
+  ],
+  "totals": {
+    "curve_count": 238,
+    "raw_point_count": 790046,
+    "meaning": "A cross-source registry for figure extraction and indexing, not a pooled homogeneous constitutive training domain."
+  },
+  "existing_models_and_artifacts": {
+    "project_status": "00_manifest/PROJECT_STATUS_20261104.md",
+    "dataset_quality": "00_manifest/dataset_quality_report.json",
+    "synthetic_charts": 952,
+    "synthetic_instance_masks": 1849,
+    "split": "train 492 charts / validation 176 / held-out source test 284",
+    "current_caution": "Synthetic-chart metrics are not real-paper figure extraction metrics. Validate source-level figure-to-curve mapping, axis calibration and held-out paper generalization before claiming real-figure performance."
+  },
+  "integration_rules": [
+    "Do not overwrite the original LSTM94 or Chen144 source datasets.",
+    "Do not merge RAC and freeze-thaw ordinary-concrete curves into one material-domain training split.",
+    "Use paper/source-level grouped splits for literature curves and specimen/group-level splits for Chen144.",
+    "Keep original PDF, Markdown, figure/page image, caption, DOI, page, figure number and extraction method attached to every newly collected curve.",
+    "Record vector-PDF extraction, image segmentation, OCR, axis calibration and manual correction as separate provenance fields."
+  ]
+}

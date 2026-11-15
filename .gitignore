@@ -15,6 +15,8 @@ skills/lieflat-less-ai-tone/
 skills/paperjury/
 skills/scientific-agent-skills/
 skills/spark-to-paper-skills/
+skills/figgenie-paper-diagram-skill/
+skills/nature-skills-upstream/
 # Secrets / large artifacts
 .env
 .env.*
@@ -42,3 +44,15 @@ __pycache__/
 # ResearchOS Turbo Index Cache
 hub/.turbo_index_cache.json
 hub/
+
+# Literature PDFs, runtime state, ad-hoc experiment & debug artifacts
+01_literature/
+literature/
+research_intelligence/output/
+research_intelligence/logs/
+research_intelligence/state/
+chinese_villa_bim_cad/
+article_page_debug.png
+manuscript_20261107.tex
+test_board.kicad_prl
+.qoder/

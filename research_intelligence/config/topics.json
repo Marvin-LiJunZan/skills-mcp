@@ -1,0 +1,324 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-11-05",
+  "domains": [
+    {
+      "id": "materials",
+      "name": "土木材料与材料基因组",
+      "priority": 1,
+      "projects": [
+        "constitutive_relation",
+        "grouting_materials",
+        "南疆固废基混凝土"
+      ],
+      "openalex_queries": [
+        "cement concrete constitutive stress strain",
+        "cementitious materials microstructure machine learning materials genome inverse design"
+      ],
+      "arxiv_queries": [],
+      "cnki_queries": [
+        "混凝土 本构 应力应变 全曲线",
+        "水泥基材料 微观结构 机器学习",
+        "材料基因组 混凝土 逆向设计",
+        "固废基混凝土 多尺度 建模"
+      ],
+      "keywords": [
+        "concrete",
+        "cement",
+        "cementitious",
+        "UHPC",
+        "ECC",
+        "recycled aggregate",
+        "constitutive",
+        "stress-strain",
+        "freeze-thaw",
+        "materials genome",
+        "microstructure",
+        "hydration",
+        "interface",
+        "durability",
+        "inverse design",
+        "混凝土",
+        "水泥基",
+        "本构",
+        "应力应变",
+        "材料基因组",
+        "微观结构",
+        "冻融",
+        "固废",
+        "recycled aggregate concrete",
+        "concrete constitutive model",
+        "stress-strain curve",
+        "freeze-thaw concrete",
+        "concrete microstructure",
+        "concrete mixture",
+        "cement-based materials",
+        "concrete genome"
+      ],
+      "method_signals": [
+        "physics-informed",
+        "PINN",
+        "graph neural",
+        "transformer",
+        "Mamba",
+        "diffusion",
+        "inverse design",
+        "multi-scale",
+        "molecular dynamics",
+        "machine learning",
+        "generative",
+        "active learning"
+      ],
+      "target_questions": [
+        "从组成/微观结构到性能的可解释映射",
+        "本构全曲线重建与物理约束",
+        "跨配合比/跨材料域泛化",
+        "实验数据与文献图表自动数字化"
+      ]
+    },
+    {
+      "id": "smart_construction",
+      "name": "智能建造与基础设施",
+      "priority": 1,
+      "projects": [
+        "深南项目",
+        "pit_support_topology",
+        "BIM_world_model",
+        "350kmh_bridge"
+      ],
+      "openalex_queries": [
+        "intelligent construction digital twin BIM infrastructure robotics",
+        "tunnel face multimodal vision point cloud geotechnical engineering monitoring"
+      ],
+      "arxiv_queries": [
+        "all:\"construction\" AND (all:\"digital twin\" OR all:\"vision language model\" OR all:\"robotics\")",
+        "all:\"point cloud\" AND (all:\"vision-language\" OR all:\"foundation model\")"
+      ],
+      "cnki_queries": [
+        "智能建造 大模型 多模态",
+        "BIM 数字孪生 施工",
+        "隧道 掌子面 图像识别 围岩分级",
+        "桥梁 智能施工 监测 机器人"
+      ],
+      "keywords": [
+        "construction automation",
+        "intelligent construction",
+        "BIM",
+        "digital twin",
+        "infrastructure",
+        "tunnel",
+        "bridge",
+        "geotechnical",
+        "rock mass",
+        "point cloud",
+        "robotics",
+        "structural health monitoring",
+        "施工自动化",
+        "智能建造",
+        "数字孪生",
+        "隧道",
+        "掌子面",
+        "围岩",
+        "桥梁",
+        "点云",
+        "tunnel face",
+        "rock discontinuity",
+        "rock mass classification",
+        "geotechnical engineering",
+        "road infrastructure",
+        "bridge inspection",
+        "tunnel construction",
+        "construction robotics",
+        "infrastructure digital twin",
+        "point cloud reconstruction",
+        "BIM photogrammetry"
+      ],
+      "method_signals": [
+        "multimodal",
+        "vision-language",
+        "foundation model",
+        "world model",
+        "robotics",
+        "reinforcement learning",
+        "digital twin",
+        "graph neural",
+        "3D reconstruction",
+        "point cloud",
+        "agent"
+      ],
+      "target_questions": [
+        "多模态工程感知",
+        "施工过程世界模型",
+        "工程知识驱动的智能决策",
+        "真实工程数据上的泛化验证"
+      ]
+    },
+    {
+      "id": "frontier_ai",
+      "name": "大模型与前沿人工智能",
+      "priority": 1,
+      "projects": [
+        "skills_mcp",
+        "深南项目",
+        "BIM_world_model",
+        "scientific_figure_data"
+      ],
+      "openalex_queries": [
+        "large language model agent tool use retrieval augmented generation",
+        "multimodal foundation model vision language scientific discovery AI for science"
+      ],
+      "arxiv_queries": [
+        "all:\"large language model\" AND (all:agent OR all:\"tool use\" OR all:\"multi-agent\")",
+        "all:\"multimodal\" AND (all:\"vision language model\" OR all:\"world model\" OR all:\"AI for science\")",
+        "all:\"retrieval augmented generation\" OR all:GraphRAG"
+      ],
+      "cnki_queries": [
+        "大语言模型 智能体 工具调用",
+        "多模态大模型 视觉语言模型",
+        "检索增强生成 知识图谱 工程",
+        "AI for Science 科学发现"
+      ],
+      "keywords": [
+        "large language model",
+        "LLM",
+        "agent",
+        "multi-agent",
+        "tool use",
+        "MCP",
+        "RAG",
+        "GraphRAG",
+        "multimodal",
+        "vision-language",
+        "foundation model",
+        "world model",
+        "AI for Science",
+        "scientific discovery",
+        "reasoning",
+        "reinforcement learning",
+        "大语言模型",
+        "智能体",
+        "工具调用",
+        "多模态",
+        "世界模型",
+        "科学发现",
+        "LLM agent",
+        "agentic workflow",
+        "multi-agent system",
+        "tool-using agent",
+        "multimodal foundation model",
+        "vision-language model",
+        "retrieval augmented generation",
+        "agent skill evolution",
+        "AI agent evaluation"
+      ],
+      "method_signals": [
+        "agent",
+        "tool use",
+        "MCP",
+        "RAG",
+        "GraphRAG",
+        "multimodal",
+        "vision-language",
+        "world model",
+        "reinforcement learning",
+        "reasoning",
+        "self-evolving",
+        "meta-skill",
+        "AI for science"
+      ],
+      "target_questions": [
+        "Agent自主任务执行与工具可靠性",
+        "技能生成/评价/进化",
+        "多模态工程基础模型",
+        "科研知识发现与假设生成"
+      ]
+    },
+    {
+      "id": "scientific_data",
+      "name": "科学图表与科研数据自动提取",
+      "priority": 1,
+      "projects": [
+        "Scientific_Curve_Reconstruction_20261104",
+        "constitutive_relation"
+      ],
+      "openalex_queries": [
+        "scientific figure understanding chart data extraction plot digitization",
+        "document intelligence scientific chart curve reconstruction data extraction"
+      ],
+      "arxiv_queries": [
+        "all:\"chart understanding\" AND (all:\"scientific\" OR all:\"plot\")",
+        "all:\"plot digitization\" OR all:\"scientific figure\" OR all:\"chart parsing\""
+      ],
+      "cnki_queries": [
+        "科学图表 数据提取 曲线数字化",
+        "论文图表 自动识别 数据重建",
+        "应力应变曲线 图像 数字化"
+      ],
+      "keywords": [
+        "scientific figure",
+        "chart understanding",
+        "plot digitization",
+        "curve extraction",
+        "chart parsing",
+        "document intelligence",
+        "figure-to-data",
+        "stress-strain curve",
+        "scientific document",
+        "图表识别",
+        "曲线提取",
+        "数据数字化",
+        "应力应变曲线",
+        "scientific chart",
+        "chart data extraction",
+        "scientific figure extraction",
+        "line chart",
+        "curve reconstruction",
+        "figure data extraction",
+        "plot parsing",
+        "data digitization",
+        "scientific document understanding",
+        "stress-strain curve extraction"
+      ],
+      "method_signals": [
+        "vision transformer",
+        "Mask2Former",
+        "Mamba",
+        "instance segmentation",
+        "OCR",
+        "layout analysis",
+        "vector graphics",
+        "coordinate calibration",
+        "chart parser",
+        "document understanding"
+      ],
+      "target_questions": [
+        "从原始PDF图表恢复结构化数值",
+        "矢量图与位图联合解析",
+        "多曲线实例分割和坐标标定",
+        "跨论文/跨图形风格泛化"
+      ]
+    }
+  ],
+  "cross_domain_transfer": [
+    {
+      "source": "医学影像与视觉基础模型",
+      "target": "混凝土CT、孔隙、裂缝和掌子面识别"
+    },
+    {
+      "source": "机器人与世界模型",
+      "target": "智能施工、隧道施工过程预测和爆破决策"
+    },
+    {
+      "source": "材料信息学与生成模型",
+      "target": "固废基混凝土配合比逆向设计和本构生成"
+    },
+    {
+      "source": "LLM Agent与工具调用",
+      "target": "Skills-MCP科研工作流自动执行和技能进化"
+    },
+    {
+      "source": "科学图表理解",
+      "target": "文献曲线数据集自动扩充和本构模型训练"
+    }
+  ]
+}

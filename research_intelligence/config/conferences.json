@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-11-05",
+  "source_catalog": "ccf_v7_2026",
+  "official_directory_url": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+  "note": "CCF category is not hard-coded here because the official 2026 directory must be parsed and checked by venue and discipline. The list below is a monitoring set, not a claim that every venue is CCF A.",
+  "venues": [
+    {
+      "acronym": "NeurIPS",
+      "name": "Neural Information Processing Systems",
+      "domains": [
+        "frontier_ai",
+        "scientific_data"
+      ],
+      "peer_reviewed": true,
+      "classification_status": "verify against CCF 2026 seventh edition and conference year"
+    },
+    {
+      "acronym": "ICML",
+      "name": "International Conference on Machine Learning",
+      "domains": [
+        "frontier_ai",
+        "scientific_data"
+      ],
+      "peer_reviewed": true,
+      "classification_status": "verify against CCF 2026 seventh edition and conference year"
+    },
+    {
+      "acronym": "ICLR",
+      "name": "International Conference on Learning Representations",
+      "domains": [
+        "frontier_ai",
+        "scientific_data"
+      ],
+      "peer_reviewed": true,
+      "classification_status": "verify against CCF 2026 seventh edition and conference year"
+    },
+    {
+      "acronym": "ACL",
+      "name": "Annual Meeting of the Association for Computational Linguistics",
+      "domains": [
+        "frontier_ai"
+      ],
+      "peer_reviewed": true,
+      "classification_status": "verify against CCF 2026 seventh edition and conference year"
+    },
+    {
+      "acronym": "EMNLP",
+      "name": "Conference on Empirical Methods in Natural Language Processing",
+      "domains": [
+        "frontier_ai"
+      ],
+      "peer_reviewed": true,
+      "classification_status": "verify against CCF 2026 seventh edition and conference year"
+    },
+    {
+      "acronym": "AAAI",
+      "name": "AAAI Conference on Artificial Intelligence",
+      "domains": [
+        "frontier_ai",
+        "smart_construction"
+      ],
+      "peer_reviewed": true,
+      "classification_status": "verify against CCF 2026 seventh edition and conference year"
+    },
+    {
+      "acronym": "IJCAI",
+      "name": "International Joint Conference on Artificial Intelligence",
+      "domains": [
+        "frontier_ai",
+        "smart_construction"
+      ],
+      "peer_reviewed": true,
+      "classification_status": "verify against CCF 2026 seventh edition and conference year"
+    },
+    {
+      "acronym": "CVPR",
+      "name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "domains": [
+        "frontier_ai",
+        "scientific_data",
+        "smart_construction"
+      ],
+      "peer_reviewed": true,
+      "classification_status": "verify against CCF 2026 seventh edition and conference year"
+    },
+    {
+      "acronym": "ICCV",
+      "name": "IEEE/CVF International Conference on Computer Vision",
+      "domains": [
+        "frontier_ai",
+        "scientific_data",
+        "smart_construction"
+      ],
+      "peer_reviewed": true,
+      "classification_status": "verify against CCF 2026 seventh edition and conference year"
+    },
+    {
+      "acronym": "ECCV",
+      "name": "European Conference on Computer Vision",
+      "domains": [
+        "frontier_ai",
+        "scientific_data",
+        "smart_construction"
+      ],
+      "peer_reviewed": true,
+      "classification_status": "verify against CCF 2026 seventh edition and conference year"
+    },
+    {
+      "acronym": "ACM Multimedia",
+      "name": "ACM International Conference on Multimedia",
+      "domains": [
+        "frontier_ai",
+        "scientific_data"
+      ],
+      "peer_reviewed": true,
+      "classification_status": "verify against CCF 2026 seventh edition and conference year"
+    },
+    {
+      "acronym": "KDD",
+      "name": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
+      "domains": [
+        "frontier_ai",
+        "scientific_data"
+      ],
+      "peer_reviewed": true,
+      "classification_status": "verify against CCF 2026 seventh edition and conference year"
+    },
+    {
+      "acronym": "AAMAS",
+      "name": "International Conference on Autonomous Agents and Multiagent Systems",
+      "domains": [
+        "frontier_ai",
+        "smart_construction"
+      ],
+      "peer_reviewed": true,
+      "classification_status": "verify against CCF 2026 seventh edition and conference year"
+    },
+    {
+      "acronym": "COLM",
+      "name": "Conference on Language Modeling",
+      "domains": [
+        "frontier_ai"
+      ],
+      "peer_reviewed": true,
+      "classification_status": "verify against CCF 2026 seventh edition and conference year"
+    },
+    {
+      "acronym": "MLSys",
+      "name": "Conference on Machine Learning and Systems",
+      "domains": [
+        "frontier_ai",
+        "scientific_data"
+      ],
+      "peer_reviewed": true,
+      "classification_status": "verify against CCF 2026 seventh edition and conference year"
+    },
+    {
+      "acronym": "ICRA",
+      "name": "IEEE International Conference on Robotics and Automation",
+      "domains": [
+        "smart_construction",
+        "frontier_ai"
+      ],
+      "peer_reviewed": true,
+      "classification_status": "verify against CCF 2026 seventh edition and conference year"
+    },
+    {
+      "acronym": "IROS",
+      "name": "IEEE/RSJ International Conference on Intelligent Robots and Systems",
+      "domains": [
+        "smart_construction",
+        "frontier_ai"
+      ],
+      "peer_reviewed": true,
+      "classification_status": "verify against CCF 2026 seventh edition and conference year"
+    },
+    {
+      "acronym": "RSS",
+      "name": "Robotics: Science and Systems",
+      "domains": [
+        "smart_construction",
+        "frontier_ai"
+      ],
+      "peer_reviewed": true,
+      "classification_status": "verify against CCF 2026 seventh edition and conference year"
+    },
+    {
+      "acronym": "CoRL",
+      "name": "Conference on Robot Learning",
+      "domains": [
+        "smart_construction",
+        "frontier_ai"
+      ],
+      "peer_reviewed": true,
+      "classification_status": "verify against CCF 2026 seventh edition and conference year"
+    },
+    {
+      "acronym": "WACV",
+      "name": "IEEE/CVF Winter Conference on Applications of Computer Vision",
+      "domains": [
+        "frontier_ai",
+        "scientific_data"
+      ],
+      "peer_reviewed": true,
+      "classification_status": "verify against CCF 2026 seventh edition and conference year"
+    },
+    {
+      "acronym": "SIGGRAPH",
+      "name": "ACM SIGGRAPH Conference",
+      "domains": [
+        "scientific_data",
+        "smart_construction"
+      ],
+      "peer_reviewed": true,
+      "classification_status": "verify against CCF 2026 seventh edition and conference year"
+    }
+  ]
+}

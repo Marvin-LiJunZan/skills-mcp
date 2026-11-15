@@ -386,6 +386,27 @@ class NativeConverter(BaseConverter):
     def convert(self, pdf_path: Path, output_dir: Path, use_gpu: bool = True) -> Path:
         import fitz
         output_file = output_dir / f"{pdf_path.stem}.md"
+        images_dir = output_dir / "images"
+        images_dir.mkdir(parents=True, exist_ok=True)
+
+        # 0. Try pymupdf4llm first (extracts layout, tables, and embedded images into markdown)
+        try:
+            import pymupdf4llm
+            md_text = pymupdf4llm.to_markdown(
+                str(pdf_path),
+                write_images=True,
+                image_path=str(images_dir),
+                image_format="png"
+            )
+            if md_text and md_text.strip():
+                # Normalize image links to relative paths: images/<filename>
+                abs_prefix = str(images_dir).replace("\\", "/")
+                md_text = md_text.replace("\\", "/")
+                md_text = md_text.replace(abs_prefix + "/", "images/")
+                output_file.write_text(md_text, encoding='utf-8')
+                return output_file
+        except Exception as e:
+            print(f"[Info] pymupdf4llm fallback to standard PyMuPDF: {e}")
 
         # 1. Extract tables with pdfplumber if installed
         tables_by_page = {}
@@ -399,12 +420,26 @@ class NativeConverter(BaseConverter):
         except Exception:
             pass
 
-        # 2. Extract text & layout with PyMuPDF
+        # 2. Extract text, images & layout with PyMuPDF
         doc = fitz.open(str(pdf_path))
         markdown_sections = []
 
         for p_idx, page in enumerate(doc):
             markdown_sections.append(f"\n<!-- Page {p_idx + 1} -->\n")
+
+            # Extract embedded images on this page
+            img_list = page.get_images(full=True)
+            for img_idx, img_info in enumerate(img_list):
+                xref = img_info[0]
+                try:
+                    base_img = doc.extract_image(xref)
+                    img_bytes = base_img["image"]
+                    img_ext = base_img.get("ext", "png")
+                    img_name = f"{pdf_path.stem}_p{p_idx+1}_img{img_idx+1}.{img_ext}"
+                    (images_dir / img_name).write_bytes(img_bytes)
+                    markdown_sections.append(f"![Figure p{p_idx+1}-{img_idx+1}](images/{img_name})")
+                except Exception:
+                    pass
             
             # Insert extracted tables for this page first if available
             if p_idx in tables_by_page:

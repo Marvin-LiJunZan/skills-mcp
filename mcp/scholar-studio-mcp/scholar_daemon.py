@@ -439,6 +439,27 @@ class ScholarDaemonHandler(BaseHTTPRequestHandler):
                 res = ingest_searched_paper(body["paper"], body["project_dir"])
                 self._send_json(res)
 
+            elif path == "/api/scholar/to-word":
+                res = convert_to_journal_word(
+                    body["source"],
+                    body.get("template", "elsevier"),
+                    body.get("bib"),
+                    body.get("output")
+                )
+                self._send_json(res)
+
+            elif path == "/api/scholar/word-tool":
+                res = audit_or_extract_word(body["docx"], body.get("action", "audit"))
+                self._send_json(res)
+
+            elif path == "/api/scholar/ocr-pdf":
+                res = ocr_and_extract_pdf(body["pdf_path"], body.get("project_dir"), body.get("engine", "auto"))
+                self._send_json(res)
+
+            elif path == "/api/scholar/translate-pdf":
+                res = translate_pdf_document(body["pdf_path"], body.get("project_dir"), body.get("mode", "auto"))
+                self._send_json(res)
+
             else:
                 self._send_json({"status": "error", "message": f"Unknown endpoint {path}"}, 404)
         except Exception as e:

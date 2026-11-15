@@ -1,0 +1,6 @@
+state/
+vendor/
+server.log
+__pycache__/
+*.pyc
+check.js

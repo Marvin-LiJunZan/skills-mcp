@@ -1,0 +1,2 @@
+Get-ScheduledTask -TaskName 'SkillsMCP-DailyResearchIntelligence' | Select-Object TaskName,State,TaskPath | ConvertTo-Json -Compress
+Get-ScheduledTaskInfo -TaskName 'SkillsMCP-DailyResearchIntelligence' | Select-Object LastRunTime,NextRunTime,LastTaskResult | ConvertTo-Json -Compress
