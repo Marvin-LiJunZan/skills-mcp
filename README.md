@@ -119,6 +119,13 @@ flowchart TD
 * **`arxiv-digest` / `survey-builder`**: 每日最新预印本雷达监控与领域综述生成器。
 
 ### 3. ✍️ 顶级学术论文写作、去“AI味”与高保真排版 (Manuscript & De-AI)
+
+以下两张图来自 LaTeX 转 Word 工具的示例文档。点击预览可打开对应的 DOCX，检查表格、子图和题注的排版。
+
+| Word 三线表 | 四幅子图的组合排版 |
+| --- | --- |
+| [![Word 示例页面中的三线表与表注](skills/tex-to-word-converter/demo_output/preview_three_line_table.png)](skills/tex-to-word-converter/demo_output/Publication_Grade_Three_Line_Table_Demo.docx) | [![按两行两列排版的四幅曲线图](skills/tex-to-word-converter/demo_output/preview_2x2_subfigures.png)](skills/tex-to-word-converter/demo_output/Publication_Grade_2x2_Subfigures_Demo.docx) |
+
 * **`anti-defensive-writing`**: 破除学术“防御性写作”，消除过度免责、心虚词汇与流水账叙事，建立自信有力的顶刊成果发布会式论述。
 * **`human-writing` / `humanizer` / `humanizer-zh` / `sepia`**: 深度清洗 "delve into", "pave the way", "vital role" 等高频 AI 套话，还原地道英语与母语级学者表达；`humanizer-zh` 升级内置**“中文学术论文去 AI 味 15 阶实战规范（导师圈红字专项治理）”**，重点整治机械三连排比、空洞修辞、万能连接词与心虚被动句。
 * **`PaperSpine`**: 论文逻辑脊椎骨架构建，确保从 Abstract 到 Conclusion 全文因果闭环。
@@ -133,12 +140,32 @@ flowchart TD
 * **`ccc-paper-converter`**: 借助 GPU 多引擎（MinerU / Docling）将 PDF 论文逆向解析为带公式与表格的高保真 Markdown。
 
 ### 4. 📊 出版级学术图表设计与可视化 (Scientific Visualization)
+
+**Vivid 绘图工作台**可以按任务、数据特征或图形名称筛选模板。下图是本地工作台的实际界面，左侧选择图表类别，中间预览图形，再进入模板替换数据。[Vivid 项目与工作台说明](https://github.com/yjz211/vivid-illustration-skill)
+
+[![Vivid 绘图工作台，可按类型浏览图表，预览环形分组柱状图、雷达山脊图和三维分组柱状图](docs/images/vivid-workbench.jpg)](docs/images/vivid-workbench.jpg)
+
+| 预测值与实测值吻合得怎样？ | 哪些特征之间的交互较强？ |
+| --- | --- |
+| ![抗压强度实测值与预测值散点图，边缘展示训练集和测试集的分布](skills/ccc-academic-figure-style/parity_with_marginals_standard.png) | ![SHAP 特征交互网络，节点表示特征，连线表示特征间的交互](skills/ccc-academic-figure-style/references/shap-interaction-network-single.png) |
+| 对照 1∶1 线检查预测偏差，再比较训练集与测试集的分布。 | 从节点之间的连线辨认交互较强的特征组合。 |
+
 * **`academic-figure-skill` / `nature-figure`**: 严格遵循 Nature / Science 规范的多面板复合矢量图（PDF/SVG/600+ DPI TIFF）生成。
 * **`ccc-academic-figure-style`**: 蓝金/红蓝学术配色、白心柱状图、3D 体素一致性配色方案规范。
 * **`scipilot-figure-skill`**: 图表严谨性自检（色盲友好度、防误导双Y轴拦截、离群值真实分布呈现）。
 * **`mermaid-charts` / `roughjs-design`**: 交互式流程图、概念手绘草图与系统架构图生成。
 
 ### 5. 🏛️ 国家基金申报与企业研发管理 (Grant Writing & R&D Management)
+
+工程研发项目在不同阶段使用不同的交付文档。下图对应仓库的[工程研发申报与验收模板](skills/engineering-grant-reporting/templates/word/)。
+
+```mermaid
+flowchart LR
+    A["立项申报<br/>项目申报书"] --> B["中期检查<br/>进展情况表"]
+    B --> C["成果归档<br/>成果与知识产权核验表"]
+    C --> D["结题验收<br/>验收申请表与材料汇编"]
+```
+
 * **`nsfc-proposal`**: 2026 最新国家自然科学基金全流程申报工作流（青年/面上/优青/杰青）。
 * **`fund-background-writer` / `fund-literature-review-writer`**: 立项依据、战略需求与国内外研究现状文献评述撰写。
 * **`fund-research-content-writer` / `fund-technical-route-writer`**: 关键科学问题凝练、技术路线图设计与创新特色提炼。
