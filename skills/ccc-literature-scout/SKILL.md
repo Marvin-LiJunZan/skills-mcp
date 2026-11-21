@@ -157,3 +157,13 @@ literature_project/
 ├── introduction_draft.tex                                         (5-stage publication LaTeX)
 └── introduction_draft.md                                          (Markdown preview)
 ```
+
+---
+
+## 🇨🇳 中国知网 (CNKI) 与高校认证检索集成
+
+本技能已正式集成中国知网（CNKI）检索模块与高校购买权限（如广东工业大学 GDUT 统一认证），支持一框检索、高级专业检索式与中文硕博士学位论文/期刊元数据抓取：
+
+- **详细使用指南**：[docs/cnki_integration_guide.md](docs/cnki_integration_guide.md)
+- **本地环境入口**：C:\JunzanLi_project\skills_mcp\python\envs\ccc-docling\Scripts\cnki-mcp.exe
+- **支持语法**：	ool search <关键词>, --advanced <专业检索式>, --journal <期刊名>

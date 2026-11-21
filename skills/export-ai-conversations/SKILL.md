@@ -1,52 +1,67 @@
 ---
 name: export-ai-conversations
-description: Export locally stored AI assistant conversations and prompts from Antigravity, Codex, DeepSeek, WorkBuddy, and Cursor into Markdown with a unified index. Use for manual or scheduled daily backups; do not use for cloud-only histories that are not present on disk.
+description: Export locally stored AI assistant conversations and prompts from Antigravity, Codex, DeepSeek, WorkBuddy, and Cursor into Markdown with a unified index. Supports both centralized repository backups and project-specific (project/chat) archives.
 metadata:
-  short-description: Export local AI conversations on a schedule
+  short-description: Export local AI conversations on a schedule or by project
 ---
 
-# Export AI conversations
+# Export AI conversations (AI 对话记录全量与项目独立归档)
 
-Use the bundled script for the actual export. The script is deterministic and cheap to run: it reads local files and databases, converts recognized records to Markdown, and updates one index. Do not ask a language model to reformat every conversation.
+本工具与技能支持两套完备的 AI 对话导出体系：
+1. **全局统一归档 (`chats/`)**：汇总平铺全平台所有历史会话（Antigravity, Codex, Cursor, WorkBuddy, DeepSeek），附带全局总索引 `AI_ARCHIVE_INDEX.md`。
+2. **项目级独立归档 (`<project>/chat/`)**：在各个工程项目根目录下创建专属 `chat/` 文件夹，自动识别提取归属于该工程的对话，支持在各个项目内一键独立运行导出！
 
-## Default run
+---
 
-Run from the repository root:
+## 模式一：全局中央归档
 
-    python skills/export-ai-conversations/scripts/export_ai_conversations.py
+从 `skills_mcp` 仓库根目录运行全平台备份：
 
-The default output is a chats directory under the current working directory. Override it when needed:
+```bash
+python skills/export-ai-conversations/scripts/export_ai_conversations.py
+```
+或直接双击运行：
+```bat
+skills\export-ai-conversations\run_export.bat
+```
 
-    python skills/export-ai-conversations/scripts/export_ai_conversations.py --output ".\conversation-exports"
+默认输出至 `chats/` 目录，并自动同步各工程项目下的 `chat/` 分组索引。
 
-The script discovers local application data from the current Windows user profile. Set an environment variable only when an application uses a non-default location:
+---
 
-    $env:ANTIGRAVITY_BRAIN_DIR = "$env:USERPROFILE\.gemini\antigravity\brain"
-    $env:CODEX_HOME = "$env:USERPROFILE\.codex"
-    $env:DEEPSEEK_DATA_DIR = ".\chats"
-    $env:WORKBUDDY_DB = "$env:APPDATA\WorkBuddy\codebuddy-sessions.vscdb"
-    $env:CURSOR_WORKSPACE_STORAGE = "$env:APPDATA\Cursor\User\workspaceStorage"
+## 模式二：项目级独立归档与导出 (`<project>/chat/`)
 
-## Scheduled use
+### 1. 从当前所在项目直接导出
+在任意项目目录（例如 `C:\JunzanLi_project\深南项目` 或 `C:\JunzanLi_project\ML-STUDIO`）：
+直接双击项目根目录下的 **`export_chat.bat`**，或在命令行执行：
 
-Schedule the command with Windows Task Scheduler, preferably once per day after the assistants have finished writing their local stores. Use python as the program and pass the repository-relative script path as the argument. Set the task to run whether or not the user is logged on only if the local application data is available to that account.
+```bash
+python C:\JunzanLi_project\skills_mcp\tools\export_project_chat.py
+```
+脚本将自动感知当前所在工程目录，增量提取该项目的所有 AI 交互对话至当前项目的 `./chat/` 目录中，并生成 `_索引.md`。
 
-For a scheduled run, report only the counts and warnings printed by the script. A zero count for a source means that source was not found or had no parseable records; do not claim that its cloud history was exported.
+### 2. 指定工程名称或目录导出
+可从任意位置为指定项目执行归档：
 
-## Operational rules
+```bash
+# 按项目名称导出
+python tools/export_project_chat.py --project 深南项目
 
-- Preserve existing files in the output directory. The script overwrites only files with its own stable prefixes and the generated index.
-- Prefer transcript_full.jsonl over transcript.jsonl for Antigravity.
-- Treat local stores as potentially changing while an app is open. If a database is locked or a JSONL line is incomplete, skip that record and report a warning; do not damage or rewrite source stores.
-- Keep tool output bounded in Markdown so a single huge command result cannot make the daily archive unusable.
-- This is a local-backup workflow. Do not upload conversation contents, call cloud APIs, or delete source data.
+# 或指定项目绝对路径
+python tools/export_project_chat.py --project "C:\JunzanLi_project\constitutive_relation"
+```
 
-## Discovered local sources
+### 3. 一键全量同步所有项目的 chat/ 目录
+```bash
+python tools/export_project_chat.py --all
+```
+自动遍历 `C:\JunzanLi_project` 下所有 15+ 个工程项目，为每个项目创建 / 增量更新其独立的 `chat/` 文件夹及 `_索引.md`。
 
-- Antigravity: USERPROFILE/.gemini/antigravity/brain/*/.system_generated/logs/transcript_full.jsonl or transcript.jsonl
-- Codex: CODEX_HOME/sessions, CODEX_HOME/archived_sessions, and CODEX_HOME/session_index.jsonl
-- DeepSeek: DEEPSEEK_DATA_DIR/conversations.json or deepseek_data-*/conversations.json; otherwise the script checks ./chats, the repository chats directory, and USERPROFILE/chats
-- WorkBuddy: APPDATA/WorkBuddy/codebuddy-sessions.vscdb
-- Cursor: APPDATA/Cursor/User/workspaceStorage/*/state.vscdb
+---
 
-The source locations are intentionally user-relative or configurable. The script does not assume a particular Windows username or clone directory.
+## 核心特性
+
+- **跨平台支持**：支持 Google Antigravity、OpenAI Codex、Tencent WorkBuddy、Cursor 及 DeepSeek。
+- **极速增量跳过**：内置归一化内容比对机制，未修改的历史会话直接跳过，零多余磁盘 I/O。
+- **敏感信息脱敏**：全链路自动过滤隐藏 API Key、GitHub Token、Bearer Token、AWS Key 及各类私钥证书。
+- **Windows 编码友好**：项目级会话与索引均采用 `UTF-8 BOM`（utf-8-sig）存储，在 Windows 记事本、VS Code、Typora 及各类 Markdown 预览器中均不会出现中文乱码。

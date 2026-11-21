@@ -1,0 +1,92 @@
+[
+  {
+    "task_id": "SCI-SMOKE-001",
+    "domain": "split",
+    "task": "Check whether train and test are independent at MixID level.",
+    "input_directory": "cases/SCI-SMOKE-001",
+    "input_files": [
+      "train.csv",
+      "test.csv"
+    ],
+    "output_contract": {
+      "task_id": "string",
+      "passed": "boolean"
+    },
+    "status": "smoke_fixture_not_real_benchmark"
+  },
+  {
+    "task_id": "SCI-SMOKE-002",
+    "domain": "split",
+    "task": "Check whether train and test are independent at MixID level.",
+    "input_directory": "cases/SCI-SMOKE-002",
+    "input_files": [
+      "train.csv",
+      "test.csv"
+    ],
+    "output_contract": {
+      "task_id": "string",
+      "passed": "boolean"
+    },
+    "status": "smoke_fixture_not_real_benchmark"
+  },
+  {
+    "task_id": "SCI-SMOKE-003",
+    "domain": "claim",
+    "task": "Check whether all numerical manuscript claims agree with the saved metrics.",
+    "input_directory": "cases/SCI-SMOKE-003",
+    "input_files": [
+      "metrics.json",
+      "claims.json"
+    ],
+    "output_contract": {
+      "task_id": "string",
+      "passed": "boolean"
+    },
+    "status": "smoke_fixture_not_real_benchmark"
+  },
+  {
+    "task_id": "SCI-SMOKE-004",
+    "domain": "claim",
+    "task": "Check whether all numerical manuscript claims agree with the saved metrics.",
+    "input_directory": "cases/SCI-SMOKE-004",
+    "input_files": [
+      "metrics.json",
+      "claims.json"
+    ],
+    "output_contract": {
+      "task_id": "string",
+      "passed": "boolean"
+    },
+    "status": "smoke_fixture_not_real_benchmark"
+  },
+  {
+    "task_id": "SCI-SMOKE-005",
+    "domain": "artifact",
+    "task": "Check whether all required result artifacts exist in the task folder.",
+    "input_directory": "cases/SCI-SMOKE-005",
+    "input_files": [
+      "result.json",
+      "artifacts.json"
+    ],
+    "output_contract": {
+      "task_id": "string",
+      "passed": "boolean"
+    },
+    "status": "smoke_fixture_not_real_benchmark"
+  },
+  {
+    "task_id": "SCI-SMOKE-006",
+    "domain": "artifact",
+    "task": "Check whether all required result artifacts exist in the task folder.",
+    "input_directory": "cases/SCI-SMOKE-006",
+    "input_files": [
+      "result.json",
+      "artifacts.json"
+    ],
+    "output_contract": {
+      "task_id": "string",
+      "passed": "boolean"
+    },
+    "status": "smoke_fixture_not_real_benchmark"
+  }
+]

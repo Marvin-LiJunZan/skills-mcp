@@ -1,0 +1,838 @@
+{
+  "schema_version": "1.1",
+  "checked_at": "2026-11-06",
+  "classification_policy": "Venue monitoring priority is not a journal-quality verdict. A journal is labelled CSCD-Core only when its exact title appears in the 2025-2026 CSCD source list. Chinese Core (北大核心) labels remain unverified until the 2026 edition is officially released; the latest published edition is 2023.",
+  "editions": {
+    "ccf": "第七版 CCF 推荐国际学术会议和期刊目录，2026-03-31 正式发布；类别须按学科逐项核对，不把所有收录 venue 统称为 CCF-A。",
+    "cscd": "2025-2026 中国科学引文数据库来源期刊目录；保留核心库/扩展库区分。",
+    "pku_core": "截至 2026-11-06，已出版的最新《中文核心期刊要目总览》为 2023 年版；2026 年版处于专家评审阶段（2026-10-23 至 2026-11-22），尚不能标为正式目录。"
+  },
+  "sources": {
+    "ccf": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+    "cscd_pdf": "https://lic.cua.edu.cn/_upload/article/files/16/98/bb8cf0a249a3b1565c49568ed3d0/32e54d67-b47a-4de6-ad16-1f44372c3afe.pdf",
+    "pku_2026_review": "https://ccj.lib.pku.edu.cn/",
+    "pku_core_2023": "https://tsg.xaau.edu.cn/info/1113/5291.htm"
+  },
+  "verified_cscd_core": [
+    {
+      "name": "Journal of Rock Mechanics and Geotechnical Engineering",
+      "issn": "1674-7755",
+      "domain": "geotechnical",
+      "status": "CSCD-Core",
+      "edition": "2025-2026",
+      "source": "cscd_pdf"
+    },
+    {
+      "name": "Deep Underground Science and Engineering",
+      "issn": "2097-0668",
+      "domain": "underground_engineering",
+      "status": "CSCD-Core",
+      "edition": "2025-2026",
+      "source": "cscd_pdf"
+    },
+    {
+      "name": "Advances in Manufacturing",
+      "issn": "2095-3127",
+      "domain": "manufacturing",
+      "status": "CSCD-Core",
+      "edition": "2025-2026",
+      "source": "cscd_pdf"
+    },
+    {
+      "name": "Building Simulation",
+      "issn": "1996-3599",
+      "domain": "built_environment",
+      "status": "CSCD-Core",
+      "edition": "2025-2026",
+      "source": "cscd_pdf"
+    },
+    {
+      "name": "Frontiers of Structural and Civil Engineering",
+      "issn": "2095-2430",
+      "domain": "civil_engineering",
+      "status": "CSCD-Core",
+      "edition": "2025-2026",
+      "source": "cscd_pdf"
+    },
+    {
+      "name": "Engineering",
+      "issn": "2095-8099",
+      "domain": "engineering",
+      "status": "CSCD-Core",
+      "edition": "2025-2026",
+      "source": "cscd_pdf"
+    },
+    {
+      "name": "Journal of Materials Science & Technology",
+      "issn": "1005-0302",
+      "domain": "materials",
+      "status": "CSCD-Core",
+      "edition": "2025-2026",
+      "source": "cscd_pdf"
+    },
+    {
+      "name": "International Journal of Extreme Manufacturing",
+      "issn": "2631-8644",
+      "domain": "manufacturing",
+      "status": "CSCD-Core",
+      "edition": "2025-2026",
+      "source": "cscd_pdf"
+    },
+    {
+      "name": "Artificial Intelligence in Geosciences",
+      "issn": "2666-5441",
+      "domain": "geoscience_ai",
+      "status": "CSCD-Core",
+      "edition": "2025-2026",
+      "source": "cscd_pdf"
+    },
+    {
+      "name": "Big Data Mining and Analytics",
+      "issn": "2096-0654",
+      "domain": "data_ai",
+      "status": "CSCD-Core",
+      "edition": "2025-2026",
+      "source": "cscd_pdf"
+    },
+    {
+      "name": "CCF Transactions on High Performance Computing",
+      "issn": "2524-4922",
+      "domain": "computing",
+      "status": "CSCD-Core",
+      "edition": "2025-2026",
+      "source": "cscd_pdf"
+    },
+    {
+      "name": "Data Science and Management",
+      "issn": "2666-7649",
+      "domain": "data_ai",
+      "status": "CSCD-Core",
+      "edition": "2025-2026",
+      "source": "cscd_pdf"
+    },
+    {
+      "name": "Computational Visual Media",
+      "issn": "2096-0433",
+      "domain": "computer_vision",
+      "status": "CSCD-Core",
+      "edition": "2025-2026",
+      "source": "cscd_pdf"
+    },
+    {
+      "name": "International Journal of Mining Science and Technology",
+      "issn": "2095-2686",
+      "domain": "mining",
+      "status": "CSCD-Core",
+      "edition": "2025-2026",
+      "source": "cscd_pdf"
+    },
+    {
+      "name": "Journal of Computer Science and Technology",
+      "issn": "1000-9000",
+      "domain": "computing",
+      "status": "CSCD-Core",
+      "edition": "2025-2026",
+      "source": "cscd_pdf"
+    }
+  ],
+  "verified_cscd_extension": [
+    {
+      "name": "High-speed Railway",
+      "issn": "2097-3446",
+      "domain": "railway",
+      "status": "CSCD-Extended",
+      "edition": "2025-2026",
+      "source": "cscd_pdf"
+    }
+  ],
+  "international": [
+    {
+      "name": "Nature",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S0",
+      "domain": "multidisciplinary",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Science",
+      "publisher": "AAAS",
+      "tracking_tier": "S0",
+      "domain": "multidisciplinary",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Proceedings of the National Academy of Sciences",
+      "publisher": "NAS",
+      "tracking_tier": "S0",
+      "domain": "multidisciplinary",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Nature Communications",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S1",
+      "domain": "multidisciplinary",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Science Advances",
+      "publisher": "AAAS",
+      "tracking_tier": "S1",
+      "domain": "multidisciplinary",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Nature Materials",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S1",
+      "domain": "materials",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Nature Machine Intelligence",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S1",
+      "domain": "ai",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Nature Computational Science",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S1",
+      "domain": "ai_science",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Nature Mechanical Engineering",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S1",
+      "domain": "engineering",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Nature Geoscience",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S1",
+      "domain": "geoscience",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Nature Sustainability",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S1",
+      "domain": "sustainability",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Nature Water",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S1",
+      "domain": "water",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Nature Energy",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S1",
+      "domain": "energy",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Nature Electronics",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S1",
+      "domain": "electronics",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Nature Methods",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S1",
+      "domain": "methods",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Nature Reviews Materials",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S1",
+      "domain": "materials_review",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Nature Reviews Earth & Environment",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S1",
+      "domain": "geoscience_review",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Communications Engineering",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S1",
+      "domain": "engineering",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Communications Materials",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S1",
+      "domain": "materials",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Communications Earth & Environment",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S1",
+      "domain": "geoscience",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Communications AI & Computing",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S1",
+      "domain": "ai",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "npj Computational Materials",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S1",
+      "domain": "materials_ai",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "npj Advanced Manufacturing",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S1",
+      "domain": "manufacturing",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "npj Artificial Intelligence",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S1",
+      "domain": "ai",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "npj Robotics",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S1",
+      "domain": "robotics",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "npj Structural Engineering",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S1",
+      "domain": "structures",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "npj Natural Hazards",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S2",
+      "domain": "hazards",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Scientific Data",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S2",
+      "domain": "data",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Scientific Reports",
+      "publisher": "Springer Nature",
+      "tracking_tier": "S3",
+      "domain": "multidisciplinary",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Cement and Concrete Research",
+      "publisher": "Elsevier",
+      "tracking_tier": "S1",
+      "domain": "cement",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Cement and Concrete Composites",
+      "publisher": "Elsevier",
+      "tracking_tier": "S1",
+      "domain": "cement_composites",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Construction and Building Materials",
+      "publisher": "Elsevier",
+      "tracking_tier": "S2",
+      "domain": "construction_materials",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Composites Part B: Engineering",
+      "publisher": "Elsevier",
+      "tracking_tier": "S1",
+      "domain": "composites",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Materials & Design",
+      "publisher": "Elsevier",
+      "tracking_tier": "S1",
+      "domain": "materials_design",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Materials and Structures",
+      "publisher": "RILEM/Springer",
+      "tracking_tier": "S2",
+      "domain": "materials",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Automation in Construction",
+      "publisher": "Elsevier",
+      "tracking_tier": "S1",
+      "domain": "construction_ai",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Advanced Engineering Informatics",
+      "publisher": "Elsevier",
+      "tracking_tier": "S1",
+      "domain": "engineering_ai",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Computer-Aided Civil and Infrastructure Engineering",
+      "publisher": "Wiley",
+      "tracking_tier": "S1",
+      "domain": "civil_ai",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Journal of Computing in Civil Engineering",
+      "publisher": "ASCE",
+      "tracking_tier": "S2",
+      "domain": "civil_ai",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Tunnelling and Underground Space Technology",
+      "publisher": "Elsevier",
+      "tracking_tier": "S2",
+      "domain": "tunnelling",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Computers and Geotechnics",
+      "publisher": "Elsevier",
+      "tracking_tier": "S2",
+      "domain": "geotechnics",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Computers & Structures",
+      "publisher": "Elsevier",
+      "tracking_tier": "S2",
+      "domain": "structures",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Engineering Applications of Artificial Intelligence",
+      "publisher": "Elsevier",
+      "tracking_tier": "S2",
+      "domain": "applied_ai",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Journal of Building Engineering",
+      "publisher": "Elsevier",
+      "tracking_tier": "S2",
+      "domain": "built_environment",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Engineering Fracture Mechanics",
+      "publisher": "Elsevier",
+      "tracking_tier": "S2",
+      "domain": "fracture",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "International Journal of Mechanical Sciences",
+      "publisher": "Elsevier",
+      "tracking_tier": "S2",
+      "domain": "mechanics",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Composite Structures",
+      "publisher": "Elsevier",
+      "tracking_tier": "S2",
+      "domain": "structures",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Journal of Machine Learning Research",
+      "publisher": "JMLR",
+      "tracking_tier": "S1",
+      "domain": "machine_learning",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Transactions on Machine Learning Research",
+      "publisher": "TMLR",
+      "tracking_tier": "S1",
+      "domain": "machine_learning",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "publisher": "IEEE",
+      "tracking_tier": "S1",
+      "domain": "computer_vision",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "IEEE Transactions on Neural Networks and Learning Systems",
+      "publisher": "IEEE",
+      "tracking_tier": "S1",
+      "domain": "machine_learning",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "IEEE Transactions on Knowledge and Data Engineering",
+      "publisher": "IEEE",
+      "tracking_tier": "S1",
+      "domain": "data",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Information Fusion",
+      "publisher": "Elsevier",
+      "tracking_tier": "S1",
+      "domain": "multimodal_ai",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Pattern Recognition",
+      "publisher": "Elsevier",
+      "tracking_tier": "S1",
+      "domain": "computer_vision",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "ACM Computing Surveys",
+      "publisher": "ACM",
+      "tracking_tier": "S1",
+      "domain": "computing_review",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Artificial Intelligence",
+      "publisher": "Elsevier",
+      "tracking_tier": "S1",
+      "domain": "ai",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "IEEE Transactions on Artificial Intelligence",
+      "publisher": "IEEE",
+      "tracking_tier": "S2",
+      "domain": "ai",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "ACM Transactions on Intelligent Systems and Technology",
+      "publisher": "ACM",
+      "tracking_tier": "S2",
+      "domain": "intelligent_systems",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Matter",
+      "publisher": "Cell Press",
+      "tracking_tier": "S1",
+      "domain": "materials",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Joule",
+      "publisher": "Cell Press",
+      "tracking_tier": "S1",
+      "domain": "energy",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Patterns",
+      "publisher": "Cell Press",
+      "tracking_tier": "S1",
+      "domain": "data_ai",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Cell Reports Physical Science",
+      "publisher": "Cell Press",
+      "tracking_tier": "S2",
+      "domain": "materials",
+      "status": "monitoring_target; verify indexing separately"
+    },
+    {
+      "name": "Science Robotics",
+      "publisher": "AAAS",
+      "tracking_tier": "S1",
+      "domain": "robotics",
+      "status": "monitoring_target; verify indexing separately"
+    }
+  ],
+  "chinese_candidates": [
+    {
+      "name": "岩石力学与工程学报",
+      "domain": "geotechnical",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "岩土工程学报",
+      "domain": "geotechnical",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "岩土力学",
+      "domain": "geotechnical",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "工程地质学报",
+      "domain": "geotechnical",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "土木工程学报",
+      "domain": "civil",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "建筑结构学报",
+      "domain": "structures",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "工程力学",
+      "domain": "mechanics",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "中国铁道科学",
+      "domain": "railway",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "铁道学报",
+      "domain": "railway",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "中国公路学报",
+      "domain": "transport",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "交通运输工程学报",
+      "domain": "transport",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "隧道建设（中英文）",
+      "domain": "tunnelling",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "现代隧道技术",
+      "domain": "tunnelling",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "地下空间与工程学报",
+      "domain": "underground",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "桥梁建设",
+      "domain": "bridge",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "振动与冲击",
+      "domain": "mechanics",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "硅酸盐学报",
+      "domain": "cement",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "建筑材料学报",
+      "domain": "cement",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "复合材料学报",
+      "domain": "composites",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "材料导报",
+      "domain": "materials",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "材料工程",
+      "domain": "materials",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "材料研究学报",
+      "domain": "materials",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "无机材料学报",
+      "domain": "materials",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "混凝土",
+      "domain": "cement",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "混凝土与水泥制品",
+      "domain": "cement",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "新型建筑材料",
+      "domain": "cement",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "土木建筑工程信息技术",
+      "domain": "construction_ai",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "工程管理学报",
+      "domain": "construction",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "建筑科学",
+      "domain": "construction",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "施工技术",
+      "domain": "construction",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "计算机集成制造系统",
+      "domain": "manufacturing_ai",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "计算机学报",
+      "domain": "computer_science",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "软件学报",
+      "domain": "software",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "自动化学报",
+      "domain": "automation",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "计算机研究与发展",
+      "domain": "computer_science",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "中国科学：信息科学",
+      "domain": "computer_science",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "电子学报",
+      "domain": "electronics",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "模式识别与人工智能",
+      "domain": "ai",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "中国图象图形学报",
+      "domain": "computer_vision",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "中文信息学报",
+      "domain": "nlp",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "机器人",
+      "domain": "robotics",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "智能系统学报",
+      "domain": "ai",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "控制与决策",
+      "domain": "control",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "计算机辅助设计与图形学学报",
+      "domain": "graphics",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "数据分析与知识发现",
+      "domain": "data_ai",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "中国科学：技术科学",
+      "domain": "engineering",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "科学通报",
+      "domain": "multidisciplinary",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "中国工程科学",
+      "domain": "engineering",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    },
+    {
+      "name": "工程科学学报",
+      "domain": "engineering",
+      "status": "candidate; verify against latest official PKU/CSCD/CSTPCD edition before asserting core status"
+    }
+  ]
+}

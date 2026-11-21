@@ -1,0 +1,512 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skills-MCP · Local AI Workspace</title>
+<style>
+:root{color-scheme:dark;--bg:#0f1420;--pane:#1b2330;--border:#334155;--muted:#9eaec5;--accent:#669cf2;--green:#4cc7aa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#e5edf7;font:13px/1.55 "Microsoft YaHei","Segoe UI",sans-serif;height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:9px 18px;border-bottom:1px solid var(--border);min-height:52px}header b{font-size:16px}header small{color:var(--muted);font-size:12px}.status{margin-left:auto;color:var(--green);font-size:12px}
+main{display:grid;grid-template-columns:290px minmax(340px,1fr) 420px;gap:1px;background:var(--border);flex:1;min-height:0}
+section{background:var(--pane);min-width:0;display:flex;flex-direction:column}.head{padding:10px 12px;font-weight:600;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:center}.head small{color:var(--muted);font-weight:400;margin-left:auto}
+.breadcrumbs{display:flex;align-items:center;gap:3px;padding:6px 10px;background:#141c28;border-bottom:1px solid var(--border);font-size:11px;overflow-x:auto;white-space:nowrap}
+.crumb{color:#8da2c0;cursor:pointer;padding:2px 5px;border-radius:4px}.crumb:hover{color:#fff;background:#243347}.crumb.active{color:#a9c7ff;font-weight:600}
+.crumb-sep{color:#506580;font-size:10px}
+.tree{overflow:auto;flex:1;padding:5px}.node{padding:5px 7px;border-radius:5px;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap}.node span:nth-child(2){overflow:hidden;text-overflow:ellipsis}.node:hover,.node.active{background:#2c3a50}.dir{color:#a6c7ff}.size{font-size:10px;color:#8798ae;margin-left:auto}
+.toolbar{padding:8px;display:flex;gap:5px;border-bottom:1px solid var(--border)}input,textarea,select{border:1px solid var(--border);background:#121a26;color:#e5edf7;border-radius:6px;padding:8px}input{width:100%}textarea{width:100%;resize:vertical;min-height:100px;font:12px/1.6 Consolas,"Microsoft YaHei",monospace}
+button{background:#356fc9;color:white;border:0;border-radius:6px;padding:7px 10px;cursor:pointer;font-weight:600;font-size:12px}button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#36485f}.danger{background:#87514f}.small{font-size:11px;padding:5px 7px}
+.viewer{flex:1;overflow:auto;min-height:0;padding:12px}.viewer img{max-width:100%;max-height:74vh;object-fit:contain;display:block;margin:auto}.viewer iframe{width:100%;height:calc(100vh - 175px);border:0;background:white}.viewer video{max-width:100%;max-height:68vh}.viewer audio{width:100%}
+pre{font:12px/1.55 Consolas,monospace;white-space:pre-wrap;word-break:break-word;margin:0}.muted{color:var(--muted)}.note{color:var(--muted);font-size:11px;line-height:1.5;padding:6px 12px}.filebar{padding:7px 10px;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:center}.filepath{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a9c7ff;flex:1}a{color:#a4c7ff;text-decoration:none}
+table{border-collapse:collapse;font-size:12px;width:100%}td,th{border:1px solid var(--border);padding:5px;vertical-align:top;white-space:pre-wrap;word-break:break-word}th{background:#2b3a4e;position:sticky;top:0}
+.card{border:1px solid var(--border);border-radius:8px;padding:10px;margin:8px 0}.task{padding:8px;border-bottom:1px solid var(--border);cursor:pointer}.task:hover,.task.active{background:#2c3a50}.task-top{display:flex;gap:8px;align-items:center}.chip{font-size:10px;border-radius:5px;padding:2px 6px;color:#c2d9ff;background:#304460}.subtle{font-size:11px;color:#9eaec5}.panel-scroll{overflow:auto;min-height:0;flex:1}.right input[type=checkbox]{width:auto}
+.preview-diff{background:#0e1622;border:1px solid var(--border);border-radius:6px;max-height:280px;overflow:auto;padding:0;font:12px/1.5 Consolas,monospace}
+.diff-line{padding:2px 10px;white-space:pre-wrap;word-break:break-all}
+.diff-add{background:rgba(46,160,67,0.18);color:#7ee787;border-left:3px solid #3fb950}
+.diff-del{background:rgba(248,81,73,0.18);color:#ffa198;border-left:3px solid #f85149}
+.diff-hunk{background:rgba(56,139,253,0.15);color:#a5d6ff;border-left:3px solid #58a6ff;font-weight:600}
+.preview-answer{white-space:pre-wrap;word-break:break-word;max-height:210px;overflow:auto;border:1px solid var(--border);padding:8px;border-radius:5px;color:#c9d9eb}
+.cad-card{background:#152236;border:1px solid #324765;border-radius:8px;padding:14px;margin:10px 0}
+.cad-badge{background:#24406a;color:#8ab4f8;border-radius:4px;padding:3px 8px;font-size:11px;font-weight:600;display:inline-block;margin-bottom:8px}
+#instruction{width:calc(100% - 24px);margin:10px 12px 0}#manual{width:calc(100% - 24px);margin:7px 12px 0;min-height:90px}
+.pad{padding:8px 12px}.btnbar{display:flex;gap:6px;flex-wrap:wrap}.warning{color:#ffd098}.result{padding:9px 12px;color:#80d6af;white-space:pre-line;font-size:12px}
+@media(max-width:1020px){main{grid-template-columns:230px minmax(300px,1fr)}.right{grid-column:1/-1;min-height:450px}}
+@media(max-width:700px){main{display:flex;flex-direction:column;overflow:auto}.tree{max-height:230px}.center{min-height:520px}.right{min-height:500px}}
+</style></head><body>
+<header><b>Skills-MCP · Local AI Workspace</b><small>浏览文件 · Gemini 自动协作 · 补丁审核</small><span class="status" id="status">连接中...</span></header>
+<main>
+<section>
+  <div class="head">项目文件 <small id="dirlabel"></small></div>
+  <div class="breadcrumbs" id="crumbs"></div>
+  <div class="toolbar"><button class="secondary small" id="up">上一级</button><input id="filter" placeholder="筛选当前目录..."></div>
+  <div class="tree" id="tree"></div>
+</section>
+<section class="center">
+  <div class="head">文件预览 <small id="filetype"></small></div>
+  <div class="filebar"><span id="filepath" class="filepath">请在左侧选择文件</span><button id="copyrealpath" class="secondary small" hidden>复制绝对路径</button><a id="download" hidden>下载原文件</a></div>
+  <div class="toolbar" id="officebar" hidden><button id="render" class="secondary">原版式 PDF 预览（本机 Office）</button><span id="renderinfo" class="subtle"></span></div>
+  <div class="viewer" id="viewer"><div class="muted">支持常见代码、PDF、Word、Excel、PPT、图像、视频、CSV、JSON、MAT、Notebook 等。</div></div>
+</section>
+<section class="right">
+  <div class="head">Gemini 协作 <small>需安装扩展并启用</small></div>
+  <div class="panel-scroll">
+    <div class="card" style="margin:10px 12px"><b>首次连接 Chrome 扩展</b>
+      <div class="note">1. 在 Chrome 打开 chrome://extensions 开启开发者模式。<br>2.「加载已解压的扩展程序」，选择下方目录。<br>3. 复制配对码，在已登录的 Gemini 网页点击扩展并启用。</div>
+      <div class="btnbar"><button class="secondary small" id="copydir">复制扩展目录</button><button class="secondary small" id="copykey">复制配对码</button><button class="secondary small" id="opengemini">打开 Gemini</button></div>
+      <div class="subtle" id="extpath"></div>
+    </div>
+    <div class="head">创建任务</div>
+    <textarea id="instruction" placeholder="描述要检查或修改的代码，例如：将当前文件中的异常处理修复，并给出精确替换补丁。"></textarea>
+    <div class="pad">
+      <label><input type="checkbox" id="attach" checked> 将当前选中文件的文本内容发送给 Gemini</label>
+      <div class="subtle warning">只在点击发送时分享选中文件；敏感文件被阻止。大于 85000 字符仅发送前段。</div>
+      <div class="btnbar"><button id="submit">提交任务到 Gemini</button><button id="copyprompt" class="secondary">复制任务全文</button></div>
+    </div>
+    <div class="head">任务记录 <small id="taskcount"></small><button class="secondary small" id="cleartasks" style="margin-left:auto">清空已完成</button></div>
+    <div id="history"></div>
+    <div class="head">当前任务 · 回复与补丁</div>
+    <div class="pad">
+      <div id="tasktitle" class="subtle">选择一条任务查看详情</div>
+      <div id="answer" class="preview-answer"></div>
+      <div id="diff" class="preview-diff" hidden></div>
+      <div class="btnbar" style="margin-top:8px">
+        <button id="apply" disabled>确认写入补丁</button>
+        <button id="validate" class="secondary" disabled>语法校验</button>
+        <button id="pytest" class="secondary" disabled>运行项目测试</button>
+        <button id="revert" class="danger" disabled>回滚这次修改</button>
+        <button id="retry" class="secondary" disabled>重新发送</button>
+        <button id="deltask" class="secondary small" disabled>删除此任务</button>
+      </div>
+    </div>
+    <div class="head">手动回传备用</div>
+    <div class="note">如果网页结构变化导致自动监听失败，可将 Gemini 回复粘贴到下面，仍可生成补丁并审核。</div>
+    <textarea id="manual" placeholder="粘贴 AI 返回的回复，包括 <file_edit> JSON..."></textarea>
+    <div class="pad"><button id="manualsend" class="secondary">把回复关联到当前任务</button></div>
+  </div>
+  <div class="result" id="feedback"></div>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let currentDir="", selected="", taskId="", config=null, pollTimer=null;
+
+const copyText = async (s, msg) => {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(s);
+    } else {
+      const t = document.createElement("textarea");
+      t.value = s; document.body.appendChild(t); t.select();
+      document.execCommand("copy"); document.body.removeChild(t);
+    }
+    if (msg) note(msg);
+  } catch(e) {
+    note("复制失败: " + e, true);
+  }
+};
+
+const api = async (url, data) => {
+  const options = data === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(data)};
+  const r = await fetch(url, options);
+  const d = await r.json();
+  if (!r.ok) throw Error(d.error || r.status);
+  return d;
+};
+
+const el = (tag, cls, content) => {
+  const x = document.createElement(tag);
+  x.className = cls || "";
+  if (content !== undefined) x.textContent = content;
+  return x;
+};
+
+const note = (s, error = false) => {
+  $("feedback").textContent = s;
+  $("feedback").style.color = error ? "#ff9b9b" : "#80d6af";
+};
+
+function renderBreadcrumbs(path) {
+  const container = $("crumbs");
+  container.replaceChildren();
+  const rootCrumb = el("span", "crumb" + (!path ? " active" : ""), "根目录");
+  rootCrumb.onclick = () => tree("");
+  container.append(rootCrumb);
+  if (!path) return;
+  const parts = path.split("/").filter(Boolean);
+  let accumulated = "";
+  parts.forEach((p, idx) => {
+    accumulated += (accumulated ? "/" : "") + p;
+    container.append(el("span", "crumb-sep", "/"));
+    const isLast = idx === parts.length - 1;
+    const c = el("span", "crumb" + (isLast ? " active" : ""), p);
+    const target = accumulated;
+    c.onclick = () => tree(target);
+    container.append(c);
+  });
+}
+
+function renderDiff(diffText) {
+  const container = $("diff");
+  container.replaceChildren();
+  if (!diffText) return;
+  const lines = diffText.split("\n");
+  for (const line of lines) {
+    let cls = "diff-line";
+    if (line.startsWith("+++") || line.startsWith("---")) cls += " diff-hunk";
+    else if (line.startsWith("+")) cls += " diff-add";
+    else if (line.startsWith("-")) cls += " diff-del";
+    else if (line.startsWith("@@")) cls += " diff-hunk";
+    container.append(el("div", cls, line));
+  }
+}
+
+async function tree(path = currentDir) {
+  currentDir = path;
+  $("dirlabel").textContent = path ? (path.length > 25 ? "..." + path.slice(-25) : path) : "项目根目录";
+  renderBreadcrumbs(path);
+  const d = await api("/api/tree?path=" + encodeURIComponent(path));
+  $("tree").replaceChildren();
+  if (path) {
+    const u = el("div", "node dir", "↰ ..");
+    u.onclick = () => tree(path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "");
+    $("tree").append(u);
+  }
+  const f = $("filter").value.toLowerCase();
+  for (const item of d.entries) {
+    if (f && !item.name.toLowerCase().includes(f)) continue;
+    const node = el("div", "node" + (item.dir ? " dir" : ""));
+    node.title = item.path;
+    node.append(el("span", "", item.dir ? "📁" : "📄"), el("span", "", item.name));
+    if (!item.dir) node.append(el("span", "size", item.size_human));
+    node.onclick = () => item.dir ? tree(item.path) : preview(item.path, node);
+    $("tree").append(node);
+  }
+}
+
+function metadata(d) {
+  $("viewer").append(el("div", "subtle", d.size_human + " · " + (d.modified || "") + " · " + d.ext));
+}
+
+function makeTable(rows, cols) {
+  const table = el("table"), body = el("tbody");
+  if (cols) {
+    const tr = el("tr");
+    cols.forEach(c => tr.append(el("th", "", c)));
+    table.append(tr);
+  }
+  for (const row of rows || []) {
+    const tr = el("tr");
+    for (const c of (Array.isArray(row) ? row : [row])) {
+      tr.append(el("td", "", c === null ? "" : typeof c === "object" ? JSON.stringify(c) : String(c)));
+    }
+    body.append(tr);
+  }
+  table.append(body);
+  return table;
+}
+
+async function preview(path, node = null, offset = 0, enc = "") {
+  selected = path;
+  $("filepath").textContent = path;
+  $("copyrealpath").hidden = false;
+  $("download").hidden = false;
+  $("download").href = "/api/download?path=" + encodeURIComponent(path);
+  $("download").download = path.split("/").pop();
+  $("officebar").hidden = !/\.(docx?|xlsx?|pptx?)$/i.test(path);
+  if (node) {
+    document.querySelectorAll(".node").forEach(e => e.classList.remove("active"));
+    node.classList.add("active");
+  }
+  if (!offset) $("viewer").replaceChildren();
+  else $("viewer").querySelector(".pager")?.remove();
+  try {
+    const d = await api("/api/preview?path=" + encodeURIComponent(path) + (offset ? "&offset=" + offset + "&encoding=" + encodeURIComponent(enc) : ""));
+    $("filetype").textContent = d.kind + " · " + d.ext;
+    if (!offset) metadata(d);
+    if (d.kind === "image") {
+      const img = el("img"); img.src = d.url; $("viewer").append(img);
+    } else if (d.kind === "pdf") {
+      const frame = el("iframe"); frame.src = d.url + "#toolbar=1"; $("viewer").append(frame);
+      $("viewer").append(el("div", "subtle", "PDF 共 " + (d.pages || "?") + " 页"));
+    } else if (d.kind === "svg") {
+      const im = el("img");
+      const blob = new Blob([d.svg], {type: "image/svg+xml"});
+      const url = URL.createObjectURL(blob);
+      im.src = url; im.onload = () => URL.revokeObjectURL(url);
+      $("viewer").append(im, el("div", "subtle", "DXF 实体: " + d.entity_count + " · 线段: " + d.segment_count));
+    } else if (d.kind === "audio" || d.kind === "video") {
+      const m = el(d.kind); m.controls = true; m.src = d.url; $("viewer").append(m);
+    } else if (d.kind === "text") {
+      let pre = offset ? $("viewer").querySelector("pre.source") : null;
+      if (!pre) { pre = el("pre", "source"); $("viewer").append(pre); }
+      pre.textContent += d.content || "";
+      if (d.has_more) {
+        const panel = el("div", "pager");
+        panel.append(el("span", "subtle", "已读取 " + d.next_offset + "/" + d.size + " 字节 · " + d.encoding));
+        const more = el("button", "secondary", "继续加载");
+        more.onclick = () => preview(path, null, d.next_offset, d.encoding);
+        panel.append(more); $("viewer").append(panel);
+      }
+    } else if (d.kind === "table") {
+      if (d.sheets) {
+        const select = el("select");
+        d.sheets.forEach((name, i) => {
+          const o = el("option", "", name); o.value = i;
+          if (i === d.sheet_index) o.selected = true;
+          select.append(o);
+        });
+        select.onchange = () => previewSheet(path, select.value);
+        $("viewer").append(select);
+      }
+      $("viewer").append(makeTable(d.rows, d.columns));
+      if (d.truncated) $("viewer").append(el("div", "subtle", "预览只显示前部分数据，原文件未修改。"));
+    } else if (d.kind === "slides") {
+      d.slides.forEach(s => {
+        const div = el("div", "card");
+        div.append(el("b", "", "第 " + s.slide + " 页"), el("pre", "", s.text || "无可提取文字"));
+        $("viewer").append(div);
+      });
+    } else if (d.kind === "notebook") {
+      d.cells.forEach(s => {
+        const div = el("div", "card");
+        div.append(el("b", "", "Cell " + s.cell + " · " + s.type), el("pre", "", s.source));
+        $("viewer").append(div);
+      });
+    } else if (d.kind === "archive") {
+      $("viewer").append(makeTable(d.entries.map(x => [x.name, x.size, x.compressed]), ["文件", "原大小", "压缩大小"]));
+    } else if (d.kind === "json") {
+      $("viewer").append(el("pre", "", JSON.stringify(d.data, null, 2)));
+    } else if (d.kind === "special_cad") {
+      const card = el("div", "cad-card");
+      card.append(el("div", "cad-badge", d.cad_type + " · " + (d.header_ver || "专有格式")));
+      card.append(el("pre", "", d.note));
+      $("viewer").append(card);
+    } else {
+      $("viewer").append(el("p", "muted", d.note || d.error || "暂不支持直接预览此二进制格式，但可下载原文件。"));
+    }
+  } catch (e) {
+    $("viewer").append(el("p", "warning", String(e)));
+    note(String(e), true);
+  }
+}
+
+async function previewSheet(path, sheet) {
+  const d = await api("/api/preview?path=" + encodeURIComponent(path) + "&sheet=" + sheet);
+  $("viewer").replaceChildren();
+  metadata(d);
+  const select = el("select");
+  d.sheets.forEach((name, i) => {
+    const o = el("option", "", name); o.value = i;
+    if (i === d.sheet_index) o.selected = true;
+    select.append(o);
+  });
+  select.onchange = () => previewSheet(path, select.value);
+  $("viewer").append(select, makeTable(d.rows));
+}
+
+$("copyrealpath").onclick = () => {
+  if (!selected) return;
+  const full = (config?.root || "C:\\JunzanLi_project") + "\\" + selected.replace(/\//g, "\\");
+  copyText(full, "已复制本地绝对路径：" + full);
+};
+
+$("up").onclick = () => tree(currentDir.includes("/") ? currentDir.slice(0, currentDir.lastIndexOf("/")) : "");
+$("filter").oninput = () => tree(currentDir);
+
+$("render").onclick = async () => {
+  if (!selected) return;
+  const b = $("render"); b.disabled = true;
+  $("renderinfo").textContent = "转换中（使用本机 Office）...";
+  try {
+    const d = await api("/api/render?path=" + encodeURIComponent(selected));
+    $("viewer").replaceChildren();
+    const frame = el("iframe"); frame.src = d.url + "#toolbar=1";
+    $("viewer").append(frame);
+    $("renderinfo").textContent = "已生成原版式 PDF 预览";
+  } catch (e) {
+    $("renderinfo").textContent = String(e);
+    note(String(e), true);
+  } finally {
+    b.disabled = false;
+  }
+};
+
+$("copydir").onclick = () => copyText(config?.extension_dir || "", "扩展目录已复制");
+$("copykey").onclick = () => copyText(config?.key || "", "密钥已复制；仅在本机 Chrome 扩展中使用");
+$("opengemini").onclick = () => window.open("https://gemini.google.com/app", "_blank", "noopener");
+
+$("submit").onclick = async () => {
+  try {
+    if (!$("instruction").value.trim()) throw Error("请先填写任务说明");
+    const path = $("attach").checked ? selected : "";
+    if ($("attach").checked && !path) throw Error("请先在左侧选择文件，或取消勾选附件");
+    const d = await api("/api/create-task", {instruction: $("instruction").value, path});
+    taskId = d.task.id;
+    note("任务 " + taskId + " 已排队；在 Gemini 网页启用扩展即可自动处理");
+    await refresh();
+  } catch (e) {
+    note(String(e), true);
+  }
+};
+
+$("copyprompt").onclick = async () => {
+  try {
+    if (!taskId) throw Error("请先创建或选择任务");
+    const d = await api("/api/task-prompt?id=" + encodeURIComponent(taskId));
+    if (!d.prompt) throw Error("任务不存在");
+    await copyText(d.prompt, "完整提示词及文件已复制，可手动粘贴至 Gemini");
+  } catch (e) {
+    note(String(e), true);
+  }
+};
+
+$("cleartasks").onclick = async () => {
+  if (!confirm("确认清空已完成/失败的任务记录？")) return;
+  try {
+    await api("/api/clear-tasks", {});
+    note("已清空历史记录");
+    await refresh();
+  } catch (e) {
+    note(String(e), true);
+  }
+};
+
+$("deltask").onclick = async () => {
+  if (!taskId || !confirm("确认删除当前选中的任务？")) return;
+  try {
+    await api("/api/delete-task", {id: taskId});
+    note("任务已删除");
+    taskId = "";
+    await refresh();
+  } catch (e) {
+    note(String(e), true);
+  }
+};
+
+async function refresh() {
+  try {
+    const d = await api("/api/history");
+    $("taskcount").textContent = d.tasks.length + " 条";
+    $("history").replaceChildren();
+    let hasActive = false;
+    for (const task of d.tasks) {
+      if (["queued", "claimed", "sent", "running"].includes(task.status)) hasActive = true;
+      const box = el("div", "task" + (task.id === taskId ? " active" : ""));
+      box.onclick = () => { taskId = task.id; refresh(); };
+      const head = el("div", "task-top");
+      head.append(el("span", "chip", task.status), el("span", "", task.instruction.slice(0, 48)));
+      box.append(head, el("div", "subtle", task.path || "未附文件"));
+      $("history").append(box);
+    }
+    if (taskId) await detail(taskId);
+    else {
+      $("deltask").disabled = true;
+      $("apply").disabled = true;
+      $("validate").disabled = true;
+      $("pytest").disabled = true;
+      $("revert").disabled = true;
+      $("retry").disabled = true;
+    }
+    // Adaptive polling: fast when busy, slower when idle
+    resetPolling(hasActive ? 1500 : 5000);
+  } catch (e) {
+    note(String(e), true);
+  }
+}
+
+function resetPolling(interval) {
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = setInterval(refresh, interval);
+}
+
+async function detail(id) {
+  const d = await api("/api/task-detail?id=" + encodeURIComponent(id));
+  const t = d.task;
+  if (!t) return;
+  $("tasktitle").textContent = t.instruction + " · 状态: " + t.status + (t.error ? " · 错误: " + t.error : "");
+  $("answer").textContent = t.response || (t.status === "queued" ? "等待扩展领取任务并输入 Gemini..." : "任务正在执行，等待 Gemini 生成回复...");
+  $("diff").hidden = !t.has_proposal;
+  if (t.has_proposal && t.proposal?.diff) {
+    renderDiff(t.proposal.diff);
+  }
+  $("apply").disabled = t.status !== "review";
+  $("validate").disabled = t.status !== "applied";
+  $("pytest").disabled = t.status !== "applied";
+  $("revert").disabled = t.status !== "applied";
+  $("retry").disabled = !["claimed", "sent", "running", "error"].includes(t.status);
+  $("deltask").disabled = false;
+}
+
+$("apply").onclick = async () => {
+  if (!taskId || !confirm("确认将 AI 补丁写入已选文件？程序会先备份原始文件。")) return;
+  try {
+    await api("/api/apply", {id: taskId});
+    note("补丁已成功写入！如需撤销可点击「回滚这次修改」");
+    await refresh();
+  } catch (e) {
+    note(String(e), true);
+  }
+};
+
+$("validate").onclick = async () => {
+  if (!taskId) return;
+  try {
+    const d = await api("/api/validate", {id: taskId, mode: "syntax"});
+    note(d.result, !d.passed);
+  } catch (e) {
+    note(String(e), true);
+  }
+};
+
+$("pytest").onclick = async () => {
+  if (!taskId || !confirm("运行项目 tests 目录会执行本地 Python 测试代码。确认继续？")) return;
+  try {
+    note("正在运行本地 pytest 测试...");
+    const d = await api("/api/validate", {id: taskId, mode: "pytest"});
+    note(d.result, !d.passed);
+  } catch (e) {
+    note(String(e), true);
+  }
+};
+
+$("revert").onclick = async () => {
+  if (!taskId || !confirm("确定撤销此次 AI 修改，恢复原始文件？")) return;
+  try {
+    await api("/api/revert", {id: taskId});
+    note("已成功恢复原始文件");
+    await refresh();
+  } catch (e) {
+    note(String(e), true);
+  }
+};
+
+$("retry").onclick = async () => {
+  try {
+    await api("/api/retry", {id: taskId});
+    note("任务已重新排队");
+    await refresh();
+  } catch (e) {
+    note(String(e), true);
+  }
+};
+
+$("manualsend").onclick = async () => {
+  if (!taskId) { note("请先选择一条任务", true); return; }
+  try {
+    await api("/api/manual-result", {id: taskId, text: $("manual").value});
+    note("回复已关联，正在检查生成代码补丁");
+    await refresh();
+  } catch (e) {
+    note(String(e), true);
+  }
+};
+
+(async () => {
+  try {
+    config = await api("/api/pair");
+    $("extpath").textContent = config.extension_dir;
+    await tree("");
+    await refresh();
+    $("status").textContent = "本地服务运行中 (127.0.0.1:8790)";
+    resetPolling(5000);
+  } catch (e) {
+    $("status").textContent = "本地服务离线";
+    note(String(e), true);
+  }
+})();
+</script></body></html>

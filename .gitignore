@@ -50,3 +50,61 @@ date_analysis.json
 *.zip
 tools/
 
+
+# Nested repos / environments managed separately (own Gitee/GitHub remotes)
+python/
+latex/
+tools/
+.continue/
+.workbuddy/
+dist_zips/
+# Nested git repos under skills/ (third-party clones)
+skills/academic-figure-skills/
+skills/academic-research-skills-codex/
+skills/anti-defensive-writing-Skill/
+skills/journal-recommender/
+skills/lieflat-less-ai-tone/
+skills/paperjury/
+skills/scientific-agent-skills/
+skills/spark-to-paper-skills/
+skills/figgenie-paper-diagram-skill/
+skills/nature-skills-upstream/
+# Secrets / large artifacts
+.env
+.env.*
+auth.json
+*.db
+*.sqlite*
+*.pb
+*.log
+skills/vivid-illustration-skill/
+distill/
+
+# Local exports, runtime caches and private configuration
+__pycache__/
+*.py[cod]
+*.bak_*
+/chat/
+/downloads/
+/.vscode/
+/skills/Light-skills/
+/skills/agent-mail-delivery/config.json
+
+# Local exporter contains private project names and paths
+/skills/export-ai-conversations/scripts/export_project_chat.py
+
+# ResearchOS Turbo Index Cache
+hub/.turbo_index_cache.json
+hub/
+
+# Literature PDFs, runtime state, ad-hoc experiment & debug artifacts
+01_literature/
+literature/
+research_intelligence/output/
+research_intelligence/logs/
+research_intelligence/state/
+chinese_villa_bim_cad/
+article_page_debug.png
+manuscript_20261107.tex
+test_board.kicad_prl
+.qoder/

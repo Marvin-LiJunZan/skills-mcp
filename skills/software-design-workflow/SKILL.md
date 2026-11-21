@@ -1,15 +1,15 @@
 ---
 name: software-design-workflow
-description: "End-to-end software product design and aesthetic UI engineering workflow. Integrates hand-drawn conceptual wireframing (Rough.js), technical architecture diagrams (Mermaid), systematic accessible palettes (Radix Colors), modern typography (Fontsource), designer-grade component systems (shadcn/ui), dynamic KPI cards (README Stats), brand vectors (Simple Icons), status tags (Markdown Badges), and industrial desktop delivery standards (CCC-UI/Electron)."
+description: "End-to-end software product design, aesthetic UI engineering, and AI-native operable architecture workflow. Integrates conceptual wireframing (Rough.js), technical architecture (Mermaid), systematic palettes (Radix Colors), typography (Fontsource), component systems (shadcn/ui), dynamic KPI cards (README Stats), brand vectors (Simple Icons), status tags (Markdown Badges), industrial desktop delivery (CCC-UI/Electron), and VS Code-style AI-operable architecture (Control Tree + Command Bus + Config Schema + MCP)."
 metadata:
-  short-description: "End-to-end software & aesthetic UI design full-lifecycle workflow"
+  short-description: "End-to-end software, aesthetic UI & AI-native operable architecture workflow"
 ---
 
 # Software Design Workflow — 软件设计全流程技能
 
-本技能是现代高质感软件产品从**概念原型**、**设计系统定义**、**高保真交互组件**到**工程级桌面软件交付**的全生命周期设计中枢。
+本技能是现代高质感、高可靠软件产品从**概念原型**、**设计系统定义**、**高保真交互组件**、**工程级桌面软件交付**到**AI原生结构化操控架构**的全生命周期设计中枢。
 
-它将 8 大高端审美工具体系与工程级桌面交互规范紧密结合，彻底终结传统 AI 生成界面时的“塑料感”、“过度圆角”、“花哨失控”与“工程脱节”。
+它将 8 大高端审美工具体系、工业级桌面交互规范与 **AI 原生操控架构（VS Code 模式）**紧密结合，既终结传统 AI 生成界面的“塑料感”与“工程脱节”，又赋予软件被内部 Copilot 及外部 Agent 100% 精准操控的能力。
 
 ---
 
@@ -33,6 +33,11 @@ metadata:
 [阶段四: 工程级桌面软件交付]
   └──> ccc-ui           : 工业桌面端 Chrome 规范（原生顶级菜单栏、快捷键合同、
                           WebGL/WebGPU 3D与BIM几何底座、低延迟遥测、便携免安装打包）
+        │
+[阶段五: AI 原生结构化操控体系 (AI-Native Architecture)]
+  └──> references/ai-native-architecture.md :
+                          VS Code 式语义控件树快照 (Control Tree) + 集中式命令总线 (Command Bus)
+                          + 统一配置引擎 (Config Engine) + 标准本地 MCP 协议暴露
 ```
 
 ---
@@ -70,6 +75,17 @@ metadata:
     - 统一顶级菜单栏布局：`文件` $\rightarrow$ `编辑` $\rightarrow$ `视图` $\rightarrow$ `窗口` $\rightarrow$ `帮助`。
     - 严格绑定标准快捷键（`Ctrl+R` 刷新，`F11` 全屏，`Alt/F10` 激活菜单）。
     - 优先产出免安装便携版（Portable Build），保护用户生产环境。
+
+### 阶段五：AI 原生结构化操控体系（AI-Native Architecture）
+- **触发场景**：为软件构建让内部 AI 助手或外部通用 Agent（如 Claude, Cursor, Antigravity）直接操控软件界面的能力。
+- **执行规程**：
+  - **坚决弃用视觉流（Computer Use 截图识坐标）**：禁止依赖截图像素点选，避免分辨率缩放点偏与海量 Token 浪费。
+  - **落地结构化三件套**：
+    1. **命令总线 (Command Bus & Manifest)**：所有业务行为与 UI 触发解耦，统一由 `executeCommand(id, args)` 调度，并向 AI 提供 `commands.manifest.json`。
+    2. **控件树快照 (Semantic Control Tree)**：暴露 `getControlTree()`，仅返回语义化控件 ID、当前值、可用状态及关联命令，供 AI 毫秒级感知。
+    3. **统一配置驱动 (Config Engine)**：集中维护 `app.config.json` 与 JSON Schema，支持配置项的可编程读写校验。
+  - **接入 MCP 协议 (Model Context Protocol)**：本地启动轻量 MCP Server，将命令与控件树暴露为标准 MCP Tools，实现外部大模型即插即用。
+- **详尽规范与代码模版**：查阅 `references/ai-native-architecture.md`。
 
 ---
 

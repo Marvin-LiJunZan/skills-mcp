@@ -1,6 +1,6 @@
 ---
 name: ccc-ui
-description: Design, redesign, and review high-quality interfaces for building and structural digital-twin applications. Use for dashboards, monitoring consoles, sensor telemetry, 3D model views, alarms, and desktop delivery. Default desktop shell is Electron; default test build is a portable, no-install package.
+description: Design, redesign, and review high-quality interfaces for building and structural digital-twin applications. Use for dashboards, monitoring consoles, sensor telemetry, 3D model views, alarms, desktop delivery, and AI-native semantic control (Command Bus, Control Tree snapshot, MCP integration). Default desktop shell is Electron; default test build is a portable, no-install package.
 ---
 
 # CCC-UI
@@ -23,6 +23,44 @@ CCC-UI is the project-level design and delivery standard for the building digita
 - Use real structural context: grids, axes, section names, model coordinates, timestamps, sensor IDs, and event provenance.
 - Motion must explain state change or data flow, remain fast, and have a reduced-motion fallback.
 - Responsive behavior must preserve the monitoring task: never hide alarm state or latest measurement behind decorative layout.
+
+## Engineering typography & numeric display standard
+
+Engineering consoles, telemetry tables, and cost-efficiency dashboards must adhere to strict Western-first typography and tabular numeral standards:
+
+1. **Western-first font fallback chain (Anti-serif & clean UI)**:
+   - Never allow serif fonts (e.g., `Times New Roman`, `Georgia`, or system serif fallbacks) to pollute software interfaces.
+   - Western fonts must strictly precede Chinese fonts in the fallback chain:
+     ```css
+     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+       "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB",
+       "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+     --font-num: 'Inter', "SF Pro Display", -apple-system, BlinkMacSystemFont,
+       "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+     --font-mono: 'JetBrains Mono', "SF Mono", ui-monospace, Menlo, Consolas,
+       "Cascadia Code", "Liberation Mono", monospace;
+     ```
+   - Always preload `Inter` (weights 400 to 900) and `JetBrains Mono` for maximum rendering fidelity across Windows, macOS, and Linux.
+
+2. **Tabular numeric metrics (`.font-num` & `tabular-nums`)**:
+   - All input controls, KPI metrics, telemetry timestamps, and table figures must enforce tabular lining numbers to guarantee vertical column alignment and prevent digit jitter:
+     ```css
+     .font-num, .font-numeric, .font-tabular, .tabular-nums {
+       font-family: var(--font-num) !important;
+       font-variant-numeric: tabular-nums lining-nums;
+       font-feature-settings: "tnum" 1, "lnum" 1, "cv05" 1, "cv11" 1;
+       letter-spacing: -0.02em;
+     }
+     ```
+   - Commas `,` and decimal dots `.` must remain compact and elegant without wide Asian monospace padding.
+
+3. **Currency & engineering units styling**:
+   - Currency symbols (`¥`, `$`) must never use full-width characters; wrap in `.font-currency` or `.c-cny` to lock half-width Western baseline alignment.
+   - Engineering units (`m³`, `kg/m³`, `tCO₂e`, `%`, `MPa`, `cm`, `kN`) must be cleanly decoupled from numeric values, styled via `.font-unit` at a slightly reduced scale (e.g. 10-11px) with normal font weight.
+
+4. **Table layout & anti-truncation constraints**:
+   - Table cells (`th`, `td`) with mixed numeric and badge content must enforce `whitespace-nowrap` to prevent awkward line breaks or trailing characters.
+   - Never apply `font-mono` globally to table headers or rows containing Chinese characters; monospace is strictly reserved for pure code, hex hashes, or terminal logs.
 
 ## Component and implementation choices
 
@@ -109,6 +147,23 @@ Engineering panels must adapt to the user's working task without hiding health o
 - Splitters are keyboard accessible: focusable, named with the regions they resize, and adjustable with arrow keys plus a larger step with `Shift`. Do not make drag the only way to resize.
 - Respect responsive breakpoints: when columns stack on a narrow window, hide or disable horizontal splitters and use the natural vertical layout. Do not allow resizing to obscure critical alarms or connection status.
 - Verify resize behavior at default, minimum, maximum, narrow-window, maximized, keyboard-focus, and reduced-motion states.
+
+## AI-native semantic control and command bus standard
+
+Desktop software surfaces must be designed for both human operators and AI agents (internal assistants or external agents like Claude/Cursor) to control without brittle coordinate clicking or token-heavy vision pipelines.
+
+- **Command Bus over direct event callbacks**:
+  - Decouple all user-triggerable operations (importing files, switching views, modifying parameters, triggering pipelines, exporting reports) from raw DOM event handlers.
+  - Route every action through a centralized command dispatcher: `executeCommand(commandId, args)`.
+  - Maintain a manifest of registered commands with typed JSON schemas so AI tools can introspect and execute capabilities deterministically.
+- **Semantic Control Tree snapshot**:
+  - Expose a lightweight `getControlTree()` snapshot method that returns structured state: active view ID, project context, and interactive control states (control IDs, current values, enabled/disabled status, and bound command IDs).
+  - Never require the AI agent to parse raw screenshots or pixel coordinates when a 1KB semantic JSON snapshot yields 100% accurate, sub-10ms comprehension.
+- **Unified configuration schema**:
+  - Store workspace defaults, engine limits, telemetry ports, and AI model configurations in a root config file (e.g. `app.config.json` or `mlstudio.config.json`) backed by a strict JSON Schema.
+- **MCP protocol integration**:
+  - Provide a local stdio/WebSocket MCP (Model Context Protocol) bridge exposing `get_ui_control_tree` and `execute_ui_command` as native MCP tools, allowing standard AI coding assistants to operate the desktop surface plug-and-play.
+- See detailed architectural reference at `skills/software-design-workflow/references/ai-native-architecture.md`.
 
 ## Delivery convention
 

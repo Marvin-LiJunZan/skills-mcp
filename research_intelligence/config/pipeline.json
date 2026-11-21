@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.1",
+  "name": "Skills-MCP Global + Chinese Research Intelligence",
+  "timezone": "Asia/Singapore",
+  "schedule": {
+    "enabled": true,
+    "frequency": "daily",
+    "time": "08:30",
+    "task_name": "SkillsMCP-DailyResearchIntelligence",
+    "trigger": "Windows Task Scheduler",
+    "requires_computer_on": true,
+    "requires_user_session": true
+  },
+  "discovery": {
+    "lookback_days": 7,
+    "initial_bootstrap_days": 30,
+    "openalex_per_query": 12,
+    "wos_fetch_limit": 40,
+    "crossref_per_query": 8,
+    "arxiv_per_query": 12,
+    "cnki_limit_per_query": 5,
+    "queries_per_domain": {
+      "openalex": 3,
+      "arxiv": 1,
+      "cnki": 2
+    },
+    "include_unlisted_relevant_sources": true
+  },
+  "providers": {
+    "openalex": true,
+    "crossref": true,
+    "web_of_science": true,
+    "arxiv": true,
+    "cnki": true
+  },
+  "ranking": {
+    "weights": {
+      "topic": 35,
+      "method": 20,
+      "venue": 15,
+      "network": 10,
+      "applied": 10,
+      "archival": 10
+    },
+    "note": "Retrieval triage priority only; not journal ranking, impact factor, or paper quality verdict."
+  },
+  "downloads": {
+    "enabled": true,
+    "only_open_access": true,
+    "require_direct_pdf_url": true,
+    "max_papers_per_day": 5,
+    "skip_if_pdf_exists": true,
+    "verify_pdf_magic_bytes": true,
+    "never_bypass_paywalls": true,
+    "cnki_fulltext": "institutional authorization only; no automated bypass"
+  },
+  "conversion": {
+    "enabled": true,
+    "converter": "skills/ccc-paper-converter/ccc_converter_tool.py",
+    "python_env": "python/envs/ccc-docling/Scripts/python.exe",
+    "engine": "auto",
+    "preferred_engine": "Docling if installed, else Native PyMuPDF",
+    "preserve_original_pdf": true,
+    "render_figure_candidate_pages": true,
+    "max_rendered_pages_per_paper": 12,
+    "dpi": 108
+  },
+  "chinese_literature": {
+    "provider": "cnki-mcp",
+    "profile": "gdut",
+    "requires_valid_login": true,
+    "year_filter_from": 2021,
+    "metadata_encoding": "GBK",
+    "label_policy": "CNKI metadata date field is not assumed to be publication year; year remains unverified until article details are retrieved."
+  },
+  "wos": {
+    "enabled": true,
+    "implementation": "reuse existing ccc-literature-scout WoSClarivateFetcher and its local credential handling",
+    "notes": "The existing CCC wrapper does not expose publication-date sorting; results are year-filtered after retrieval. OpenAlex is the primary recency source."
+  },
+  "output": {
+    "root": "output",
+    "daily_folder": "YYYY-MM-DD",
+    "library": "output/library",
+    "pdfs": "output/library/pdfs",
+    "markdown": "output/library/markdown",
+    "figure_pages": "output/library/figure_pages",
+    "logs": "logs",
+    "write_json": true,
+    "write_csv": true,
+    "write_markdown_digest": true,
+    "write_analysis_queue": true
+  },
+  "deduplication": [
+    "DOI",
+    "normalized title"
+  ],
+  "labels": {
+    "peer_reviewed": "同行评审候选；以期刊/会议官方记录核验",
+    "preprint": "预印本/待同行评审",
+    "oa_downloaded": "合法开放获取 PDF 已下载",
+    "institutional_access_required": "需机构授权",
+    "metadata_only": "仅元数据/全文权限待核"
+  },
+  "guardrails": [
+    "Do not bypass paywalls, CAPTCHAs, login, or institutional access controls.",
+    "Do not call a paper novel based only on title/abstract similarity.",
+    "Do not infer SCI/SCIE, EI, CSCD, 北大核心, or CCF-A from publisher prestige.",
+    "Keep preprints separate from peer-reviewed journal/conference papers.",
+    "Keep original PDFs and provenance; never overwrite the user's source corpus."
+  ]
+}

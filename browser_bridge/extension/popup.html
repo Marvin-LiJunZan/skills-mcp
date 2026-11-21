@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Skills-MCP Gemini Bridge</title>
+<style>
+body{font:13px/1.5 system-ui,sans-serif;margin:0;padding:16px;width:340px;background:#152030;color:#edf4fe}
+h2{font-size:16px;margin:0 0 8px;display:flex;align-items:center;gap:6px}
+p{color:#b7c8df;margin:0 0 10px;font-size:12px;line-height:1.45}
+input{width:100%;box-sizing:border-box;border:1px solid #4a6080;border-radius:6px;padding:8px 10px;background:#101724;color:white;font-family:monospace}
+.btnbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+button{cursor:pointer;background:#477fdc;border:0;border-radius:6px;color:white;padding:7px 11px;font-size:12px;font-weight:600}
+button:hover{opacity:.9}
+.muted{background:#34465e}
+label{display:block;margin:10px 0 4px;color:#b7c8df;font-size:12px}
+.note{font-size:12px;white-space:pre-line;margin-top:12px;padding:8px;background:#0d141f;border-radius:6px;border:1px solid #233144;color:#a3c5ef}
+.success{color:#5ce6b6}
+.err{color:#ff8e8e}
+</style></head>
+<body>
+<h2>Skills-MCP · Gemini Bridge</h2>
+<p>在本地工作台复制配对密钥，并在当前已打开的 Gemini 标签页中点击启用，即可实现全自动任务派发与补丁回传。</p>
+<label>本地配对密钥</label>
+<input id="key" type="password" placeholder="从 127.0.0.1:8790 复制">
+<div class="btnbar">
+  <button id="enable">启用当前 Gemini 标签</button>
+  <button id="test" class="muted">测试连接</button>
+  <button id="disable" class="muted">停止桥接</button>
+  <button id="once" class="muted">立即领取任务</button>
+  <button id="open" class="muted">打开工作台</button>
+</div>
+<div id="status" class="note"></div>
+<script src="popup.js"></script>
+</body></html>

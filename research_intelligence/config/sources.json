@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.1",
+  "checked_at": "2026-11-06",
+  "catalogs": [
+    {
+      "id": "nature_research",
+      "publisher": "Springer Nature",
+      "url": "https://www.nature.com/nature-portfolio/about-journals/research-journals",
+      "purpose": "Official Nature Research journal directory",
+      "refresh": "monthly"
+    },
+    {
+      "id": "nature_communications",
+      "publisher": "Springer Nature",
+      "url": "https://www.nature.com/nature-portfolio/about-journals/communications-journals",
+      "purpose": "Official Communications journal directory",
+      "refresh": "monthly"
+    },
+    {
+      "id": "science_family",
+      "publisher": "AAAS",
+      "url": "https://www.science.org/journals",
+      "purpose": "Official Science journals directory",
+      "refresh": "monthly"
+    },
+    {
+      "id": "ccf_v7_2026",
+      "publisher": "China Computer Federation",
+      "url": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+      "purpose": "CCF seventh edition, formally released 2026-03-31; use per-field A/B/C labels, not a generic CCF tag",
+      "refresh": "annually"
+    },
+    {
+      "id": "cscd_2025_2026",
+      "publisher": "Chinese Science Citation Database",
+      "url": "https://lic.cua.edu.cn/_upload/article/files/16/98/bb8cf0a249a3b1565c49568ed3d0/32e54d67-b47a-4de6-ad16-1f44372c3afe.pdf",
+      "purpose": "2025-2026 source-journal list, distinguishes Core and Extended collections",
+      "refresh": "per edition"
+    },
+    {
+      "id": "pku_core_2023",
+      "publisher": "Peking University Library",
+      "url": "https://tsg.xaau.edu.cn/info/1113/5291.htm",
+      "purpose": "Latest published Chinese Core Journals Overview as of 2026-11-06 is 2023 edition",
+      "refresh": "per edition"
+    },
+    {
+      "id": "pku_core_2026_review",
+      "publisher": "Peking University Library",
+      "url": "https://ccj.lib.pku.edu.cn/",
+      "purpose": "2026 edition expert review window 2026-10-23 to 2026-11-22; not a published directory yet",
+      "refresh": "weekly during review"
+    }
+  ],
+  "retrieval_providers": [
+    {
+      "id": "ccc_literature_scout",
+      "role": "Primary WoS/OpenAlex/Crossref retrieval",
+      "local_skill": "skills/ccc-literature-scout",
+      "integration": "Import its fetcher classes directly; preserve phrase-level queries and add explicit date filters."
+    },
+    {
+      "id": "cnki_mcp",
+      "role": "Chinese literature metadata discovery",
+      "executable": "python/envs/ccc-docling/Scripts/cnki-mcp.exe",
+      "profile": "gdut",
+      "integration": "CLI search with argument-safe subprocess; decode GBK stdout before JSON parsing; do not bypass institution login."
+    },
+    {
+      "id": "arxiv_api",
+      "role": "Preprint discovery",
+      "url": "https://export.arxiv.org/api/query",
+      "integration": "Label all records as preprints, never as peer-reviewed."
+    },
+    {
+      "id": "ccc_paper_converter",
+      "role": "PDF-to-Markdown and table extraction",
+      "local_skill": "skills/ccc-paper-converter",
+      "engine": "Docling/Native via CCC ccc-docling environment"
+    },
+    {
+      "id": "nature_downloader",
+      "role": "Existing publisher/OA downloader",
+      "local_skill": "skills/nature-skills-upstream/skills/nature-downloader",
+      "integration": "Use for publisher-aware workflows where appropriate; no paywall bypass."
+    }
+  ],
+  "notes": [
+    "The CCF seventh edition was formally released on 2026-03-31; its own notice says it is a recommendation list, not a universal evaluation rule.",
+    "The 2026 Peking University Core Journals edition is still under expert review on 2026-11-06; use 2023 as latest published edition until a final list appears.",
+    "CSCD 2025-2026 provides explicit Core/Extended labels; keep those separate."
+  ]
+}

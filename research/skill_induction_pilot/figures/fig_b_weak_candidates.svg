@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 430" width="850" height="430">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<style>text{font-family:"Times New Roman",Times,serif;}</style>
+<text x="35" y="37" font-size="19" fill="#263E51" text-anchor="start" font-weight="bold">(b) Weak correction candidate taxonomy</text>
+<text x="35" y="61" font-size="13" fill="#64748B" text-anchor="start" font-weight="normal">n = 266 keyword candidates | NOT manually confirmed corrections</text>
+<text x="245" y="109" font-size="13" fill="#263E51" text-anchor="end" font-weight="normal">other</text>
+<rect x="255" y="92" width="460.0" height="24" rx="2" fill="#8796A3" opacity="1"/>
+<text x="724.0" y="109" font-size="14" fill="#263E51" text-anchor="start" font-weight="normal">93</text>
+<text x="245" y="152" font-size="13" fill="#263E51" text-anchor="end" font-weight="normal">execution verification</text>
+<rect x="255" y="135" width="351.2" height="24" rx="2" fill="#486A85" opacity="1"/>
+<text x="615.1827956989248" y="152" font-size="14" fill="#263E51" text-anchor="start" font-weight="normal">71</text>
+<text x="245" y="195" font-size="13" fill="#263E51" text-anchor="end" font-weight="normal">figure manuscript</text>
+<rect x="255" y="178" width="242.4" height="24" rx="2" fill="#486A85" opacity="1"/>
+<text x="506.36559139784947" y="195" font-size="14" fill="#263E51" text-anchor="start" font-weight="normal">49</text>
+<text x="245" y="238" font-size="13" fill="#263E51" text-anchor="end" font-weight="normal">evidence provenance</text>
+<rect x="255" y="221" width="94.0" height="24" rx="2" fill="#486A85" opacity="1"/>
+<text x="357.97849462365593" y="238" font-size="14" fill="#263E51" text-anchor="start" font-weight="normal">19</text>
+<text x="245" y="281" font-size="13" fill="#263E51" text-anchor="end" font-weight="normal">delivery completeness</text>
+<rect x="255" y="264" width="74.2" height="24" rx="2" fill="#486A85" opacity="1"/>
+<text x="338.19354838709677" y="281" font-size="14" fill="#263E51" text-anchor="start" font-weight="normal">15</text>
+<text x="245" y="324" font-size="13" fill="#263E51" text-anchor="end" font-weight="normal">scientific validity</text>
+<rect x="255" y="307" width="74.2" height="24" rx="2" fill="#486A85" opacity="1"/>
+<text x="338.19354838709677" y="324" font-size="14" fill="#263E51" text-anchor="start" font-weight="normal">15</text>
+<text x="245" y="367" font-size="13" fill="#263E51" text-anchor="end" font-weight="normal">data integrity</text>
+<rect x="255" y="350" width="19.8" height="24" rx="2" fill="#486A85" opacity="1"/>
+<text x="283.78494623655916" y="367" font-size="14" fill="#263E51" text-anchor="start" font-weight="normal">4</text>
+<text x="35" y="408" font-size="12" fill="#64748B" text-anchor="start" font-weight="normal">Bars are counts from a lexical heuristic, not model performance or validated skill quality.</text>
+</svg>

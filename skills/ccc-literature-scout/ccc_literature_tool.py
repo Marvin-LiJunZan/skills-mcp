@@ -227,11 +227,14 @@ class WoSClarivateFetcher:
                     for doc in hits:
                         title = doc.get("title", "")
                         authors = [a.get("displayName", "") for a in doc.get("names", {}).get("authors", [])]
-                        pub = doc.get("publication", {})
-                        year = pub.get("year")
+                        # WoS Starter API v1 returns bibliographic fields under
+                        # "source" and "identifiers" (not "publication"/"links.doi").
+                        pub = doc.get("publication") or doc.get("source") or {}
+                        year = pub.get("year") or pub.get("publishYear")
                         journal = pub.get("sourceTitle", "")
-                        doi = doc.get("links", {}).get("doi", "")
-                        abstract = doc.get("abstract", "")
+                        identifiers = doc.get("identifiers") or {}
+                        doi = identifiers.get("doi", "") or doc.get("links", {}).get("doi", "")
+                        abstract = doc.get("abstract", "") or doc.get("abstracts", "")
                         cites = 0
                         if doc.get("citations"):
                             cites = doc["citations"][0].get("count", 0)
@@ -269,6 +272,7 @@ class OpenAlexFetcher:
         limit: int = 1000,
         year_min: Optional[int] = None,
         year_max: Optional[int] = None,
+        journal_only: bool = False,
         verbose: bool = True
     ) -> List[Paper]:
         papers = []
@@ -276,6 +280,8 @@ class OpenAlexFetcher:
         per_page = 100  # Max per_page allowed by OpenAlex
 
         filters = []
+        if journal_only:
+            filters.append("type:types/article")
         if year_min and year_max:
             filters.append(f"publication_year:{year_min}-{year_max}")
         elif year_min:
@@ -327,6 +333,13 @@ class OpenAlexFetcher:
                         primary_location = work.get("primary_location") or {}
                         source_obj = primary_location.get("source") or {}
                         journal = source_obj.get("display_name") or ""
+
+                        if journal_only:
+                            if not journal.strip():
+                                continue
+                            j_low = journal.lower()
+                            if any(p in j_low for p in ["arxiv", "biorxiv", "medrxiv", "ssrn", "preprint", "research square", "pre-print", "authorea"]):
+                                continue
                         
                         doi_raw = work.get("doi") or ""
                         doi = doi_raw.replace("https://doi.org/", "").replace("http://doi.org/", "")
@@ -1132,13 +1145,24 @@ class WoSParser:
 class LiteratureCorpus:
     """Manages collection, deduplication, key uniqueness, and export of academic papers."""
 
-    def __init__(self):
+    def __init__(self, journal_only: bool = False):
         self.papers: List[Paper] = []
         self._seen_dois: Set[str] = set()
         self._seen_titles: Set[str] = set()
         self._key_counts: Dict[str, int] = Counter()
+        self.journal_only: bool = journal_only
 
     def add_paper(self, paper: Paper) -> bool:
+        if self.journal_only:
+            if paper.source.lower() == "arxiv":
+                return False
+            j_lower = (paper.journal or "").lower().strip()
+            if not j_lower:
+                return False
+            preprint_indicators = ["arxiv", "biorxiv", "medrxiv", "ssrn", "preprint", "research square", "pre-print", "authorea", "techrxiv", "eartharxiv"]
+            if any(p in j_lower for p in preprint_indicators):
+                return False
+
         if paper.doi:
             clean_doi = paper.doi.lower().strip()
             if clean_doi in self._seen_dois:
@@ -1584,7 +1608,8 @@ def stage1_fetch_keywords(
     year_min: Optional[int] = None,
     year_max: Optional[int] = None,
     download_oa_pdfs: bool = False,
-    max_pdfs_per_kw: int = 20
+    max_pdfs_per_kw: int = 20,
+    journal_only: bool = False
 ) -> List[str]:
     """
     STAGE 1: Executes massive-scale retrieval per keyword across 25+ academic databases.
@@ -1598,6 +1623,8 @@ def stage1_fetch_keywords(
 
     print(f"\n{'='*75}")
     print(f"📦 [STAGE 1] Multi-Source Academic Retrieval (Limit: {limit_per_kw} papers/keyword)")
+    if journal_only:
+        print(f"🔒 Mode: Peer-Reviewed Journal Articles ONLY (Preprints / arXiv excluded)")
     print(f"{'='*75}")
     print(f"📂 Output Folder for Keyword Bibs: {bib_dir}")
 
@@ -1618,9 +1645,11 @@ def stage1_fetch_keywords(
 
         print(f"\n[{i}/{len(keywords)}] 🔍 Fetching keyword: '{kw}' (Target: max {limit_per_kw} papers)...")
         print(f"      - Active source pipeline: {', '.join(active_sources)}")
-        kw_corpus = LiteratureCorpus()
+        kw_corpus = LiteratureCorpus(journal_only=journal_only)
 
         for src in active_sources:
+            if journal_only and src == "arxiv":
+                continue
             needed = limit_per_kw - len(kw_corpus.papers)
             if needed <= 0:
                 break
@@ -1645,7 +1674,7 @@ def stage1_fetch_keywords(
             elif src == "openalex":
                 try:
                     print(f"      - Querying OpenAlex Catalog (paginating up to {needed} items)...")
-                    oa_results = OpenAlexFetcher.search(kw, limit=needed, year_min=year_min, year_max=year_max, verbose=False)
+                    oa_results = OpenAlexFetcher.search(kw, limit=needed, year_min=year_min, year_max=year_max, journal_only=journal_only, verbose=False)
                     added_oa = kw_corpus.add_papers(oa_results)
                     print(f"        -> OpenAlex: retrieved {len(oa_results)} works (Added {added_oa})")
                 except Exception as e:
@@ -1820,6 +1849,7 @@ def run_full_pipeline(
     semantic_api_key: Optional[str] = None,
     year_min: Optional[int] = None,
     year_max: Optional[int] = None,
+    journal_only: bool = False,
     method_name: str = "the proposed hierarchical implicit framework",
     lang: str = "en",
     download_oa_pdfs: bool = False,
@@ -1837,7 +1867,8 @@ def run_full_pipeline(
         year_min=year_min,
         year_max=year_max,
         download_oa_pdfs=download_oa_pdfs,
-        max_pdfs_per_kw=max_pdfs_per_kw
+        max_pdfs_per_kw=max_pdfs_per_kw,
+        journal_only=journal_only
     )
 
     stage2_synthesize_introduction(
@@ -1871,6 +1902,7 @@ def main():
     p_pipe.add_argument("--semantic-key", default=None, help="Semantic Scholar API Key.")
     p_pipe.add_argument("--year-min", type=int, default=None, help="Earliest publication year.")
     p_pipe.add_argument("--year-max", type=int, default=None, help="Latest publication year.")
+    p_pipe.add_argument("--journal-only", "--no-preprints", action="store_true", help="Exclude preprints (arXiv/SSRN) and fetch peer-reviewed journal papers only.")
     p_pipe.add_argument("--method-name", default="the proposed hierarchical implicit framework", help="Proposed framework name.")
     p_pipe.add_argument("--lang", choices=["en", "zh"], default="en", help="Language (en or zh).")
     p_pipe.add_argument("--download-oa-pdfs", action="store_true", help="Download open-access PDFs into <output_dir>/pdfs/ for ccc-paper-converter.")
@@ -1889,6 +1921,7 @@ def main():
     p_s1.add_argument("--year-max", type=int, default=None, help="Latest year.")
     p_s1.add_argument("--download-oa-pdfs", action="store_true", help="Download open-access PDFs into <output_dir>/pdfs/ for ccc-paper-converter.")
     p_s1.add_argument("--max-pdfs", type=int, default=20, help="Max PDFs to download per keyword (default: 20).")
+    p_s1.add_argument("--journal-only", "--no-preprints", action="store_true", help="Exclude preprints (arXiv/SSRN) and fetch peer-reviewed journal papers only.")
 
     # Command: stage2-synthesize
     p_s2 = subparsers.add_parser("stage2-synthesize", help="Stage 2 ONLY: Ingest all keyword bib files, synthesize corpus, and write Introduction.")
@@ -1912,6 +1945,7 @@ def main():
             semantic_api_key=args.semantic_key,
             year_min=args.year_min,
             year_max=args.year_max,
+            journal_only=args.journal_only,
             method_name=args.method_name,
             lang=args.lang,
             download_oa_pdfs=args.download_oa_pdfs,
@@ -1929,7 +1963,8 @@ def main():
             year_min=args.year_min,
             year_max=args.year_max,
             download_oa_pdfs=args.download_oa_pdfs,
-            max_pdfs_per_kw=args.max_pdfs
+            max_pdfs_per_kw=args.max_pdfs,
+            journal_only=args.journal_only
         )
     elif args.command == "stage2-synthesize":
         stage2_synthesize_introduction(
