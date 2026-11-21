@@ -10,12 +10,11 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/Marvin-LiJunZan/skills-mcp?style=social)](https://github.com/Marvin-LiJunZan/skills-mcp)
 [![Gitee stars](https://gitee.com/LiJunZan/skills-mcp/badge/star.svg?theme=dark)](https://gitee.com/LiJunZan/skills-mcp)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Skills: 80+](https://img.shields.io/badge/Agent_Skills-80+-success.svg)](#-技能全景分类--skill-catalog)
-[![MCP Servers: 11+](https://img.shields.io/badge/MCP_Servers-11+-orange.svg)](#-mcp-服务矩阵--mcp-servers)
-[![Supported Agents](https://img.shields.io/badge/Agents-Claude_Code_|_Antigravity_|_Codex_|_Cursor_|_OpenClaw-purple.svg)](#-支持的-agent-平台--supported-agents)
+[![Skills: 80+](https://img.shields.io/badge/Agent_Skills-80+-success.svg)](#skills)
+[![MCP Servers: 11+](https://img.shields.io/badge/MCP_Servers-11+-orange.svg)](#services)
+[![Supported Agents](https://img.shields.io/badge/Agents-Claude_Code_|_Antigravity_|_Codex_|_Cursor_|_OpenClaw-purple.svg)](#agents)
 
-**[English](#-english)** | **[简体中文](#-简体中文)**
+**[English](#en)** | **[简体中文](#zh)**
 
 </div>
 
@@ -23,37 +22,46 @@
 
 ## 📖 目录 / Table of Contents
 
-- [简体中文](#-简体中文)
-  - [项目愿景与定位](#-项目愿景与定位)
-  - [核心架构：双轮驱动](#-核心架构双轮驱动)
-  - [技能全景分类 (Skill Catalog)](#-技能全景分类--skill-catalog)
-  - [MCP 服务矩阵 (MCP Servers)](#-mcp-服务矩阵--mcp-servers)
-  - [快速上手 (Quick Start)](#-快速上手--quick-start)
-- [English](#-english)
-  - [Vision & Positioning](#-vision--positioning)
-  - [Dual-Engine Architecture](#-dual-engine-architecture)
-  - [Key Capabilities Overview](#-key-capabilities-overview)
-  - [Quick Start Guide](#-quick-start-guide)
-- [支持的 Agent 平台 / Supported Agents](#-支持的-agent-平台--supported-agents)
-- [仓库目录结构 / Repository Structure](#-仓库目录结构--repository-structure)
-- [致谢与开源许可 / License](#-致谢与开源许可--license)
+- [简体中文](#zh)
+  - [项目愿景与定位](#overview)
+  - [核心架构：双轮驱动](#architecture)
+  - [技能全景分类 (Skill Catalog)](#skills)
+  - [MCP 服务矩阵 (MCP Servers)](#services)
+  - [快速上手 (Quick Start)](#quick-start)
+- [English](#en)
+  - [Vision & Positioning](#vision)
+  - [Dual-Engine Architecture](#architecture-en)
+  - [Key Capabilities Overview](#capabilities)
+  - [Quick Start Guide](#quick-start-en)
+- [支持的 Agent 平台 / Supported Agents](#agents)
+- [仓库目录结构 / Repository Structure](#layout)
+- [致谢与开源许可 / License](#licenses)
 
 ---
+
+<a id="zh"></a>
 
 # 🇨🇳 简体中文
 
+<a id="overview"></a>
+
 ## 🌟 项目愿景与定位
 
-通用大语言模型（如 Claude、GPT-4、Gemini、DeepSeek 等）在通识对话和简单代码编写上表现优异，但在**深度科学研究、严苛学术出版、工业工程仿真与合规科技管理**中，常常面临四大痛点：
-1. **学术表达“AI 味”浓厚、语气防御畏缩**，缺乏顶级学者的自信与递进逻辑；
-2. **文献检索易产生幻觉**，引文容易出现年份错漏、虚构论文或断章取义；
-3. **无法连接专业工程软件**，如有限元仿真软件 Abaqus、COLMAP 点云重建，只能写“玩具代码”；
-4. **长上下文遗忘与跨工具割裂**，从课题选题、数据分析、代码实验到成稿发刊无法形成自洽证据链。
+本仓库收录课题组用于检索文献、整理数据、制作图表、准备稿件和工程分析的技能与工具。每个技能的 `SKILL.md` 说明任务需要哪些材料、如何执行、怎样核对结果。需要查询数据库或操作外部软件时，再接入相应的脚本或 MCP 服务。
 
-**`skills-mcp` 项目正是为破解上述痛点而生的“专家级 AI Agent 增强底座”。**
-它聚合了 **80+ 专业领域 Agent Skills** 以及 **10+ Model Context Protocol (MCP) 服务**，赋予 AI 智能体顶刊审稿专家的思维体系、研究员的实证严谨度、以及操作专业物理/工程软件的行动力。
+### 按任务找入口
+
+| 想完成的任务 | 从哪里开始 | 输出 |
+| --- | --- | --- |
+| 为一个课题找文献 | [CCC 文献检索](skills/ccc-literature-scout/SKILL.md) | 按关键词导出 BibTeX 和 CSV 文献矩阵，可筛选期刊论文 |
+| 持续跟踪研究方向 | [科研情报系统](research_intelligence/README.md) | 按主题生成每日文献清单、日报和待分析队列 |
+| 组织课题材料 | [研究工作流](skills/research-workflow/SKILL.md) · [项目模板](research-project-template/README.md) | 在同一项目中关联研究问题、数据、脚本、图表和稿件 |
+| 绘制科研图表、准备投稿稿件 | [CCC 绘图规范](skills/ccc-academic-figure-style/SKILL.md) · [LaTeX 转 Word](skills/tex-to-word-converter/SKILL.md) | 按数据选择图表样式，转换并核对稿件版式 |
+| 在浏览器里处理本地文件 | [本地 AI 工作台](browser_bridge/README.md) | 预览文件，通过 Chrome 扩展将选定材料交给 Gemini 处理 |
 
 ---
+
+<a id="architecture"></a>
 
 ## 🏗️ 核心架构：双轮驱动
 
@@ -86,6 +94,8 @@ flowchart TD
 ```
 
 ---
+
+<a id="skills"></a>
 
 ## 🎯 技能全景分类 / Skill Catalog
 
@@ -164,103 +174,57 @@ flowchart TD
 
 ---
 
+<a id="services"></a>
+
 ## 🔌 MCP 服务矩阵 / MCP Servers
 
-位于 `mcp/` 目录下，提供可以直接接入大模型的标准化协议服务：
-
-| 服务名称 | 核心协议与工具 | 主要功能 |
-| :--- | :--- | :--- |
-| **`abaqus-mcp`** | FastMCP / Python stdio | 自动化编写并执行 Abaqus CAE 脚本，控制建模、载荷求解与后处理应力提取 |
-| **`semantic-scholar-mcp`** | FastMCP / HTTP API | 实时检索全球学术文献、引用网络图谱、作者 h-index 与学术影响力分析 |
-| **`arxiv-mcp-server`** | stdio | 检索 ArXiv 每日最新论文，抓取元数据、分类、摘要与 PDF 链接 |
-| **`academic-search-mcp-server`** | FastMCP | 聚合 Crossref、OpenAlex 等学术检索端点 |
-| **`research-papers-mcp-server`** | stdio | 统一管理本地研究论文数据库与结构化文献缓存 |
-| **`windows-mcp`** | FastMCP / Windows API | CursorTouch 官方出品 (2M+ 用户)，赋予 Agent 操作系统级控制（桌面 UI 自动化识别、鼠标键盘模拟、窗口与任务生命周期管理、剪贴板与原生应用操控） |
-| **`colmap-4.0.3`** | CLI Wrapper | 执行高精度摄影测量三维特征提取、特征匹配与稀疏/稠密三维重建 |
-| **`mcp.science`** | API Gateway | 科学计算与生物/分子/化学结构分析工具网关 |
+| 入口 | 用途 | 运行条件 |
+| --- | --- | --- |
+| [Scholar Studio MCP](mcp/scholar-studio-mcp/) | 论文检索、期刊查询、翻译与文档处理 | 按所用功能配置检索或转换服务 |
+| [Everything Search MCP](mcp/everything-search-mcp/README.md) | 按项目或类型检索本地文件 | 依赖独立 ResearchOS 工作台的 `hub/everything_engine.py`，使用 Everything 索引还需相应 Windows 服务 |
+| [Multi-Model Swarm](mcp/multi-model-swarm/mcp_server.py) | 并行分发任务，汇总多个模型的评议 | Python、`aiohttp` 和可用的本地模型路由服务 |
+| [工程与学术检索工具](mcp/) | Abaqus、Semantic Scholar、arXiv 和 Windows 桌面自动化等集成 | 部分条目仅记录上游 Git 提交，使用时需取得相应源码，按上游说明配置软件和依赖 |
+| [知网与 CAJ 工具](mcp_servers/) | 中文文献检索和 CAJ 文件转换 | 两个条目均为独立仓库引用。参见[配置教程](CNKI_文献检索与自动化下载配置教程.md) |
 
 ---
+
+<a id="quick-start"></a>
 
 ## ⚡ 快速上手 / Quick Start
 
-### 💡 极速安装（推荐）：直接把下面这段话发给你的 AI 助手！
+在装有 Git 和 Python 的环境中运行以下命令。第三行会列出检索参数，可用于检查本地入口。
 
-如果你正在使用 **Claude Code、Google Antigravity、Cursor、Codex、Cline 或 Windsurf**，无需手动执行繁琐的终端命令，**直接复制以下 Prompt 发送给它**，AI 助手会自动完成克隆、软链接挂载与 MCP 服务配置：
-
-```markdown
-请帮我安装并配置开源科研技能与 MCP 仓库 [skills-mcp]：
-1. 请在本地合适路径克隆本仓库：
-   git clone https://github.com/Marvin-LiJunZan/skills-mcp.git
-   （若国内网络访问受限，请使用 Gitee 镜像：git clone https://gitee.com/LiJunZan/skills-mcp.git）
-2. 识别你当前所处的 AI 智能体环境（如 Claude Code 的 ~/.claude/skills/、Antigravity 的 ~/.gemini/config/skills/、或当前工作区的技能目录），将 skills-mcp/skills 目录中的常用科研/写作/绘图技能创建软链接（Windows Junction 或 Linux/macOS ln -s）或复制过去激活。
-3. 检查并在当前 Agent 的 MCP 配置文件中添加 skills-mcp/mcp/ 下的关键服务（如 semantic-scholar、abaqus 等）。
-4. 全部配置完成后，列出你已成功激活的 Skills 与 MCP 工具清单告诉我。
-```
-
----
-
-### 🛠️ 手动安装流程（开发者自选）
-
-#### 1. 克隆本仓库
 ```bash
-# GitHub
-git clone https://github.com/Marvin-LiJunZan/skills-mcp.git
-
-# Gitee（国内镜像加速）
-git clone https://gitee.com/LiJunZan/skills-mcp.git
+git clone --branch main https://github.com/Marvin-LiJunZan/skills-mcp.git
+cd skills-mcp
+python skills/ccc-literature-scout/ccc_literature_tool.py stage1-fetch --help
 ```
 
-#### 2. 在 AI Agent 中直接使用 Skills
-现代 AI Agent 均原生支持 `SKILL.md` 规范：
+以下示例在 OpenAlex 检索再生骨料混凝土的期刊论文。运行后，在 `literature_out/bib_by_keyword/` 查看按关键词保存的 BibTeX 和 CSV。实际返回条数取决于数据源与筛选条件。
 
-* **方式 A：通过 `find-skills` 动态安装 / 管理**
-  ```bash
-  # 搜索技能
-  npx skills find research
-  
-  # 安装技能至全局或当前项目
-  npx skills add vercel-labs/skills --skill find-skills -y
-  ```
-
-* **方式 B：直接软链接至你的 Agent 配置目录**
-  * **Antigravity / Gemini CLI**: 链接至 `~/.gemini/config/skills/`
-  * **Claude Code**: 链接至 `~/.claude/skills/`
-  * **Cursor**: 引用对应技能目录下的 `.md` 作为 Rules/Context。
-
-#### 3. 配置与启动 MCP 服务
-以配置 `abaqus-mcp` 与 `semantic-scholar-mcp` 为例，在你的 Agent 配置文件（如 `claude_desktop_config.json` 或 Antigravity MCP 配置）中添加：
-
-```json
-{
-  "mcpServers": {
-    "semantic-scholar": {
-      "command": "python",
-      "args": ["<path-to-repo>/mcp/semantic-scholar-mcp/server.py"]
-    },
-    "abaqus": {
-      "command": "python",
-      "args": ["<path-to-repo>/mcp/abaqus-mcp/server.py"]
-    }
-  }
-}
+```bash
+python skills/ccc-literature-scout/ccc_literature_tool.py stage1-fetch --keywords "recycled aggregate concrete" --sources openalex --journal-only --limit 5 --output-dir literature_out
 ```
+
+**在智能体中使用。** 可以直接告诉助手：“读取 `skills/ccc-literature-scout/SKILL.md`，检索再生骨料混凝土相关期刊论文，按关键词整理题录与 DOI。”需要重复使用时，可将包含 `SKILL.md` 的整个目录复制或链接到客户端的技能目录。MCP 服务则按上表选择并单独配置。
 
 ---
+
+<a id="en"></a>
 
 # 🌐 English
 
+<a id="vision"></a>
+
 ## 🎯 Vision & Positioning
 
-While mainstream LLMs perform well in daily conversations and general programming, they struggle in **rigorous academic research, high-impact scientific publications, and heavy industrial simulation**:
-1. **Academic "AI Flavour" & Timid Prose**: Pervasive use of defensive phrases, passive clichés, and lack of assertiveness.
-2. **Hallucinated Citations**: Fabricated paper titles, wrong publication years, or invalid DOIs.
-3. **Disconnection from Engineering Toolchains**: Inability to interact directly with industrial FEA engines (Abaqus) or 3D photogrammetry pipelines (COLMAP).
-4. **Context Degradation**: Fragmented stages from hypothesis formulation to peer-reviewed code and paper delivery.
+This repository collects workflows and tools for literature searches, scientific figures, manuscript preparation, and engineering analysis. Skills describe the inputs, procedure, and checks for each task. Python scripts and MCP servers connect those tasks to databases, local files, and engineering software.
 
-**`skills-mcp` is designed as an industrial-grade foundational suite for AI Agents.**
-It unifies **80+ specialized Agent Skills** and **10+ Model Context Protocol (MCP) servers**, equipping AI agents with the mental models of seasoned principal investigators (PIs), the visual aesthetics of Nature/Science editors, and the practical capabilities to command engineering software.
+Start with the [literature scout](skills/ccc-literature-scout/SKILL.md) for a one-off search or the [research intelligence pipeline](research_intelligence/README.md) for recurring topic monitoring. The [local browser workspace](browser_bridge/README.md) previews files and pairs with a Chrome extension. The [research workflow](skills/research-workflow/SKILL.md) and [project template](research-project-template/README.md) organize the data, code, and figures behind a manuscript.
 
 ---
+
+<a id="architecture-en"></a>
 
 ## 🏛️ Dual-Engine Architecture
 
@@ -283,6 +247,8 @@ It unifies **80+ specialized Agent Skills** and **10+ Model Context Protocol (MC
 
 ---
 
+<a id="capabilities"></a>
+
 ## 📦 Key Capabilities Overview
 
 1. **Autonomous Research Loop**:
@@ -296,7 +262,7 @@ It unifies **80+ specialized Agent Skills** and **10+ Model Context Protocol (MC
 5. **National Grants & Enterprise R&D**:
    - `nsfc-proposal` (2026 Chinese National Natural Science Foundation), `k2f` (NIH/NSF), `engineering-grant-reporting`, and `rd-attendance-salary-allocator`.
 6. **Industrial Simulation & Quantitative Finance**:
-   - `abaqus-mcp` (Finite Element Analysis automation), `windows-mcp` (CursorTouch OS-level UI & desktop automation with 2M+ users), `colmap-4.0.3` (3D point cloud reconstruction), and `quant-trading-skills`.
+   - `abaqus-mcp` (Finite Element Analysis automation), `windows-mcp` (Windows desktop automation), `colmap-4.0.3` (3D point cloud reconstruction), and `quant-trading-skills`.
 7. **Multimedia & Automated Video Editing**:
    - `baoyu-skills` (WeChat Official Account full-pipeline publishing, infographics, and cards) and `product-launch-video` / `ai-video-producer` (generating Remotion & TTS video tutorials directly from documentation).
 8. **Agent Collaboration & Meta-Skills**:
@@ -304,90 +270,43 @@ It unifies **80+ specialized Agent Skills** and **10+ Model Context Protocol (MC
 
 ---
 
+<a id="quick-start-en"></a>
+
 ## 🚀 Quick Start Guide
 
-### 💡 One-Click Setup with your AI Assistant (Recommended)
-
-If you are using **Claude Code, Google Antigravity, Cursor, Codex, Cline, or Windsurf**, there is no need to manually run commands. Simply **copy and paste the prompt below to your AI assistant**:
-
-```markdown
-Please help me set up and configure the open-source [skills-mcp] research toolkit:
-1. Clone the repository to a suitable local directory:
-   git clone https://github.com/Marvin-LiJunZan/skills-mcp.git
-   (Or use the Gitee mirror if GitHub is slow: git clone https://gitee.com/LiJunZan/skills-mcp.git)
-2. Detect your current AI agent environment (e.g., ~/.claude/skills/ for Claude Code, ~/.gemini/config/skills/ for Antigravity, or the workspace skill directory), and symlink (or copy) the relevant skills from skills-mcp/skills to activate them.
-3. Inspect and configure the essential MCP servers under skills-mcp/mcp/ (such as semantic-scholar and abaqus) into your agent's MCP configuration file.
-4. Report back with the list of successfully activated Skills and MCP servers.
-```
+Clone the GitHub `main` branch and run the commands in the [quick start](#quick-start). The example queries OpenAlex for journal articles and saves BibTeX and CSV files for each keyword. To use a skill with an assistant, open the directory's `SKILL.md` or install the directory in your client. See the [service table](#services) for local dependencies and entries that point to upstream repositories.
 
 ---
 
-### 🛠️ Manual Installation (Optional)
-
-```bash
-# Clone the repository
-git clone https://github.com/Marvin-LiJunZan/skills-mcp.git
-
-# Or via Gitee (Fast mirror for mainland China)
-git clone https://gitee.com/LiJunZan/skills-mcp.git
-```
-
-### Dynamic Skill Discovery via `find-skills`
-```bash
-# Search for skills interactively
-npx skills find research
-
-# Install a skill package
-npx skills add vercel-labs/skills --skill find-skills -y
-```
-
----
+<a id="agents"></a>
 
 ## 💻 支持的 Agent 平台 / Supported Agents
 
-| 智能体平台 (Agent) | 兼容性 (Compatibility) | 推荐接入方式 (Integration Method) |
-| :--- | :---: | :--- |
-| **Google Antigravity** | 💯 原生全面支持 | 自动加载工作区 `skills/` 或软链至 `~/.gemini/config/skills/` |
-| **Anthropic Claude Code** | 💯 原生全面支持 | 软链至 `~/.claude/skills/`，MCP 配置于 `claude_desktop_config.json` |
-| **OpenAI Codex CLI** | 💯 原生全面支持 | 放入工作区或由 `npx skills` 自动同步 |
-| **Cursor / Windsurf** | 🌟 完全支持 | 引入 `.cursorrules` / System Prompt 或通过 Skills 模式触发 |
-| **OpenClaw / AgentLab** | 🌟 完全支持 | 标准 Python / CLI 执行环境直接调用 |
+支持技能目录的客户端可加载单项技能，其他助手也可以直接读取对应的 `SKILL.md`。接入 MCP 时，使用所选客户端的配置格式，并先确认所需服务可以在本地启动。
 
 ---
+
+<a id="layout"></a>
 
 ## 📂 仓库目录结构 / Repository Structure
 
-```text
-skills-mcp/
-├── skills/                     # 80+ 模块化 Agent Skills 目录
-│   ├── anti-defensive-writing/ # 顶级期刊反防御性写作与去 AI 味
-│   ├── auto-research-in-sleep/ # ARIS 睡眠自主实验与科研闭环
-│   ├── abaqus-mcp/             # Abaqus 有限元仿真技能
-│   ├── baoyu-*/                # 宝玉微信排版、发布、信息图与插画矩阵
-│   ├── ccc-*/                  # CCC 土木与材料权威期刊投稿全套套件
-│   ├── nsfc-proposal/          # 国家自然科学基金申报全模块工作流
-│   ├── product-launch-video/   # 文档自动生成 Remotion 产品演示视频
-│   ├── quant-trading-skills/   # 现代量化投资与多因子算法交易体系
-│   ├── tabular-ml-master/      # 表格机器学习生产级大师技能
-│   └── ...                     # 其余数十个细分领域技能
-├── mcp/                        # 11+ Model Context Protocol 服务实现
-│   ├── abaqus-mcp/             # Abaqus 脚本执行与有限元分析 MCP
-│   ├── windows-mcp/            # Windows 操作系统级 UI 与桌面控制 MCP
-│   ├── semantic-scholar-mcp/   # 权威学术图谱连接器
-│   ├── arxiv-mcp-server/       # ArXiv 论文抓取服务器
-│   ├── colmap-4.0.3/           # 三维摄影测量重建核心
-│   └── ...
-├── research-workflow/          # 证据链闭环科研工作流规范标准
-├── research-project-template/  # 标准化科研工程项目起步模板
-├── .agents/                    # Agent 环境注册与本地同步缓存
-└── README.md                   # 本说明文档（中英双语）
-```
+| 路径 | 用途 |
+| --- | --- |
+| [skills/](skills/) | 科研、写作、绘图、工程与多媒体技能 |
+| [mcp/](mcp/) · [mcp_servers/](mcp_servers/) | MCP 服务、工程工具与上游仓库引用 |
+| [research_intelligence/](research_intelligence/) | 研究主题配置和文献监测脚本 |
+| [browser_bridge/](browser_bridge/) | 本地工作台与 Chrome 扩展 |
+| [research/](research/) | 技能评估、基准样例和研究原型 |
+| [research-project-template/](research-project-template/) | 新课题的目录与配置模板 |
+| [dist/](dist/) | 部分 CCC 技能的分发副本 |
 
 ---
 
+<a id="licenses"></a>
+
 ## 📜 致谢与开源许可 / License
 
-* 本项目核心框架与聚合代码基于 [MIT License](LICENSE) 开源。
+* 使用或分发某个组件时，请以组件目录或对应上游仓库的许可文件为准。
 * 部分集成的子模块（如 Sakana AI `AI-Scientist`、Vercel `find-skills`、宝玉 `baoyu-skills`、HeyGen `hyperframes` 等）版权属于各原作者，请在使用时遵守各自对应的开源协议。
 
 ---
