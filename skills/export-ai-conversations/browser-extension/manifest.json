@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "ResearchOS 网页 AI 对话归档",
+  "version": "1.0.0",
+  "description": "将当前已加载的 ChatGPT、Gemini、豆包等网页对话保存为统一归档 JSON。",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "保存当前 AI 对话"
+  }
+}

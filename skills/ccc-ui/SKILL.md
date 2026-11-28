@@ -177,8 +177,25 @@ The source skill is typically available at `~/.codex/skills/ui-ux-pro-max/`. Its
 
 For a new surface, first derive a design system from product type + industry + density. For this project use the query concept `structural health monitoring building digital twin control room`, then choose the matching stack guidance. Persist a project master design system when the surface is expected to grow; page-specific overrides must remain subordinate to the master system.
 
+## oil-ui integration
+
+The `oil-ui` skill is preserved locally at `skills/oil-ui/` (`SKILL.md`, `references/`, and `scripts/`). Activate its workflow whenever designing a brand-new surface, executing a visual redesign, or performing real-browser screenshot verification:
+
+1. **Design direction & North Star (`skills/oil-ui/references/design-direction.md`)**:
+   - Before writing UI code, record product facts, the 5-scale tone (`能量 / 完成度 / 密度 / 分量 / 严肃度`), a concrete generative engine (e.g. *Material × Environment*), and 3+ layer color tokens in `.oil-ui/<task>/design.md`.
+   - Break generic AI/SaaS clichés (dark neon glow, floating particles, repeated pill cards) and establish one clear primary hero and primary action per screen.
+2. **Visual & readability craft (`skills/oil-ui/references/visual-language.md`)**:
+   - Use concrete domain data (`PROJ-XX`, real sensor/port/literature entries) instead of placeholder copy; enforce `tabular-nums`, >=13–14px density-tool body text, >=1.55 line-height for Chinese prose, and clean 1px hairline rules over nested card clutter.
+3. **Three baseline motions (`skills/oil-ui/references/motion.md`)**:
+   - Implement immediate press/action feedback (`90–200ms`), directional view/inspector drawer transitions (`220ms`), and a one-time entry choreography.
+4. **Real-browser screenshot & lint gate (`skills/oil-ui/scripts/shoot.mjs`)**:
+   - Verify desktop (`1440×900`) and mobile (`390×844`) viewports plus key interactive states via:
+     `node skills/oil-ui/scripts/shoot.mjs <entry.html> --size desktop,mobile --steps "..." --out .oil-ui/<task>/shots`
+   - Inspect the rendered PNG screenshots directly and resolve all `report.json` console errors, horizontal overflow, and readability lint warnings before delivery.
+
 ## Combined source principles
 
+- `oil-ui`: direction-first North Star & generative engine, cliché-breaking visual language, three baseline motions, and real-browser `shoot.mjs` screenshot/lint verification (`skills/oil-ui/`).
 - `ui-ux-pro-max`: design-system-first reasoning, product/domain matching, accessibility and interaction checklist, responsive/chart guidance.
 - `impeccable`: production craft, scene-based theme choice, OKLCH tokens, anti-slop constraints, contrast, typography, motion and layout review.
 - `react-bits`: use polished animated components only when the host stack supports them; preserve reduced motion and host visual consistency.

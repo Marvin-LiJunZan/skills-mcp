@@ -12,6 +12,8 @@ import sqlite3
 import subprocess
 import sys
 import urllib.parse
+from web_archive import export_web_archives
+from archive_layout import ArchiveLayout
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -34,6 +36,9 @@ RE_CREDENTIALS = [
     (re.compile(r"sk-[a-zA-Z0-9_\-]{20,}"), "[已隐藏API_KEY]"),
     (re.compile(r"ghp_[a-zA-Z0-9]{36}"), "[已隐藏GITHUB_TOKEN]"),
     (re.compile(r"gho_[a-zA-Z0-9]{36}"), "[已隐藏GITHUB_TOKEN]"),
+    (re.compile(r"github_pat_[a-zA-Z0-9_]{40,}"), "[已隐藏GITHUB_TOKEN]"),
+    (re.compile(r"AIza[0-9A-Za-z_\-]{30,}"), "[已隐藏GOOGLE_KEY]"),
+    (re.compile(r"\beyJ[A-Za-z0-9_\-]{15,}\.[A-Za-z0-9_\-]{15,}\.[A-Za-z0-9_\-]{15,}\b"), "[已隐藏JWT]"),
     (re.compile(r"Bearer\s+[a-zA-Z0-9_\-\.]{25,}", re.IGNORECASE), "Bearer [已隐藏TOKEN]"),
     (re.compile(r"AKIA[0-9A-Z]{16}"), "[已隐藏AWS_KEY]"),
     (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----"), "[已隐藏私钥]"),
@@ -125,6 +130,7 @@ class IncrementalArchive:
 
     def __init__(self, output_dir: Path):
         self.output_dir = output_dir
+        self.layout = ArchiveLayout(output_dir)
         self.existing_by_id: dict[tuple[str, str], Path] = {}
         self.stats: dict[str, dict[str, int]] = {
             "Antigravity": {"total": 0, "new": 0, "updated": 0, "unchanged": 0},
@@ -133,13 +139,21 @@ class IncrementalArchive:
             "WorkBuddy": {"total": 0, "new": 0, "updated": 0, "unchanged": 0},
             "DeepSeek": {"total": 0, "new": 0, "updated": 0, "unchanged": 0},
             "Qoder": {"total": 0, "new": 0, "updated": 0, "unchanged": 0},
+            "ChatGPT": {"total": 0, "new": 0, "updated": 0, "unchanged": 0},
+            "Gemini": {"total": 0, "new": 0, "updated": 0, "unchanged": 0},
+            "Doubao": {"total": 0, "new": 0, "updated": 0, "unchanged": 0},
+            "Claude": {"total": 0, "new": 0, "updated": 0, "unchanged": 0},
+            "Kimi": {"total": 0, "new": 0, "updated": 0, "unchanged": 0},
+            "Qwen": {"total": 0, "new": 0, "updated": 0, "unchanged": 0},
         }
         self._scan_existing()
 
     def _scan_existing(self):
         bt = chr(96)
         pattern = re.compile(r"-\s+\*\*[^*]*ID[^*]*\*\*[:：]\s*" + bt + r"?([a-zA-Z0-9_\-]+)" + bt + r"?")
-        for p in self.output_dir.glob("*.md"):
+        for p in self.output_dir.rglob("*.md"):
+            if ".git" in p.relative_to(self.output_dir).parts or "_版本" in p.stem:
+                continue
             if p.name in {
                 "AI_ARCHIVE_INDEX.md",
                 "README.md",
@@ -173,7 +187,7 @@ class IncrementalArchive:
 
     def save(self, app: str, record_id: str, target_filename: str, new_content: str) -> str:
         self.stats[app]["total"] += 1
-        target_path = self.output_dir / target_filename
+        target_path = self.layout.destination(target_filename, new_content)
         normalized_new = new_content.replace("\r\n", "\n").replace("\r", "\n").strip() + "\n"
 
         old_path = self.existing_by_id.get((app, record_id))
@@ -607,6 +621,34 @@ def export_qoder(archive: IncrementalArchive):
 def export_workbuddy(archive: IncrementalArchive):
     """Export WorkBuddy sessions from ~/.workbuddy/workbuddy.db or Roaming vscdb."""
     exported_ids = set()
+    projects = configured_path("WORKBUDDY_PROJECTS", USER_HOME / ".workbuddy" / "projects")
+    for path in sorted(projects.rglob("*.jsonl")) if projects.exists() else []:
+        rows = read_jsonl(path)
+        messages = [row for row in rows if row.get("type") == "message" and row.get("role") in {"user", "assistant"}]
+        dialogue = []
+        for row in messages:
+            content = row.get("content", "")
+            if isinstance(content, list):
+                body = "\n".join(piece.get("text", "") for piece in content if isinstance(piece, dict) and piece.get("type") in {"text", "input_text", "output_text"})
+            else:
+                body = content if isinstance(content, str) else ""
+            if body.strip():
+                dialogue.append((row, text(body)))
+        if not dialogue:
+            continue
+        first = dialogue[0][0]
+        cid = str(first.get("sessionId") or path.stem)
+        if cid in exported_ids:
+            continue
+        title = clean_title(next((body for row, body in dialogue if row["role"] == "user"), ""), f"WorkBuddy会话_{cid[:8]}")
+        created, created_dt = local_time(first.get("timestamp"))
+        lines = md_header("WorkBuddy", title, cid, created, {"工作区路径": first.get("cwd", ""), "消息数": len(dialogue)})
+        for row, body in dialogue:
+            stamp, _ = local_time(row.get("timestamp"))
+            role = "用户" if row["role"] == "user" else "WorkBuddy"
+            lines += [f"## {role} ({stamp})", "", body, "", "---", ""]
+        archive.save("WorkBuddy", cid, f"WorkBuddy_{created_dt:%Y-%m-%d_%H%M%S}_{filename(title)}_{cid[:8]}.md", "\n".join(lines))
+        exported_ids.add(cid)
 
     # 1. ~/.workbuddy/workbuddy.db
     wb_db = configured_path("WORKBUDDY_SQLITE", USER_HOME / ".workbuddy" / "workbuddy.db")
@@ -619,6 +661,8 @@ def export_workbuddy(archive: IncrementalArchive):
             conn.close()
             for sid, cwd, title_raw, custom_title, status, created_ms, model in rows:
                 cid = str(sid)
+                if cid in exported_ids:
+                    continue
                 display_title = custom_title or title_raw or f"WorkBuddy会话_{cid[:8]}"
                 title = clean_title(display_title, f"WorkBuddy会话_{cid[:8]}")
                 created, created_dt = local_time(created_ms / 1000 if created_ms else "")
@@ -626,6 +670,7 @@ def export_workbuddy(archive: IncrementalArchive):
                     "工作区路径": cwd,
                     "模型": model,
                     "状态": status,
+                    "采集范围": "会话元数据，未找到本地问答正文",
                 })
                 lines += ["## 👤 用户任务主题 / 提示词", "", text(display_title), ""]
                 target_name = f"WorkBuddy_{created_dt.strftime('%Y-%m-%d_%H%M%S')}_{filename(title)}_{cid[:8]}.md"
@@ -656,7 +701,7 @@ def export_workbuddy(archive: IncrementalArchive):
                     continue
                 title = clean_title(item.get("title") or item.get("customTitle"), f"WorkBuddy会话_{cid[:8]}")
                 created, created_dt = local_time((item.get("createdAt") or 0) / 1000 if item.get("createdAt") else "")
-                lines = md_header("WorkBuddy", title, cid, created, {"状态": item.get("status", "")})
+                lines = md_header("WorkBuddy", title, cid, created, {"状态": item.get("status", ""), "采集范围": "会话元数据，未找到本地问答正文"})
                 lines += ["## 👤 用户任务主题 / 提示词", "", text(title), ""]
                 target_name = f"WorkBuddy_{created_dt.strftime('%Y-%m-%d_%H%M%S')}_{filename(title)}_{cid[:8]}.md"
                 archive.save("WorkBuddy", cid, target_name, "\n".join(lines))
@@ -759,29 +804,30 @@ def export_cursor(archive: IncrementalArchive):
 def main():
     parser = argparse.ArgumentParser(description="Export local AI assistant conversations to Markdown with incremental updates")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    parser.add_argument("--no-project-sync", action="store_true", help="Skip synchronizing Antigravity project categorized chats")
+    parser.add_argument("--imports", type=Path, default=REPO_ROOT / "conversation_imports", help="Web exports grouped by platform")
+    parser.add_argument("--no-open", action="store_true")
+    parser.add_argument("--no-project-sync", action="store_true", help="Skip project archive and rule synchronization")
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
 
+    layout = ArchiveLayout(output)
+    layout.migrate()
     archive = IncrementalArchive(output)
 
-    export_antigravity(archive)
-    export_codex(archive)
-    export_cursor(archive)
-    export_workbuddy(archive)
-    export_deepseek(archive)
-    export_qoder(archive)
-
-    # Synchronize project-categorized Antigravity archive if tools/export_all_chats.py exists
-    project_script = REPO_ROOT / "tools" / "export_all_chats.py"
-    if project_script.is_file() and not args.no_project_sync:
+    errors = []
+    for exporter in (export_antigravity, export_codex, export_cursor, export_workbuddy, export_deepseek, export_qoder):
+        print(f"正在归档 {exporter.__name__.removeprefix('export_')} ...", flush=True)
         try:
-            env = os.environ.copy()
-            env["NO_OPEN"] = "1"
-            subprocess.run([sys.executable, str(project_script), "--no-open"], env=env, check=False)
-        except Exception as e:
-            print(f"[!] 同步项目分类索引提示: {e}", file=sys.stderr)
+            exporter(archive)
+            app = {"antigravity": "Antigravity", "codex": "Codex", "cursor": "Cursor", "workbuddy": "WorkBuddy", "deepseek": "DeepSeek", "qoder": "Qoder"}[exporter.__name__.removeprefix("export_")]
+            print(f"[{app}] 本次扫描 {archive.stats[app]['total']} 份会话", flush=True)
+        except Exception as error:
+            errors.append(f"{exporter.__name__}: {error}")
+            print(f"[!] {errors[-1]}", flush=True)
+    web_status = export_web_archives(archive, args.imports, md_header, local_time, clean_title, filename, text)
+
+    project_groups = layout.build_indexes()
 
     # Synchronize project-specific chat folders across all projects
     project_chat_script = REPO_ROOT / "tools" / "export_project_chat.py"
@@ -829,9 +875,8 @@ def main():
         "",
         "### 📂 目录结构与项目索引导航",
         "",
-        "- **统一全量平铺归档**: 根目录下所有 `Antigravity_*.md`, `Codex_*.md`, `WorkBuddy_*.md`, `Cursor_*.md`, `DeepSeek_*.md`, `Qoder_*.md`",
-        "- **Antigravity 按项目分类索引**: 详见 [Antigravity/总览](Antigravity/_总览.md) 及各子工程 `_索引.md`",
-        "- **其他工具分类**: 详见 `Codex/`, `Cursor/`, `WorkBuddy/`, `DeepSeek/`, `Qoder/` 对应工程子目录",
+        "- **项目汇总**: 见 [项目总索引](README.md)，每个项目文件夹聚合所有平台对话。",
+        "- **项目内索引**: 各项目文件夹中的 `_索引.md` 列出平台与对话。",
         "",
     ]
 
@@ -845,10 +890,12 @@ def main():
         except Exception:
             pass
 
-    if is_project_catalog:
-        index_path = output / "AI_ARCHIVE_INDEX.md"
-    else:
-        index_path = readme_path
+    index_path = output / "AI_ARCHIVE_INDEX.md"
+    index_lines += ["", "### 网页平台接入状态", "", "| 平台 | 本次导入 | 状态 |", "|---|---:|---|"]
+    for platform, status in web_status.items():
+        index_lines.append(f"| {platform} | {status['imported']} | {status['status']} |")
+    if errors:
+        index_lines += ["", "### 运行异常", ""] + [f"- {error}" for error in errors]
 
     index_path.write_text("\n".join(index_lines) + "\n", encoding="utf-8")
 
@@ -860,7 +907,11 @@ def main():
         "unchanged": unchanged_all,
         "breakdown": stats,
         "index": str(index_path),
+        "web_sources": web_status,
+        "errors": errors,
+        "projects": [{"name": name, "records": count, "platforms": counts} for name, count, counts in project_groups],
     }
+    (output / "archive_status.json").write_text(json.dumps(result_json, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result_json, ensure_ascii=False, indent=2))
 
 

@@ -31,6 +31,9 @@ import subprocess
 from pathlib import Path
 from typing import List, Dict, Any, Optional, Tuple
 
+MINERU_ROOT = Path(__file__).resolve().parents[2] / "tools" / "mineru"
+MINERU_PYTHON = Path(__file__).resolve().parents[2] / "python" / "envs" / "researchos-mineru" / "Scripts" / "python.exe"
+
 # Ensure UTF-8 output on Windows
 if sys.platform == 'win32':
     try:
@@ -92,6 +95,9 @@ def check_environment() -> Dict[str, Any]:
     except ImportError:
         pass
 
+    if MINERU_PYTHON.is_file() and (MINERU_ROOT / "convert.py").is_file():
+        report["engines"]["mineru"] = True
+
     try:
         import docling
         report["engines"]["docling"] = True
@@ -124,7 +130,7 @@ def print_env_report():
     print(f"[*] PyTorch CUDA    : {'Enabled (CUDA ' + str(diag['cuda_version']) + ')' if diag['pytorch_cuda'] else 'Not Enabled / No Torch'}")
     print("-" * 65)
     print("Installed Conversion Engines:")
-    print(f"  - MinerU (Magic-PDF)  : {'[INSTALLED] (Best for Formulas & Double-Column)' if diag['engines']['mineru'] else '[NOT FOUND]'}")
+    print(f"  - MinerU              : {'[INSTALLED]' if diag['engines']['mineru'] else '[NOT FOUND]'}")
     print(f"  - IBM Docling         : {'[INSTALLED] (Best for Multi-page Tables & RAG)' if diag['engines']['docling'] else '[NOT FOUND]'}")
     print(f"  - Native (PyMuPDF)    : {'[INSTALLED] (Fast Lightweight Text)' if diag['engines']['pymupdf'] else '[NOT FOUND]'}")
     print(f"  - Native (pdfplumber) : {'[INSTALLED] (Fast Lightweight Tables)' if diag['engines']['pdfplumber'] else '[NOT FOUND]'}")
@@ -344,6 +350,23 @@ class MinerUConverter(BaseConverter):
     """MinerU (Magic-PDF) Converter Engine."""
     def convert(self, pdf_path: Path, output_dir: Path, use_gpu: bool = True) -> Path:
         target_dir = output_dir / pdf_path.stem
+        if MINERU_PYTHON.is_file() and (MINERU_ROOT / "convert.py").is_file():
+            import tempfile
+            output_dir.mkdir(parents=True, exist_ok=True)
+            with tempfile.TemporaryDirectory(prefix=".mineru-convert-", dir=output_dir) as folder:
+                staged = Path(folder) / "result"
+                command = [str(MINERU_PYTHON), str(MINERU_ROOT / "convert.py"), str(pdf_path.resolve()), "--output", str(staged)]
+                if not use_gpu:
+                    command.append("--cpu")
+                result = subprocess.run(command)
+                if result.returncode != 0:
+                    raise RuntimeError(f"MinerU 4 转换失败，返回码 {result.returncode}")
+                if not target_dir.exists():
+                    staged.replace(target_dir)
+                else:
+                    shutil.copytree(staged, target_dir, dirs_exist_ok=True)
+                print(f"Markdown: {target_dir / 'markdown.md'}", flush=True)
+                return target_dir / "markdown.md"
         target_dir.mkdir(parents=True, exist_ok=True)
         
         cmd = [
@@ -632,7 +655,7 @@ def select_engine(requested: str) -> BaseConverter:
 
     if req == "mineru":
         if not env["engines"]["mineru"]:
-            raise RuntimeError("MinerU (magic-pdf) is not installed. Run: pip install magic-pdf[full]")
+            raise RuntimeError("MinerU 未安装，请检查 ResearchOS MinerU 独立环境")
         return MinerUConverter()
 
     elif req == "docling":
@@ -671,11 +694,11 @@ def cmd_convert(args):
         pdf_files = sorted(list(input_path.glob("*.pdf")))
     else:
         print(f"[!] Input path not found: {input_path}")
-        return
+        return 1
 
     if not pdf_files:
         print(f"[!] No PDF files found in: {input_path}")
-        return
+        return 1
 
     print(f"[*] Found {len(pdf_files)} PDF file(s) to process.")
     engine = select_engine(args.engine)
@@ -700,6 +723,7 @@ def cmd_convert(args):
             failed += 1
 
     print(f"\n[+] Batch Conversion Finished: {success} succeeded, {failed} failed.")
+    return 1 if failed else 0
 
 
 def cmd_bind(args):
@@ -733,7 +757,8 @@ def cmd_pipeline(args):
     print("  CCC Paper Converter: End-to-End Execution Pipeline")
     print("=" * 65)
 
-    cmd_convert(args)
+    if cmd_convert(args):
+        return 1
 
     if args.bib or args.csv:
         print("\n--- Phase 2: Metadata Binding ---")
@@ -796,13 +821,13 @@ def main():
     if args.command == "check-env":
         print_env_report()
     elif args.command == "convert":
-        cmd_convert(args)
+        sys.exit(cmd_convert(args))
     elif args.command == "bind-metadata":
         cmd_bind(args)
     elif args.command == "extract-tables":
         cmd_extract_tables(args)
     elif args.command == "pipeline":
-        cmd_pipeline(args)
+        sys.exit(cmd_pipeline(args))
 
 
 if __name__ == "__main__":

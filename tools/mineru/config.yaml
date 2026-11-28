@@ -1,0 +1,8 @@
+model:
+  source: local
+  base_dir: C:/JunzanLi_project/skills_mcp/python/models/mineru
+  small_backend: onnx
+  onnx_device: gpu
+  vlm:
+    engine: llama-cpp
+    max_concurrency: 1

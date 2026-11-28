@@ -1,11 +1,13 @@
 ---
 name: ccc-academic-figure-style
-description: Publication-grade figure design rules for Nature/Elsevier/CCC journals, covering white-center bar charts, color coordination, 3D volumetric consistency, compact layout, and text-first narrative flow.
+description: Publication-grade figure design for Nature/Elsevier/CCC journals, including Origin/OriginPro plotting and final-size export, bar charts, color coordination, 3D rendering, compact layouts, and figure narratives.
 ---
 
 # Academic Figure Style & Layout Standards (CCC Persona)
 
 This skill defines the mandatory design, layout, and narrative rules for creating scientific figures in top-tier journals (e.g., *Cement and Concrete Composites*, *Cement and Concrete Research*, *Nature* family).
+
+**Origin / OriginPro 新图、改图和导出**请使用[成稿尺寸与样式参数](references/origin-figure-settings.md)。开画前将本论文实际采用的栏宽、字号、线宽、点径、配色、间距和导出设置记入项目绘图 Markdown。改已有图优先沿用作者定稿的配色、符号和布局；下文的默认色板和组图方案适用于尚未定样的新图。
 
 ---
 

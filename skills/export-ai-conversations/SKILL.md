@@ -8,7 +8,7 @@ metadata:
 # Export AI conversations (AI 对话记录全量与项目独立归档)
 
 本工具与技能支持两套完备的 AI 对话导出体系：
-1. **全局统一归档 (`chats/`)**：汇总平铺全平台所有历史会话（Antigravity, Codex, Cursor, WorkBuddy, DeepSeek），附带全局总索引 `AI_ARCHIVE_INDEX.md`。
+1. **全局统一归档 (`chats/项目名/`)**：同一项目目录聚合所有平台的历史会话，文件名保留平台标识，入口为 `chats/README.md`。运行状态保存于 `AI_ARCHIVE_INDEX.md`。
 2. **项目级独立归档 (`<project>/chat/`)**：在各个工程项目根目录下创建专属 `chat/` 文件夹，自动识别提取归属于该工程的对话，支持在各个项目内一键独立运行导出！
 
 ---
@@ -65,3 +65,13 @@ python tools/export_project_chat.py --all
 - **极速增量跳过**：内置归一化内容比对机制，未修改的历史会话直接跳过，零多余磁盘 I/O。
 - **敏感信息脱敏**：全链路自动过滤隐藏 API Key、GitHub Token、Bearer Token、AWS Key 及各类私钥证书。
 - **Windows 编码友好**：项目级会话与索引均采用 `UTF-8 BOM`（utf-8-sig）存储，在 Windows 记事本、VS Code、Typora 及各类 Markdown 预览器中均不会出现中文乱码。
+
+## 网页平台与百宝箱入口
+
+ResearchOS 百宝箱统一调用全平台导出器。旧的 tools/export_all_chats.py 入口也转到同一导出器。归档输出使用 chats/项目名，各项目的 _索引.md 汇总全部平台。旧平台目录与 chats 根目录的对话文件由脚本迁入项目目录。完全相同的同名文件合并，内容不同的同名文件保存为历史版本，旧目录索引备份到系统临时目录。
+
+WorkBuddy 优先读取 ~/.workbuddy/projects 下 JSONL 问答正文。仅有数据库任务标题的记录会标记为会话元数据。
+
+网页版 ChatGPT、Gemini、豆包、Claude、Kimi、千问通过项目 conversation_imports 下对应平台目录导入 JSON、ZIP 或 Markdown。ChatGPT 账号导出支持 mapping 分支结构，按 current_node 保留当前对话分支。其他 JSON 使用 id、title、messages 统一格式。
+
+网页采集扩展位于 browser-extension，通过用户点击保存当前页面已加载的消息。账号中尚未打开的历史记录需要另外导出。安装与导入步骤见项目 conversation_imports/README.md。每次导出在 chats/AI_ARCHIVE_INDEX.md 和 chats/archive_status.json 中记录平台接入状态。
