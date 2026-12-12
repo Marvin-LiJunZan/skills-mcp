@@ -1,0 +1,111 @@
+[submodule "mcp/abaqus-mcp"]
+	path = mcp/abaqus-mcp
+	url = https://github.com/Cai-aa/abaqus-mcp.git
+[submodule "mcp/abaqus-mcp-server"]
+	path = mcp/abaqus-mcp-server
+	url = https://github.com/jianzhichun/abaqus-mcp-server.git
+[submodule "mcp/academic-search-mcp-server"]
+	path = mcp/academic-search-mcp-server
+	url = https://github.com/afrise/academic-search-mcp-server.git
+[submodule "mcp/arxiv-mcp-server"]
+	path = mcp/arxiv-mcp-server
+	url = https://github.com/blazickjp/arxiv-mcp-server.git
+[submodule "mcp/mcp.science"]
+	path = mcp/mcp.science
+	url = https://github.com/pathintegral-institute/mcp.science.git
+[submodule "mcp/paper-search-mcp"]
+	path = mcp/paper-search-mcp
+	url = https://github.com/openags/paper-search-mcp.git
+[submodule "mcp/research-papers-mcp-server"]
+	path = mcp/research-papers-mcp-server
+	url = https://github.com/candenizkocak/research-papers-mcp-server.git
+[submodule "mcp/semantic-scholar-fastmcp-mcp-server"]
+	path = mcp/semantic-scholar-fastmcp-mcp-server
+	url = https://github.com/zongmin-yu/semantic-scholar-fastmcp-mcp-server.git
+[submodule "mcp/semantic-scholar-mcp"]
+	path = mcp/semantic-scholar-mcp
+	url = https://github.com/FujishigeTemma/semantic-scholar-mcp.git
+[submodule "mcp/windows-mcp"]
+	path = mcp/windows-mcp
+	url = https://github.com/CursorTouch/Windows-MCP.git
+[submodule "mcp_servers/caj2pdf"]
+	path = mcp_servers/caj2pdf
+	url = https://github.com/caj2pdf/caj2pdf.git
+[submodule "mcp_servers/cnki-mcp"]
+	path = mcp_servers/cnki-mcp
+	url = https://github.com/SepineTam/cnki-mcp.git
+[submodule "skills/AI-Research-SKILLs"]
+	path = skills/AI-Research-SKILLs
+	url = https://github.com/Orchestra-Research/AI-Research-SKILLs.git
+[submodule "skills/AI-Scientist"]
+	path = skills/AI-Scientist
+	url = https://github.com/SakanaAI/AI-Scientist.git
+[submodule "skills/AI-Scientist-v2"]
+	path = skills/AI-Scientist-v2
+	url = https://github.com/SakanaAI/AI-Scientist-v2.git
+[submodule "skills/AgentLaboratory"]
+	path = skills/AgentLaboratory
+	url = https://github.com/SamuelSchmidgall/AgentLaboratory.git
+[submodule "skills/AutoResearchClaw"]
+	path = skills/AutoResearchClaw
+	url = https://github.com/aiming-lab/AutoResearchClaw.git
+[submodule "skills/academic-paper-skills"]
+	path = skills/academic-paper-skills
+	url = https://github.com/lishix520/academic-paper-skills.git
+[submodule "skills/academic-pptx"]
+	path = skills/academic-pptx
+	url = https://github.com/Gabberflast/academic-pptx-skill.git
+[submodule "skills/auto-research-in-sleep"]
+	path = skills/auto-research-in-sleep
+	url = https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep.git
+[submodule "skills/book-to-skill"]
+	path = skills/book-to-skill
+	url = https://github.com/virgiliojr94/book-to-skill.git
+[submodule "skills/chinese-grant-writer-skills"]
+	path = skills/chinese-grant-writer-skills
+	url = https://github.com/HuiyuLi-2000/Chinese-Grant-Writer-Skills.git
+[submodule "skills/claude-office-skills"]
+	path = skills/claude-office-skills
+	url = https://github.com/tfriedel/claude-office-skills.git
+[submodule "skills/claude-scholar"]
+	path = skills/claude-scholar
+	url = https://github.com/Galaxy-Dawn/claude-scholar.git
+[submodule "skills/claude-scientific-writer"]
+	path = skills/claude-scientific-writer
+	url = https://github.com/K-Dense-AI/claude-scientific-writer.git
+[submodule "skills/guizang-ppt-skill"]
+	path = skills/guizang-ppt-skill
+	url = https://github.com/op7418/guizang-ppt-skill.git
+[submodule "skills/huashu-design"]
+	path = skills/huashu-design
+	url = https://github.com/alchaincyf/huashu-design.git
+[submodule "skills/humanizer-zh"]
+	path = skills/humanizer-zh
+	url = https://github.com/op7418/Humanizer-zh.git
+[submodule "skills/k2f"]
+	path = skills/k2f
+	url = https://github.com/suzheng/k2f.git
+[submodule "skills/karpathy-autoresearch"]
+	path = skills/karpathy-autoresearch
+	url = https://github.com/karpathy/autoresearch.git
+[submodule "skills/patent-disclosure-skill"]
+	path = skills/patent-disclosure-skill
+	url = https://github.com/handsomestWei/patent-disclosure-skill.git
+[submodule "skills/qinyan-academic-skills"]
+	path = skills/qinyan-academic-skills
+	url = https://github.com/LeonChaoX/qinyan-academic-skills.git
+[submodule "skills/research-skills"]
+	path = skills/research-skills
+	url = https://github.com/luwill/research-skills.git
+[submodule "skills/research-superpower"]
+	path = skills/research-superpower
+	url = https://github.com/kthorn/research-superpower.git
+[submodule "skills/scientific-agent-skills"]
+	path = skills/scientific-agent-skills
+	url = https://github.com/K-Dense-AI/scientific-agent-skills.git
+[submodule "skills/sepia"]
+	path = skills/sepia
+	url = https://github.com/Nanako0129/sepia.git
+[submodule "skills/stanford-storm"]
+	path = skills/stanford-storm
+	url = https://github.com/stanford-oval/storm.git
