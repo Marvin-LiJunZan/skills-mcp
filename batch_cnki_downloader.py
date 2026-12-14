@@ -21,7 +21,7 @@ PAPERS = [
     "超高强水泥基灌浆材料力学性能尺寸效应"
 ]
 
-DOWNLOAD_DIR = r"C:\JunzanLi_project\skills_mcp\downloads\cnki_papers"
+DOWNLOAD_DIR = r"C:\AI_projects\skills_mcp\downloads\cnki_papers"
 os.makedirs(DOWNLOAD_DIR, exist_ok=True)
 
 def clean_title(title):
@@ -137,6 +137,6 @@ def process_batch():
 if __name__ == "__main__":
     summary = process_batch()
     import json
-    with open(r"C:\JunzanLi_project\skills_mcp\downloads\batch_download_report.json", "w", encoding="utf-8") as f:
+    with open(r"C:\AI_projects\skills_mcp\downloads\batch_download_report.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
     print("\nBatch process finished. Summary saved.")

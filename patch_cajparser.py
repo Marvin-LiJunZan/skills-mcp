@@ -1,4 +1,4 @@
-p = r'C:\JunzanLi_project\skills_mcp\mcp_servers\caj2pdf\cajparser.py'
+p = r'C:\AI_projects\skills_mcp\mcp_servers\caj2pdf\cajparser.py'
 with open(p, 'rb') as f:
     raw = f.read()
 

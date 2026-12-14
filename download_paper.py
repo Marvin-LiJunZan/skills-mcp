@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 
 profile_dir = os.path.expanduser('~/.cnki-mcp/profiles/gdut')
 url = 'https://kns.cnki.net/kcms2/article/abstract?v=gURMMg4C655Gyh6w2yh3tucmHSGTsF9MoljTNntdfa19ey9_C1zC6b48XdL5CR8_DT2ub5ikcDZJi7ONSuzjbBKPLFNHehT75b64T63bZv9DFfjzEBqVlcygKyhnnwHSdKQRBcAOmvbK3CcrGlo0Rp8vTMvEgFCdH5JfycgLn3V8Tr3AAATScw=='
-download_dir = r'C:\JunzanLi_project\skills_mcp\downloads'
+download_dir = r'C:\AI_projects\skills_mcp\downloads'
 os.makedirs(download_dir, exist_ok=True)
 
 with sync_playwright() as p:

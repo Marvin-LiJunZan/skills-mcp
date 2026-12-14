@@ -1,10 +1,10 @@
 import os
 import sys
 
-sys.path.insert(0, r"C:\JunzanLi_project\skills_mcp\mcp_servers\caj2pdf")
+sys.path.insert(0, r"C:\AI_projects\skills_mcp\mcp_servers\caj2pdf")
 import cajparser
 
-CAJ_DIR = r"C:\JunzanLi_project\skills_mcp\downloads\cnki_papers"
+CAJ_DIR = r"C:\AI_projects\skills_mcp\downloads\cnki_papers"
 caj_files = [f for f in os.listdir(CAJ_DIR) if f.endswith(".caj")]
 
 print(f"Converting {len(caj_files)} CAJ/KDH files to standard PDF format...")

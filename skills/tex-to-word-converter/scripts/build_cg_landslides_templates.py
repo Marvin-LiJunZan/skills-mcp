@@ -58,8 +58,8 @@ def configure_journal_doc(base_path, out_path, font_name="Times New Roman", line
     doc.save(out_path)
     print(f"[OK] Saved: {out_path}")
 
-base = r"C:\JunzanLi_project\skills_mcp\skills\tex-to-word-converter\templates\default_reference.docx"
-t_dir = r"C:\JunzanLi_project\skills_mcp\skills\tex-to-word-converter\templates"
+base = r"C:\AI_projects\skills_mcp\skills\tex-to-word-converter\templates\default_reference.docx"
+t_dir = r"C:\AI_projects\skills_mcp\skills\tex-to-word-converter\templates"
 
 configure_journal_doc(base, os.path.join(t_dir, "computers_and_geotechnics.docx"), font_name="Times New Roman", line_spacing=1.5, body_pt=10.5)
 configure_journal_doc(base, os.path.join(t_dir, "landslides.docx"), font_name="Times New Roman", line_spacing=1.5, body_pt=11.0)

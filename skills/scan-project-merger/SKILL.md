@@ -21,11 +21,11 @@ description: Batch merge and rotate scanned engineering project documents (e.g.,
 ## 核心脚本与调用方式
 
 技能内置通用处理脚本位于：
-`C:\JunzanLi_project\skills_mcp\skills\scan-project-merger\scripts\merge_scans.py`
+`C:\AI_projects\skills_mcp\skills\scan-project-merger\scripts\merge_scans.py`
 
 ### 1. 基础快速调用（在目标目录直接执行）
 ```bash
-python "C:\JunzanLi_project\skills_mcp\skills\scan-project-merger\scripts\merge_scans.py" --work-dir "C:\JunzanLi_project\课题申报横向\王汉东\按项目合并"
+python "C:\AI_projects\skills_mcp\skills\scan-project-merger\scripts\merge_scans.py" --work-dir "C:\AI_projects\课题申报横向\王汉东\按项目合并"
 ```
 
 ### 2. 参数说明

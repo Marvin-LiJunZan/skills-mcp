@@ -180,7 +180,7 @@ firebase_credentials = {
   "type": "service_account",
   "project_id": "closed-loop-bandit",
   "private_key_id": "1eYOURCREDENTIALS7a43c",
-  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvYOURCREDENTIALSu/VNaT\n-----END PRIVATE KEY-----\n",
+  "private_key": "<example_key>\n",
   "client_email": "firebase-adminsdk-jkvmg@closed-loop-bandit.iam.gserviceaccount.com",
   "client_id": "106074818984686391054",
   "auth_uri": "https://accounts.google.com/o/oauth2/auth",

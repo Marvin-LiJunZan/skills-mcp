@@ -13,7 +13,7 @@ PAPERS = [
     "超高强水泥基灌浆材料力学性能尺寸效应"
 ]
 
-DOWNLOAD_DIR = r"C:\JunzanLi_project\skills_mcp\downloads\cnki_papers"
+DOWNLOAD_DIR = r"C:\AI_projects\skills_mcp\downloads\cnki_papers"
 os.makedirs(DOWNLOAD_DIR, exist_ok=True)
 storage_state_path = os.path.expanduser('~/.cnki-mcp/profiles/gdut/storage_state.json')
 

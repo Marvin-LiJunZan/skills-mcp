@@ -1,6 +1,6 @@
 model:
   source: local
-  base_dir: C:/JunzanLi_project/skills_mcp/python/models/mineru
+  base_dir: C:/AI_projects/skills_mcp/python/models/mineru
   small_backend: onnx
   onnx_device: gpu
   vlm:

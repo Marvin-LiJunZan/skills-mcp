@@ -1,5 +1,5 @@
 $ErrorActionPreference = "Stop"
-$Root = "C:/JunzanLi_project/skills_mcp"
+$Root = "C:/AI_projects/skills_mcp"
 $Python = Join-Path $Root "python/envs/ccc-docling/Scripts/python.exe"
 $Script = Join-Path $Root "research_intelligence/scripts/daily_pipeline.py"
 $TaskName = "SkillsMCP-DailyResearchIntelligence"

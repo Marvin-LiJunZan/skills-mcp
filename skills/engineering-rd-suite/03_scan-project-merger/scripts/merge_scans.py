@@ -142,6 +142,6 @@ def run_merge(work_dir):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Scan Project Merger")
-    parser.add_argument("--work-dir", default=r"C:\JunzanLi_project\课题申报横向\王汉东\按项目合并", help="工作主目录")
+    parser.add_argument("--work-dir", default=r"C:\AI_projects\课题申报横向\王汉东\按项目合并", help="工作主目录")
     args = parser.parse_args()
     run_merge(args.work_dir)

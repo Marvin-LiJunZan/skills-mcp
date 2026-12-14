@@ -32,7 +32,7 @@ import traceback
 import urllib.error
 import urllib.request
 
-ROOT = r"C:\JunzanLi_project\skills_mcp"
+ROOT = r"C:\AI_projects\skills_mcp"
 PYW = os.path.join(ROOT, "python", "miniconda3", "pythonw.exe")
 MAGPIE_EXE = os.path.join(ROOT, "tools", "magpie", "magpie-cli.exe")
 MAGPIE_CWD = os.path.join(ROOT, "tools", "magpie")

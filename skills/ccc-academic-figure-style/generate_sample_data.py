@@ -87,5 +87,5 @@ def generate_academic_survey_data(n_samples=160, random_state=42):
 
 if __name__ == "__main__":
     df = generate_academic_survey_data()
-    df.to_csv(r"c:\JunzanLi_project\skills_mcp\skills\ccc-academic-figure-style\calibration_survey_dataset.csv", index=False)
+    df.to_csv(r"c:\AI_projects\skills_mcp\skills\ccc-academic-figure-style\calibration_survey_dataset.csv", index=False)
     print(f"Dataset generated: {len(df)} records.")

@@ -43,4 +43,4 @@
 - 截至 2026-11-06，北大中文核心已正式出版的最新版本仍为 2023 版；2026 版处于专家评审阶段，不能提前标为正式核心。
 
 ## 与曲线项目的连接
-本系统只读取 C:/JunzanLi_project/constitutive_relation/Scientific_Curve_Reconstruction_20261104 的配置接口。LSTM/RAC 94 条和陈灿辉冻融 144 条仍是两个独立材料域；不会将其强行合并成同一训练域，也不会覆盖原始数据。
+本系统只读取 C:/AI_projects/constitutive_relation/Scientific_Curve_Reconstruction_20261104 的配置接口。LSTM/RAC 94 条和陈灿辉冻融 144 条仍是两个独立材料域；不会将其强行合并成同一训练域，也不会覆盖原始数据。

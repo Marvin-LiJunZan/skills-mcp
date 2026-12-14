@@ -3,8 +3,8 @@ chcp 65001 >nul 2>&1
 cd /d "%~dp0scripts"
 
 set PYTHON_EXE=
-if exist "C:\JunzanLi_project\skills_mcp\python\miniconda3\python.exe" (
-    set "PYTHON_EXE=C:\JunzanLi_project\skills_mcp\python\miniconda3\python.exe"
+if exist "C:\AI_projects\skills_mcp\python\miniconda3\python.exe" (
+    set "PYTHON_EXE=C:\AI_projects\skills_mcp\python\miniconda3\python.exe"
 ) else (
     where python >nul 2>&1
     if not errorlevel 1 (

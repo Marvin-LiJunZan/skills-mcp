@@ -23,9 +23,9 @@
 
 ## 二、 环境打通：已为您自动挂载 50 个科研 Skills 到 WorkBuddy
 
-此前我们的学术技能主要挂载在 `.codex/skills` 下，而您电脑上的 WorkBuddy（`C:\Program Files\WorkBuddy`）默认扫描的是 `C:\Users\12830\.workbuddy\skills`。
+此前我们的学术技能主要挂载在 `.codex/skills` 下，而您电脑上的 WorkBuddy（`C:\Program Files\WorkBuddy`）默认扫描的是 `C:\Users\User\.workbuddy\skills`。
 
-**现已通过目录联接（Junction）将仓库内 50 个核心科研与写作 Skills 全部同步挂载至 `C:\Users\12830\.workbuddy\skills\`**，打开 WorkBuddy 即可直接识别调用！
+**现已通过目录联接（Junction）将仓库内 50 个核心科研与写作 Skills 全部同步挂载至 `C:\Users\User\.workbuddy\skills\`**，打开 WorkBuddy 即可直接识别调用！
 
 ### 已挂载至 WorkBuddy 的核心技能矩阵一览
 
@@ -55,7 +55,7 @@
 > 目标期刊是：【Cement and Concrete Composites (CCC) 或 Construction and Building Materials】
 > 请在工作区生成标准目录结构，并创建 MEMORY.md，把以下固定约束写入记忆库：
 > 1. 固定术语与符号表（如 MWCNTs 掺量符号、PVA 体积率符号、Weibull 疲劳寿命分布参数）；
-> 2. 所有 Python 脚本统一使用环境：C:\JunzanLi_project\skills_mcp\python\envs\ccc-docling\Scripts\python.exe；
+> 2. 所有 Python 脚本统一使用环境：C:\AI_projects\skills_mcp\python\envs\ccc-docling\Scripts\python.exe；
 > 3. 每次完成一个章节或实验表后，自动更新 MEMORY.md 中的结论摘要，严禁后续章节篡改已锁定的实验数值。
 > ```
 
@@ -82,7 +82,7 @@
 > ```text
 > 请结合 ccc-literature-scout、cnki-search 和 workbuddy-pdf 技能执行文献调研：
 > 1. 英文文献：检索 2021-2026 年 Cement and Concrete Research、CCC、CBM 等期刊上关于海上风电灌浆料（Offshore wind turbine grouted connection）与纳米/纤维混杂改性的高被引论文（提取真实 DOI 和关键结论）。
-> 2. 中文知网文献：使用 C:\JunzanLi_project\skills_mcp\python\envs\ccc-docling\Scripts\cnki-mcp.exe（--profile gdut）检索知网相关核心论文与名校硕博论文，将关键文献下载到 ./01_literature/pdfs/ 目录（若为 CAJ/KDH 自动调用 caj2pdf 转为标准 PDF）。
+> 2. 中文知网文献：使用 C:\AI_projects\skills_mcp\python\envs\ccc-docling\Scripts\cnki-mcp.exe（--profile gdut）检索知网相关核心论文与名校硕博论文，将关键文献下载到 ./01_literature/pdfs/ 目录（若为 CAJ/KDH 自动调用 caj2pdf 转为标准 PDF）。
 > 3. 调用 workbuddy-pdf 读取已下载的 PDF 全文，在 ./01_literature/literature_matrix.xlsx 中生成“作者-年份-胶凝体系-纤维掺量-抗压/抗折强度-核心机理-局限性”文献对比矩阵，并据此撰写 Related Work 的研究空白（Research Gap）。
 > ```
 
@@ -109,7 +109,7 @@
 > **📋 复制到 WorkBuddy 的 Prompt（规划 + 数据图）：**
 > ```text
 > 1. 请先调用 scientific-figure-director 技能，根据我们的研究故事线，规划全篇论文的 6-8 张核心图表（Figure Plan），明确每张图回应哪个科学问题，拒绝任何冗余凑数的图。
-> 2. 调用 ccc-academic-figure-style 技能，使用 C:\JunzanLi_project\skills_mcp\python\envs\ccc-docling\Scripts\python.exe 运行绘图脚本，严格按照中科院一区 CCC 期刊规范（Okabe-Ito 色盲安全配色、Arial 字体、300 DPI PNG + 矢量 PDF、带误差棒与显著性标记）绘制实验数据对比图与 SHAP 特征归因图。
+> 2. 调用 ccc-academic-figure-style 技能，使用 C:\AI_projects\skills_mcp\python\envs\ccc-docling\Scripts\python.exe 运行绘图脚本，严格按照中科院一区 CCC 期刊规范（Okabe-Ito 色盲安全配色、Arial 字体、300 DPI PNG + 矢量 PDF、带误差棒与显著性标记）绘制实验数据对比图与 SHAP 特征归因图。
 > ```
 
 > **📋 复制到 WorkBuddy 的 Prompt（A/B 双候选架构图 + 原生可编辑 PPTX）：**
@@ -164,7 +164,7 @@
 ## 四、 高手进阶技巧：如何让 WorkBuddy 越用越懂你的学术风格？
 
 1. **把你的代表作喂给 `SOUL.md` / `USER.md`**
-   - 你可以让 WorkBuddy 读取你过去发表过的 2~3 篇最满意的中英文论文，要求它总结你的**行文习惯、常用过渡句式、图表排版偏好**，写入 `C:\Users\12830\.workbuddy\USER.md`。以后它写的每一段话都会自带你的个人学术印记。
+   - 你可以让 WorkBuddy 读取你过去发表过的 2~3 篇最满意的中英文论文，要求它总结你的**行文习惯、常用过渡句式、图表排版偏好**，写入 `C:\Users\User\.workbuddy\USER.md`。以后它写的每一段话都会自带你的个人学术印记。
 2. **善用“双模型交叉互搏”**
    - 在 WorkBuddy 中，可以用擅长长文逻辑的 Claude / DeepSeek 负责撰写初稿与代码编写，再用另一个窗口调用 `paperjury` 和 `lieflat-less-ai-tone` 进行批判和润色，“左右互搏”出来的稿件质量远超单次生成。
 3. **随手把踩坑经验沉淀进 Skill**

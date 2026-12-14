@@ -1,6 +1,6 @@
 # Observed project patterns
 
-The following patterns were observed across active computational research repositories under `C:\JunzanLi_project` and are useful as conventions, not rigid requirements.
+The following patterns were observed across active computational research repositories under `C:\AI_projects` and are useful as conventions, not rigid requirements.
 
 ## Repeated artifact groups
 

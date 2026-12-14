@@ -2,7 +2,7 @@ import docx
 from docx import Document
 import re
 
-doc_path = r"C:\JunzanLi_project\skills_mcp\skills\tex-to-word-converter\demo_output\Publication_Grade_2x2_Subfigures_Demo.docx"
+doc_path = r"C:\AI_projects\skills_mcp\skills\tex-to-word-converter\demo_output\Publication_Grade_2x2_Subfigures_Demo.docx"
 doc = Document(doc_path)
 
 p2_xml = doc.paragraphs[2]._p.xml

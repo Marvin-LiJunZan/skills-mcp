@@ -23,5 +23,5 @@ with sync_playwright() as p:
             found = True
     if not found:
         print("No download link found. Current content length:", len(page.content()))
-        page.screenshot(path=r'C:\JunzanLi_project\skills_mcp\downloads\debug_page_rendered.png')
+        page.screenshot(path=r'C:\AI_projects\skills_mcp\downloads\debug_page_rendered.png')
     browser.close()

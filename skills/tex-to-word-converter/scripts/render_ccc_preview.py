@@ -3,7 +3,7 @@ import win32com.client
 import fitz
 from PIL import Image
 
-out_dir = r"C:\JunzanLi_project\skills_mcp\skills\tex-to-word-converter\demo_output"
+out_dir = r"C:\AI_projects\skills_mcp\skills\tex-to-word-converter\demo_output"
 docx_path = os.path.abspath(os.path.join(out_dir, "Publication_Grade_CCC_Template.docx"))
 pdf_path = os.path.abspath(os.path.join(out_dir, "Publication_Grade_CCC_Template.pdf"))
 

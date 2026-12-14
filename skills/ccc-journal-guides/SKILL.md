@@ -220,7 +220,7 @@ The script automatically:
 
 > [!IMPORTANT]
 > **专属触发词**：“**土木机器学习写作范式**”、“**模型性能与可解释性分析**”或“**调用 ccc-skills 撰写/精修第四、五章**”。
-> 本规范提炼自刘凯华副教授与李俊赞团队在 *Computers and Concrete* (2025)、*Discover Applied Sciences* (2025) 以及《硅酸盐通报》等发表的经典实证写作范式，专为解决土木材料/结构期刊中对 AI 模型“过拟合质疑”、“黑盒机理脱节”和“工程落地性差”的三大审稿痛点。
+> 本规范提炼自刘凯华副教授与示例人员18团队在 *Computers and Concrete* (2025)、*Discover Applied Sciences* (2025) 以及《硅酸盐通报》等发表的经典实证写作范式，专为解决土木材料/结构期刊中对 AI 模型“过拟合质疑”、“黑盒机理脱节”和“工程落地性差”的三大审稿痛点。
 
 ### 8.1 模型性能与过拟合防御写作铁律 (Model Evaluation & Overfitting Defense)
 1. **多模型横向竞赛架构 (Tournament-Style Benchmark)**：

@@ -13,7 +13,7 @@ import subprocess
 from pathlib import Path
 
 FFMPEG_CANDIDATES = [
-    r"C:\Users\12830\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-8.1.1-full_build\bin\ffmpeg.exe",
+    r"C:\Users\User\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-8.1.1-full_build\bin\ffmpeg.exe",
     shutil.which("ffmpeg"),
     shutil.which("ffmpeg.exe")
 ]

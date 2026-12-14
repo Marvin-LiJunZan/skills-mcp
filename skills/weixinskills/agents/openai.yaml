@@ -1,0 +1,4 @@
+interface:
+  display_name: "weixinskills"
+  short_description: "按群名或联系人查询微信消息，整理项目要求、附件、公众号推文与视频"
+  default_prompt: "请用 $weixinskills 整理我指定的微信群或联系人最近一周的消息，列出项目要求、截止日期和待确认事项。"

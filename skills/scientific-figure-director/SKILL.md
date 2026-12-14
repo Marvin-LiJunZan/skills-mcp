@@ -71,7 +71,7 @@ description: Cross-domain scientific figure director. Plan what each manuscript 
 ## 5. 专业制图规则（按图类，不是全局一个配色）
 
 - 数据图：Matplotlib/SciencePlots/PGFPlots 等代码绘制，原始数据、版本、绘图脚本与数字核对；矢量 PDF/SVG，位图仅用于照片/CT/必要渲染。
-- 方法机制：优先调用已整合进 [`ccc-academic-figure-style`](file:///C:/JunzanLi_project/skills_mcp/skills/ccc-academic-figure-style/SKILL.md) 第 10 节的架构图管线（参见 [`ccc-framework-architecture-vivid.md`](file:///C:/JunzanLi_project/skills_mcp/skills/ccc-academic-figure-style/references/ccc-framework-architecture-vivid.md) 与 [`vivid-architecture-diagram-skill`](file:///C:/JunzanLi_project/skills_mcp/skills/vivid-illustration-skill/channels/vivid-architecture-diagram-skill/SKILL.md) 196 套 SVG 资产库 + 原生可编辑 PPTX/SVG/PDF 导出，或 Draw.io / TikZ / Python 精确几何矢量），算法模块形状只在表达必要时使用；不能用大矩形假装网络结构。保留 SVG/PPTX/PDF 源图。
+- 方法机制：优先调用已整合进 [`ccc-academic-figure-style`](file:///C:/AI_projects/skills_mcp/skills/ccc-academic-figure-style/SKILL.md) 第 10 节的架构图管线（参见 [`ccc-framework-architecture-vivid.md`](file:///C:/AI_projects/skills_mcp/skills/ccc-academic-figure-style/references/ccc-framework-architecture-vivid.md) 与 [`vivid-architecture-diagram-skill`](file:///C:/AI_projects/skills_mcp/skills/vivid-illustration-skill/channels/vivid-architecture-diagram-skill/SKILL.md) 196 套 SVG 资产库 + 原生可编辑 PPTX/SVG/PDF 导出，或 Draw.io / TikZ / Python 精确几何矢量），算法模块形状只在表达必要时使用；不能用大矩形假装网络结构。保留 SVG/PPTX/PDF 源图。
 - 3D/工程：PyVista/ParaView/Blender/FE 软件真实几何、真实变量渲染；同组相机、视角、色标、坐标尺度一致。Blender 仅用于呈现已计算几何，不能“美术生成”工程结果。
 - 颜色语义：类别→离散色；连续单向量→感知均匀顺序色图；相对零点的正负量→发散色图。统一整篇语义，但不同变量不强制蓝=低、红=高。灰度与色觉障碍检查。
 - 图中文字以目标期刊的**最终成稿尺寸**审视。Nature 官方建议主文宽 89/183 mm，图中文字 5–7 pt（面板字母另定）；不同 Elsevier 刊物请核验各自要求，不盲套 Nature。按作者偏好，工程曲线四边框、刻度向内，但默认禁止上/右侧刻度，除非投稿要求另有规定。

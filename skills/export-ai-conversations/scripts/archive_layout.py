@@ -51,7 +51,7 @@ class ArchiveLayout:
         cwd = re.search(r"\*\*工作区[^*]*\*\*[:：]\s*`?([^`\r\n]+)", content[:4000])
         if cwd:
             value = cwd.group(1).strip().replace("\\", "/")
-            match = re.search(r"(?i)JunzanLi_project/([^/]+)", value)
+            match = re.search(r"(?i)AI_projects/([^/]+)", value)
             if match:
                 return self.safe_project(match.group(1))
             for spec in self.resolver.specs:

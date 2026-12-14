@@ -6,7 +6,7 @@
 
 1. 双击 `启动本地AI工作台.bat`，浏览器访问 `http://127.0.0.1:8790`。
 2. Chrome 打开 `chrome://extensions` ，开启开发者模式 →「加载已解压的扩展程序」。
-3. 选择 `C:\JunzanLi_project\skills_mcp\browser_bridge\extension`。
+3. 选择 `C:\AI_projects\skills_mcp\browser_bridge\extension`。
 4. 打开已登录的 `https://gemini.google.com/app` 标签页，在工作台点击「复制配对码」。
 5. 切换回 Gemini 标签页，点击 Chrome 扩展图标，粘贴配对码并点击「启用当前 Gemini 标签」（可点击「测试连接」验证）。
 6. 回到工作台，选中代码或文本，输入任务说明，点击「提交任务到 Gemini」。

@@ -1,6 +1,6 @@
 ﻿from docx import Document
 
-doc = Document(r"C:\JunzanLi_project\skills_mcp\skills\tex-to-word-converter\demo_output\test_sub_sup.docx")
+doc = Document(r"C:\AI_projects\skills_mcp\skills\tex-to-word-converter\demo_output\test_sub_sup.docx")
 p0 = doc.paragraphs[0]
 for i, r in enumerate(p0.runs):
     style_info = []

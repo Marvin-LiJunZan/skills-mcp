@@ -722,9 +722,9 @@ def update_fields_via_word_com(docx_path):
         print(f"[Warning] Word COM update warning: {e}")
 
 def main():
-    tex_file = r"c:\JunzanLi_project\深南项目\paper\paper6\main.tex"
-    output_docx = r"c:\JunzanLi_project\深南项目\paper\paper6\P6_围岩等级定向复核_现代隧道技术.docx"
-    template_docx = r"c:\JunzanLi_project\skills_mcp\skills\tex-to-word-converter\templates\ccc_template.docx"
+    tex_file = r"c:\AI_projects\深南项目\paper\paper6\main.tex"
+    output_docx = r"c:\AI_projects\深南项目\paper\paper6\P6_围岩等级定向复核_现代隧道技术.docx"
+    template_docx = r"c:\AI_projects\skills_mcp\skills\tex-to-word-converter\templates\ccc_template.docx"
     pandoc_exe = r"C:\Program Files\Typora\pandoc-3.7.0.2\pandoc.exe"
 
     with open(tex_file, 'r', encoding='utf-8', errors='ignore') as f:

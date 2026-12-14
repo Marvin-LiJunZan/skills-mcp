@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "generated_at_utc": "2026-10-26T07:26:28.334623+00:00",
-  "project_root": "C:\\JunzanLi_project\\skills_mcp",
+  "project_root": "C:\\AI_projects\\skills_mcp",
   "counts": {
     "skills": 463,
     "mcp_directories": 10
@@ -1910,7 +1910,7 @@
     {
       "id": "junzan-digital-twin",
       "name": "junzan-digital-twin",
-      "description": "深度复刻李俊赞（Junzan Li）在土木/岩土工程、科学机器学习(PINN/INR)、有限元非线性仿真、数据防泄漏审计与出版级学术交付中的认知模型、决策直觉、代码品味与验收准则。",
+      "description": "深度复刻示例人员18（Junzan Li）在土木/岩土工程、科学机器学习(PINN/INR)、有限元非线性仿真、数据防泄漏审计与出版级学术交付中的认知模型、决策直觉、代码品味与验收准则。",
       "tags": [],
       "entrypoint": "skills/junzan-digital-twin/SKILL.md",
       "root": "skills/junzan-digital-twin",

@@ -1,7 +1,7 @@
 ﻿from PIL import Image
 import os
 
-out_dir = r"C:\JunzanLi_project\skills_mcp\skills\tex-to-word-converter\demo_output"
+out_dir = r"C:\AI_projects\skills_mcp\skills\tex-to-word-converter\demo_output"
 im1 = Image.open(os.path.join(out_dir, "master_template_page1.png"))
 im2 = Image.open(os.path.join(out_dir, "master_template_page2.png"))
 

@@ -67,8 +67,8 @@ def configure_styles(doc, font_name="Times New Roman", cn_font="SimSun", line_sp
         cap.paragraph_format.space_after = Pt(6)
         cap.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
-base_ref = r"C:\JunzanLi_project\skills_mcp\skills\tex-to-word-converter\templates\default_reference.docx"
-target_dir = r"C:\JunzanLi_project\skills_mcp\skills\tex-to-word-converter\templates"
+base_ref = r"C:\AI_projects\skills_mcp\skills\tex-to-word-converter\templates\default_reference.docx"
+target_dir = r"C:\AI_projects\skills_mcp\skills\tex-to-word-converter\templates"
 
 # 1. Elsevier (CCC, AUTCON, CBM)
 doc1 = Document(base_ref)

@@ -119,7 +119,7 @@ class WeChatDispatcher(BaseHTTPRequestHandler):
                 return f"❌ 执行异常：{e}"
 
         if "打包" in cmd or "脱敏" in cmd:
-            return "📦 微信传输优化版压缩包已就绪：\n• Part 1 (Skills技能库): skills_collection_part1.zip (974MB)\n• Part 2 (MCP服务): mcp_servers_part2.zip (128MB)\n文件位于电脑 C:\\JunzanLi_project\\ 下。"
+            return "📦 微信传输优化版压缩包已就绪：\n• Part 1 (Skills技能库): skills_collection_part1.zip (974MB)\n• Part 2 (MCP服务): mcp_servers_part2.zip (128MB)\n文件位于电脑 C:\\AI_projects\\ 下。"
 
         # 2. 识别群聊身份，做专业领域分发
         matched_group = None

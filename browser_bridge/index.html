@@ -301,7 +301,7 @@ async function previewSheet(path, sheet) {
 
 $("copyrealpath").onclick = () => {
   if (!selected) return;
-  const full = (config?.root || "C:\\JunzanLi_project") + "\\" + selected.replace(/\//g, "\\");
+  const full = (config?.root || "C:\\AI_projects") + "\\" + selected.replace(/\//g, "\\");
   copyText(full, "已复制本地绝对路径：" + full);
 };
 

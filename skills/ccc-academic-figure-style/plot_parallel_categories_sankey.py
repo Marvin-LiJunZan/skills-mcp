@@ -277,12 +277,12 @@ def plot_parallel_categories_sankey(df, output_prefix="parallel_categories_sanke
     return png_file, pdf_file
 
 if __name__ == "__main__":
-    data_csv = r"c:\JunzanLi_project\skills_mcp\skills\ccc-academic-figure-style\calibration_survey_dataset.csv"
+    data_csv = r"c:\AI_projects\skills_mcp\skills\ccc-academic-figure-style\calibration_survey_dataset.csv"
     if os.path.exists(data_csv):
         df_in = pd.read_csv(data_csv)
     else:
         from generate_sample_data import generate_academic_survey_data
         df_in = generate_academic_survey_data()
         
-    out_dir = r"c:\JunzanLi_project\skills_mcp\skills\ccc-academic-figure-style"
+    out_dir = r"c:\AI_projects\skills_mcp\skills\ccc-academic-figure-style"
     plot_parallel_categories_sankey(df_in, output_prefix=os.path.join(out_dir, "parallel_categories_sankey"))

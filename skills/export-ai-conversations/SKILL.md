@@ -32,11 +32,11 @@ skills\export-ai-conversations\run_export.bat
 ## 模式二：项目级独立归档与导出 (`<project>/chat/`)
 
 ### 1. 从当前所在项目直接导出
-在任意项目目录（例如 `C:\JunzanLi_project\深南项目` 或 `C:\JunzanLi_project\ML-STUDIO`）：
+在任意项目目录（例如 `C:\AI_projects\深南项目` 或 `C:\AI_projects\ML-STUDIO`）：
 直接双击项目根目录下的 **`export_chat.bat`**，或在命令行执行：
 
 ```bash
-python C:\JunzanLi_project\skills_mcp\tools\export_project_chat.py
+python C:\AI_projects\skills_mcp\tools\export_project_chat.py
 ```
 脚本将自动感知当前所在工程目录，增量提取该项目的所有 AI 交互对话至当前项目的 `./chat/` 目录中，并生成 `_索引.md`。
 
@@ -48,14 +48,14 @@ python C:\JunzanLi_project\skills_mcp\tools\export_project_chat.py
 python tools/export_project_chat.py --project 深南项目
 
 # 或指定项目绝对路径
-python tools/export_project_chat.py --project "C:\JunzanLi_project\constitutive_relation"
+python tools/export_project_chat.py --project "C:\AI_projects\constitutive_relation"
 ```
 
 ### 3. 一键全量同步所有项目的 chat/ 目录
 ```bash
 python tools/export_project_chat.py --all
 ```
-自动遍历 `C:\JunzanLi_project` 下所有 15+ 个工程项目，为每个项目创建 / 增量更新其独立的 `chat/` 文件夹及 `_索引.md`。
+自动遍历 `C:\AI_projects` 下所有 15+ 个工程项目，为每个项目创建 / 增量更新其独立的 `chat/` 文件夹及 `_索引.md`。
 
 ---
 

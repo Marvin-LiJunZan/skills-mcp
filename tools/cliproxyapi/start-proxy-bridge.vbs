@@ -7,7 +7,7 @@
 ' Proxy Bridge (17890). It self-heals and injects MAGPIE_WEB_KEY.
 Option Explicit
 Dim sh, root, pyw, guardian, cmd
-root = "C:\JunzanLi_project\skills_mcp"
+root = "C:\AI_projects\skills_mcp"
 pyw = root & "\python\miniconda3\pythonw.exe"
 guardian = root & "\tools\cliproxyapi\relay_guardian.py"
 Set sh = CreateObject("WScript.Shell")

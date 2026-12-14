@@ -1,7 +1,7 @@
 from pathlib import Path
 import subprocess,sys
 base=Path(__file__).resolve().parent
-python=Path(r'C:\JunzanLi_project\skills_mcp\python\envs\ccc-docling\Scripts\python.exe')
+python=Path(r'C:\AI_projects\skills_mcp\python\envs\ccc-docling\Scripts\python.exe')
 tool=base/'ccc_converter_tool.py'
 args=sys.argv[1:]
 if not args:

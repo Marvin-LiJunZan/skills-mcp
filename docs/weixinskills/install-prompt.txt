@@ -1,0 +1,7 @@
+﻿请帮我在这台 Windows 电脑上安装并验收随附 ZIP 里的 weixinskills。我要以后按群名或联系人整理微信聊天记录，并自动提取公众号正文和可下载的视频。
+
+1. 先检查压缩包，安全解压到本地新目录，核对 SHA256SUMS.txt、install.py、启动脚本、SKILL.md、scripts/setup_channels.py、scripts/wx_channels.py、scripts/res_bridge.py 和 scripts/res_engine 下的下载组件及源码。检查 %USERPROFILE%\.agents\skills 和 CODEX_HOME 下已有的同名技能，发现冲突就保留原件，并说明差异。不要覆盖原配置、卸载软件或修改系统安全设置。
+2. 检查 Windows x64、64 位 Python 3.11 以上（推荐 3.13）、Edge 或 Chrome。缺少时告诉我具体缺哪项和官方来源。请在解压根目录用可用的 Python 执行 python -X utf8 install.py，必要时把 python 换成实际解释器路径。它会创建独立环境并把技能装入 %USERPROFILE%\.agents\skills\weixinskills。安装程序会从 GitHub 官方发布页下载并校验 wx_channels_download v261123，按用户安装，保留原许可。只以 mcp --standalone 模式解析指定链接。不要双击下载器、安装证书或启用代理。不要在聊天里索取任何凭据。
+3. 确认 SKILL_INSTALLED、video_check 为 PASS、第一次 verified 为 2。第二次联合验收应有 wxmp_check 为 PASS、wxmp_sha256_match 为 true、verified 为 3。最后应显示 INSTALL_OK。检查 discovery 为 mp_video_trans_info，res_downloader 为 res-downloader/3.1.3、mp4_ranges 至少为 2、res_hls_segments 为 3。两个组件各自的 core_verified 应为 true。channels_connected 表示另行运行的视频号连接是否可用，和公众号样片验收分开汇报。桌面客户端没有运行时 desktop_api 为 false 是正常情况。不要为了自检启动桌面抓取或安装代理证书。样片在本地生成，不能当成真实公众号视频。若失败，请看错误定位并修复后复测，不要跳过失败项。
+4. 检查 WeFlow Lite 是否已安装、数据集成服务是否在本机运行。未安装时提供 WeFlow 项目官方发布页。首次连接账号、选择授权范围、创建凭据必须由我本人完成。请给我 02-connect.cmd 的准确路径，让我在本机输入。只需会话列表与消息分页，先限定我选择的会话。不要查看剪贴板、直接查看或输出凭据文件、操作微信窗口、获取数据库密钥或改系统代理和证书。
+5. 再用已安装目录下的 run.cmd status 检查 local_api 和 permissions_verified。汇报安装路径、依赖、视频自检、服务与授权各自是否通过。未经我另行指定会话和日期，不读取任何真实聊天，不发送消息，不开启监听。如需刷新技能列表，告诉我如何让 Codex 识别 $weixinskills。

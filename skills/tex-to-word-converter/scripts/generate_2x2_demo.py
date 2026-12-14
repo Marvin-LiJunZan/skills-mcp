@@ -9,7 +9,7 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 
-out_dir = r"C:\JunzanLi_project\skills_mcp\skills\tex-to-word-converter\demo_output"
+out_dir = r"C:\AI_projects\skills_mcp\skills\tex-to-word-converter\demo_output"
 os.makedirs(out_dir, exist_ok=True)
 
 # 1. Generate 4 publication-grade academic subplots (Nature/Elsevier style)

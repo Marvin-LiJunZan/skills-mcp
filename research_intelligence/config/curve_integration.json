@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "project_root": "C:\\JunzanLi_project\\constitutive_relation\\Scientific_Curve_Reconstruction_20261104",
+  "project_root": "C:\\AI_projects\\constitutive_relation\\Scientific_Curve_Reconstruction_20261104",
   "project_readme": "README.md",
   "manifest_dir": "00_manifest",
   "canonical_registry": "00_manifest/curve_registry.csv",

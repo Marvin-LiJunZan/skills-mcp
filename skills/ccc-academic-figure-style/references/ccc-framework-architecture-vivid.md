@@ -3,8 +3,8 @@
 本参考指南定义了在 **CCC 学术图表体系 (`ccc-academic-figure-style`)** 下绘制**论文总体研究框架图 (Research Framework / Technical Route)**、**物理机理耦合示意图 (Physical Mechanism Coupling Diagram)** 与 **深度学习/混合模型系统架构图 (Model / Pipeline Architecture)** 的完整标准与工具链。
 
 本规范深度整合了以下两大架构图引擎，并针对土木、岩土、建筑材料与工程力学顶刊（如 *Cement and Concrete Composites*, *Cement and Concrete Research*, *Computers and Geotechnics*, *Automation in Construction*, *Engineering Structures*）的审稿要求进行了定制：
-1. **[`vivid-architecture-diagram-skill`](file:///C:/JunzanLi_project/skills_mcp/skills/vivid-illustration-skill/channels/vivid-architecture-diagram-skill/SKILL.md)**（隶属 [`vivid-illustration-skill`](file:///C:/JunzanLi_project/skills_mcp/skills/vivid-illustration-skill/SKILL.md)）：提供 **196 套可复用 SVG 科研架构资产库**、**A/B 双候选独立生成与对照流程**、**语义色板映射 (`semantic_palette`)** 以及 **原生可编辑 PowerPoint (`.pptx`) + `.svg` + `.pdf` 工业级导出管线**。
-2. **[`academic-figure-skills`](file:///C:/JunzanLi_project/skills_mcp/skills/academic-figure-skills/SKILL.md)**：提供 **LaTeX TikZ 矢量编译**、**Draw.io (`.drawio`) 原生 XML 构建**、**HTML/Tailwind 高精度卡片排版**与 **Python 现代矢量绘制**。
+1. **[`vivid-architecture-diagram-skill`](file:///C:/AI_projects/skills_mcp/skills/vivid-illustration-skill/channels/vivid-architecture-diagram-skill/SKILL.md)**（隶属 [`vivid-illustration-skill`](file:///C:/AI_projects/skills_mcp/skills/vivid-illustration-skill/SKILL.md)）：提供 **196 套可复用 SVG 科研架构资产库**、**A/B 双候选独立生成与对照流程**、**语义色板映射 (`semantic_palette`)** 以及 **原生可编辑 PowerPoint (`.pptx`) + `.svg` + `.pdf` 工业级导出管线**。
+2. **[`academic-figure-skills`](file:///C:/AI_projects/skills_mcp/skills/academic-figure-skills/SKILL.md)**：提供 **LaTeX TikZ 矢量编译**、**Draw.io (`.drawio`) 原生 XML 构建**、**HTML/Tailwind 高精度卡片排版**与 **Python 现代矢量绘制**。
 
 ---
 
@@ -50,8 +50,8 @@
 ### 3.1 环境配置与解释器路径
 本机已完整配置 Vivid 架构图与原生 PPTX 转换所需的全部依赖（Playwright Chromium、PyMuPDF、python-pptx、Shapely、fontTools、lxml、pywin32）：
 - **专用 Python 解释器**：`E:\Restored_work_apps\Python311\python.exe`
-- **Vivid 技能根目录**：`C:\JunzanLi_project\skills_mcp\skills\vivid-illustration-skill`
-- **架构图子技能入口**：[`channels/vivid-architecture-diagram-skill/SKILL.md`](file:///C:/JunzanLi_project/skills_mcp/skills/vivid-illustration-skill/channels/vivid-architecture-diagram-skill/SKILL.md)
+- **Vivid 技能根目录**：`C:\AI_projects\skills_mcp\skills\vivid-illustration-skill`
+- **架构图子技能入口**：[`channels/vivid-architecture-diagram-skill/SKILL.md`](file:///C:/AI_projects/skills_mcp/skills/vivid-illustration-skill/channels/vivid-architecture-diagram-skill/SKILL.md)
 
 ### 3.2 四步标准执行指令
 
@@ -59,39 +59,39 @@
 按论文的方法拓扑结构关系（支持中文关键词，如 `分层`、`流水线`、`反馈`、`双路`、`编码`、`对比`、`控制器`）检索匹配度最高的模板（注意在 Windows PowerShell 中添加 `PYTHONIOENCODING="utf-8"`）：
 ```powershell
 $env:PYTHONIOENCODING="utf-8"
-E:\Restored_work_apps\Python311\python.exe "C:\JunzanLi_project\skills_mcp\skills\vivid-illustration-skill\scripts\search_architecture.py" "分层 流水线 反馈" --limit 8
+E:\Restored_work_apps\Python311\python.exe "C:\AI_projects\skills_mcp\skills\vivid-illustration-skill\scripts\search_architecture.py" "分层 流水线 反馈" --limit 8
 ```
 或者列出全部 196 套资产：
 ```powershell
 $env:PYTHONIOENCODING="utf-8"
-E:\Restored_work_apps\Python311\python.exe "C:\JunzanLi_project\skills_mcp\skills\vivid-illustration-skill\scripts\prepare_architecture.py" --list
+E:\Restored_work_apps\Python311\python.exe "C:\AI_projects\skills_mcp\skills\vivid-illustration-skill\scripts\prepare_architecture.py" --list
 ```
-查看资产库索引：[`architecture/catalog.json`](file:///C:/JunzanLi_project/skills_mcp/skills/vivid-illustration-skill/architecture/catalog.json)。
+查看资产库索引：[`architecture/catalog.json`](file:///C:/AI_projects/skills_mcp/skills/vivid-illustration-skill/architecture/catalog.json)。
 
 #### 第二步：初始化工作副本与 A/B 双候选目录
 选定资产编号（例如 `VA-012`）后，在目标论文的图表目录下初始化 A（保留原资产构图比例）与 B（按当前论文逻辑重组分区与流向）两个独立工作副本：
 ```powershell
-E:\Restored_work_apps\Python311\python.exe "C:\JunzanLi_project\skills_mcp\skills\vivid-illustration-skill\scripts\prepare_architecture.py" VA-012 --out "<目标目录>/figures/framework/A"
-E:\Restored_work_apps\Python311\python.exe "C:\JunzanLi_project\skills_mcp\skills\vivid-illustration-skill\scripts\prepare_architecture.py" VA-012 --out "<目标目录>/figures/framework/B"
+E:\Restored_work_apps\Python311\python.exe "C:\AI_projects\skills_mcp\skills\vivid-illustration-skill\scripts\prepare_architecture.py" VA-012 --out "<目标目录>/figures/framework/A"
+E:\Restored_work_apps\Python311\python.exe "C:\AI_projects\skills_mcp\skills\vivid-illustration-skill\scripts\prepare_architecture.py" VA-012 --out "<目标目录>/figures/framework/B"
 ```
-- **A 路规范**：参考 [`architecture/paths/A.md`](file:///C:/JunzanLi_project/skills_mcp/skills/vivid-illustration-skill/architecture/paths/A.md)，保留主资产的视觉骨架、阅读路径与区域比例，替换文本、公式、图标与 CCC 语义配色。
-- **B 路规范**：参考 [`architecture/paths/B.md`](file:///C:/JunzanLi_project/skills_mcp/skills/vivid-illustration-skill/architecture/paths/B.md)，复用主资产的精致部件与连接样式，根据工程论文的 Stage I / II / III 逻辑重新排布版面。
+- **A 路规范**：参考 [`architecture/paths/A.md`](file:///C:/AI_projects/skills_mcp/skills/vivid-illustration-skill/architecture/paths/A.md)，保留主资产的视觉骨架、阅读路径与区域比例，替换文本、公式、图标与 CCC 语义配色。
+- **B 路规范**：参考 [`architecture/paths/B.md`](file:///C:/AI_projects/skills_mcp/skills/vivid-illustration-skill/architecture/paths/B.md)，复用主资产的精致部件与连接样式，根据工程论文的 Stage I / II / III 逻辑重新排布版面。
 - **单候选快速模式**：若用户明确要求“直接生成 1 套最优方案”或修改已有架构图，则直接建立单个工作目录，无需强制跑双候选。
 
 #### 第三步：语义配色映射与几何碰撞自检
-在工作副本的 `example.json` 中配置 `color_roles`（详见 [`architecture/PALETTE.md`](file:///C:/JunzanLi_project/skills_mcp/skills/vivid-illustration-skill/architecture/PALETTE.md)），将容器填充与边框映射到 CCC 协调色板，并运行副本内的生成与几何审查脚本：
+在工作副本的 `example.json` 中配置 `color_roles`（详见 [`architecture/PALETTE.md`](file:///C:/AI_projects/skills_mcp/skills/vivid-illustration-skill/architecture/PALETTE.md)），将容器填充与边框映射到 CCC 协调色板，并运行副本内的生成与几何审查脚本：
 ```powershell
 E:\Restored_work_apps\Python311\python.exe "<工作副本目录>/generate.py"
 ```
 若使用双候选模式，生成等宽对比网页供用户挑选：
 ```powershell
-E:\Restored_work_apps\Python311\python.exe "C:\JunzanLi_project\skills_mcp\skills\vivid-illustration-skill\scripts\compare_architecture_candidates.py" --original "<目标目录>/figures/framework/original.png" --a "<目标目录>/figures/framework/A" --b "<目标目录>/figures/framework/B" --out "<目标目录>/figures/framework/comparison.html" --title "CCC Architecture Candidates"
+E:\Restored_work_apps\Python311\python.exe "C:\AI_projects\skills_mcp\skills\vivid-illustration-skill\scripts\compare_architecture_candidates.py" --original "<目标目录>/figures/framework/original.png" --a "<目标目录>/figures/framework/A" --b "<目标目录>/figures/framework/B" --out "<目标目录>/figures/framework/comparison.html" --title "CCC Architecture Candidates"
 ```
 
 #### 第四步：一键导出原生可编辑 PPTX + SVG + PDF
-将选定的 SVG 转换为包含原生自由形状、原生文本框和具名逻辑组的 PowerPoint 文件（详见 [`architecture/PPTX.md`](file:///C:/JunzanLi_project/skills_mcp/skills/vivid-illustration-skill/architecture/PPTX.md)）：
+将选定的 SVG 转换为包含原生自由形状、原生文本框和具名逻辑组的 PowerPoint 文件（详见 [`architecture/PPTX.md`](file:///C:/AI_projects/skills_mcp/skills/vivid-illustration-skill/architecture/PPTX.md)）：
 ```powershell
-E:\Restored_work_apps\Python311\python.exe "C:\JunzanLi_project\skills_mcp\skills\vivid-illustration-skill\scripts\export_architecture_pptx.py" "<选定目录>/fig.svg" --out "<交付目录>/fig_architecture.pptx" --structure "<选定目录>/structure.json"
+E:\Restored_work_apps\Python311\python.exe "C:\AI_projects\skills_mcp\skills\vivid-illustration-skill\scripts\export_architecture_pptx.py" "<选定目录>/fig.svg" --out "<交付目录>/fig_architecture.pptx" --structure "<选定目录>/structure.json"
 ```
 > **提示**：如本机安装了 Microsoft PowerPoint，可追加 `--office-verify` 参数自动执行 Office 重开渲染与视觉一致性核验。
 
@@ -99,7 +99,7 @@ E:\Restored_work_apps\Python311\python.exe "C:\JunzanLi_project\skills_mcp\skill
 
 ## 4. 通道 B：CCC 工程多阶段技术路线图 Python + 原生 PPTX 黄金模板
 
-对于需要**绝对精确网格对齐、显式数学公式排版、多阶段纵向/横向递进（如 Stage I $\to$ Stage II $\to$ Stage III）**的土木/岩土/材料工程论文，推荐采用 **Matplotlib 矢量排版 + `python-pptx` 原生形状同步生成** 的双轨脚本模式（参考实战范例：[`generate_scmr_architecture_v2.py`](file:///C:/JunzanLi_project/%E5%B2%A9%E5%9C%9F/SCMR_Kosmos%E6%94%B9%E8%BF%9B_20261027/02_figures/generate_scmr_architecture_v2.py) 与 [`generate_scmr_pptx.py`](file:///C:/JunzanLi_project/%E5%B2%A9%E5%9C%9F/SCMR_Kosmos%E6%94%B9%E8%BF%9B_20261027/02_figures/generate_scmr_pptx.py)）。
+对于需要**绝对精确网格对齐、显式数学公式排版、多阶段纵向/横向递进（如 Stage I $\to$ Stage II $\to$ Stage III）**的土木/岩土/材料工程论文，推荐采用 **Matplotlib 矢量排版 + `python-pptx` 原生形状同步生成** 的双轨脚本模式（参考实战范例：[`generate_scmr_architecture_v2.py`](file:///C:/AI_projects/%E5%B2%A9%E5%9C%9F/SCMR_Kosmos%E6%94%B9%E8%BF%9B_20261027/02_figures/generate_scmr_architecture_v2.py) 与 [`generate_scmr_pptx.py`](file:///C:/AI_projects/%E5%B2%A9%E5%9C%9F/SCMR_Kosmos%E6%94%B9%E8%BF%9B_20261027/02_figures/generate_scmr_pptx.py)）。
 
 ### 4.1 CCC 工程框架图标准语义色板 (Python 字典可直接复用)
 ```python

@@ -107,7 +107,7 @@ test("loadCredentials selects the first complete source without mixing values ac
   useHome(t, homeRoot);
   useWechatEnv(t, {
     WECHAT_APP_ID: undefined,
-    WECHAT_APP_SECRET: "stale-secret-from-process-env",
+    WECHAT_APP_SECRET: "example_value",
   });
 
   await writeEnvFile(cwdRoot, "WECHAT_APP_ID=cwd-app-id\nWECHAT_APP_SECRET=cwd-app-secret\n");

@@ -13,7 +13,7 @@ PAPERS = [
     ("PVA纤维-改性剂协同作用下橡胶混凝土增强机理分析及应用", "TI='PVA纤维-改性剂协同作用下橡胶混凝土增强机理分析及应用'")
 ]
 
-DOWNLOAD_DIR = r"C:\JunzanLi_project\skills_mcp\downloads\cnki_papers"
+DOWNLOAD_DIR = r"C:\AI_projects\skills_mcp\downloads\cnki_papers"
 os.makedirs(DOWNLOAD_DIR, exist_ok=True)
 
 print("Starting native Runtime batch download...")

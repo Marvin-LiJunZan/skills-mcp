@@ -193,8 +193,20 @@ The `oil-ui` skill is preserved locally at `skills/oil-ui/` (`SKILL.md`, `refere
      `node skills/oil-ui/scripts/shoot.mjs <entry.html> --size desktop,mobile --steps "..." --out .oil-ui/<task>/shots`
    - Inspect the rendered PNG screenshots directly and resolve all `report.json` console errors, horizontal overflow, and readability lint warnings before delivery.
 
+## BoardUI integration
+
+The `boardui` design system and agent skill are preserved locally at `skills/boardui/` (skill & references at `skills/boardui/plugins/boardui/skills/boardui/`, full free source components under `skills/boardui/components/`, tokens under `skills/boardui/styles/`). Activate it when building or restyling **React + Tailwind CSS v4** dashboards, data tables, or agentic interfaces (keep plain HTML/CSS/JS surfaces plain unless React is used):
+
+1. **Components first (`references/components.md`)**:
+   - Reuse or install real BoardUI source components (`components/base/`, `components/application/`, or `npx boardui@latest add <name> --yes`) instead of hand-building lookalikes. Reach for `data-table` (TanStack + React Aria, inside `"use client"`), `stat-cards`, `sidebar`, `agent-thinking`, `agent-log`, and `composer-loader`.
+2. **Semantic tokens & automatic dark mode (`references/theming.md`)**:
+   - Style exclusively with BoardUI semantic tokens (`text-text-primary`, `bg-background-primary-default`, `border-separator-border`, `chart-1`–`chart-5`, `accent-50`–`accent-950`); never use raw palette classes or `dark:` literal color overrides.
+3. **Composite typography & mechanics (`references/patterns.md`, `references/motion.md`)**:
+   - Use composite type utilities (`text-title-1-medium`, `text-body-regular`, `text-caption-1-semibold`) rather than stacked utility classes; merge classes with `cx()` (`@/utils/cx`); pass `@remixicon/react` icons as component refs; soften internal vertical scroll regions with `ScrollFade` and support logical CSS properties (`ms`/`me`/`ps`/`pe`) + `DirectionProvider`.
+
 ## Combined source principles
 
+- `boardui`: React + Tailwind CSS v4 + React Aria component system for dashboards and agentic UIs, semantic tokens, composite typography, `cx()`, and `ScrollFade` (`skills/boardui/`).
 - `oil-ui`: direction-first North Star & generative engine, cliché-breaking visual language, three baseline motions, and real-browser `shoot.mjs` screenshot/lint verification (`skills/oil-ui/`).
 - `ui-ux-pro-max`: design-system-first reasoning, product/domain matching, accessibility and interaction checklist, responsive/chart guidance.
 - `impeccable`: production craft, scene-based theme choice, OKLCH tokens, anti-slop constraints, contrast, typography, motion and layout review.

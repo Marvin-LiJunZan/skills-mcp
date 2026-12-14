@@ -24,7 +24,7 @@ _engine = EverythingSearchEngine()
 
 def search_workspace_and_drives(query: str, kind: str = "all", scope: str = "workspace", limit: int = 30) -> dict:
     """
-    Search files and folders across C:\\JunzanLi_project and local drives via Everything IPC + Turbo Index.
+    Search files and folders across C:\\AI_projects and local drives via Everything IPC + Turbo Index.
     - kind: 'all' | 'folder' | 'pdf' | 'doc' | 'data' | 'sim' | 'fig' | 'code'
     - scope: 'workspace' | 'all' | project_id (e.g. 'constitutive_relation', 'shennan_tunnel')
     """

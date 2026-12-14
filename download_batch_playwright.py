@@ -10,8 +10,8 @@ import json
 import time
 from playwright.sync_api import sync_playwright
 
-DOWNLOAD_DIR = r"C:\JunzanLi_project\skills_mcp\downloads\cnki_papers"
-REPORT_PATH = r"C:\JunzanLi_project\skills_mcp\downloads\batch_download_report.json"
+DOWNLOAD_DIR = r"C:\AI_projects\skills_mcp\downloads\cnki_papers"
+REPORT_PATH = r"C:\AI_projects\skills_mcp\downloads\batch_download_report.json"
 PROFILE_DIR = os.path.expanduser('~/.cnki-mcp/profiles/gdut')
 
 with open(REPORT_PATH, "r", encoding="utf-8") as f:

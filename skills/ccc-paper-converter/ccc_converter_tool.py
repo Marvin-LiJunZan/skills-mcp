@@ -423,9 +423,14 @@ class NativeConverter(BaseConverter):
             )
             if md_text and md_text.strip():
                 # Normalize image links to relative paths: images/<filename>
-                abs_prefix = str(images_dir).replace("\\", "/")
-                md_text = md_text.replace("\\", "/")
-                md_text = md_text.replace(abs_prefix + "/", "images/")
+                def relative_image(match):
+                    target = match.group(2).replace("\\", "/")
+                    for prefix in (images_dir.resolve().as_posix(), images_dir.as_posix()):
+                        if target.startswith(prefix + "/"):
+                            target = "images/" + target[len(prefix) + 1:]
+                            break
+                    return match.group(1) + target + ")"
+                md_text = re.sub(r"(!\[[^\]]*\]\()([^\n)]+)\)", relative_image, md_text)
                 output_file.write_text(md_text, encoding='utf-8')
                 return output_file
         except Exception as e:

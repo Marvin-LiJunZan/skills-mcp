@@ -1,0 +1,4 @@
+interface:
+  display_name: "学术 XML 转 Markdown"
+  short_description: "将出版商全文 XML 转为带公式、表格、原图的离线 Markdown"
+  default_prompt: "使用 $paper-xml-to-md 将论文全文 XML 转成可离线阅读的 Markdown，并检查公式、表格和原图。"

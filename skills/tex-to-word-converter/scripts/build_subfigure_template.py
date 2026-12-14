@@ -7,7 +7,7 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 
-out_path = r'C:\JunzanLi_project\skills_mcp\skills\tex-to-word-converter\templates\subfigure_template.docx'
+out_path = r'C:\AI_projects\skills_mcp\skills\tex-to-word-converter\templates\subfigure_template.docx'
 doc = Document()
 
 # Page Margins: Standard Elsevier/Academic 1 inch
@@ -38,7 +38,7 @@ def add_field(paragraph, instr_text, display_text, font_size=19, bold=True):
     fld.append(r)
     paragraph._p.append(fld)
 
-demo_dir = r'C:\JunzanLi_project\skills_mcp\skills\tex-to-word-converter\demo_output'
+demo_dir = r'C:\AI_projects\skills_mcp\skills\tex-to-word-converter\demo_output'
 fig_a = os.path.join(demo_dir, 'sub_a.png')
 fig_b = os.path.join(demo_dir, 'sub_b.png')
 fig_c = os.path.join(demo_dir, 'sub_c.png')

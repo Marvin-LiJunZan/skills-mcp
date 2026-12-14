@@ -8,7 +8,7 @@ from docx.enum.style import WD_STYLE_TYPE
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 
-out_dir = r"C:\JunzanLi_project\skills_mcp\skills\tex-to-word-converter\demo_output"
+out_dir = r"C:\AI_projects\skills_mcp\skills\tex-to-word-converter\demo_output"
 doc = Document()
 
 # Set standard 1-inch margins

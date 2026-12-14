@@ -7,12 +7,12 @@
 ## 1. 核心运行环境
 
 本技能已经全面整合并固化在项目专属 Python 虚拟环境中，无需全局安装冲突依赖：
-- **专属 Python 路径**：`C:\JunzanLi_project\skills_mcp\python\envs\ccc-docling\Scripts\python.exe`
-- **知网 MCP/CLI 路径**：`C:\JunzanLi_project\skills_mcp\python\envs\ccc-docling\Scripts\cnki-mcp.exe`
-- **源码与插件目录**：`C:\JunzanLi_project\skills_mcp\mcp_servers\cnki-mcp`
+- **专属 Python 路径**：`C:\AI_projects\skills_mcp\python\envs\ccc-docling\Scripts\python.exe`
+- **知网 MCP/CLI 路径**：`C:\AI_projects\skills_mcp\python\envs\ccc-docling\Scripts\cnki-mcp.exe`
+- **源码与插件目录**：`C:\AI_projects\skills_mcp\mcp_servers\cnki-mcp`
 - **全局 Agent 技能软链接**：
-  - `C:\Users\12830\.codex\skills\cnki-search`
-  - `C:\Users\12830\.codex\skills\explore-cnki-view`
+  - `C:\Users\User\.codex\skills\cnki-search`
+  - `C:\Users\User\.codex\skills\explore-cnki-view`
 
 ---
 
@@ -21,7 +21,7 @@
 知网不对个人提供公开免密 API，必须通过高校 CARSI / 校园网认证绑定 Profile：
 
 ```powershell
-C:\JunzanLi_project\skills_mcp\python\envs\ccc-docling\Scripts\cnki-mcp.exe init --profile gdut
+C:\AI_projects\skills_mcp\python\envs\ccc-docling\Scripts\cnki-mcp.exe init --profile gdut
 ```
 1. 弹出自动化驱动的 Chrome 窗口后，通过广东工业大学统一身份认证或校内网络完成登录；
 2. 登录完成后在命令行按回车（Enter），权限将安全固化保存在 `~/.cnki-mcp/profiles/gdut/` 中。
@@ -33,19 +33,19 @@ C:\JunzanLi_project\skills_mcp\python\envs\ccc-docling\Scripts\cnki-mcp.exe init
 ### 3.1 基础一框检索
 ```powershell
 $env:PYTHONIOENCODING="utf-8"
-C:\JunzanLi_project\skills_mcp\python\envs\ccc-docling\Scripts\cnki-mcp.exe tool search "超高强水泥基灌浆材料" --limit 5
+C:\AI_projects\skills_mcp\python\envs\ccc-docling\Scripts\cnki-mcp.exe tool search "超高强水泥基灌浆材料" --limit 5
 ```
 
 ### 3.2 限定期刊/来源检索
 ```powershell
 $env:PYTHONIOENCODING="utf-8"
-C:\JunzanLi_project\skills_mcp\python\envs\ccc-docling\Scripts\cnki-mcp.exe tool search "混凝土材料基因" --journal "硅酸盐学报" --limit 3
+C:\AI_projects\skills_mcp\python\envs\ccc-docling\Scripts\cnki-mcp.exe tool search "混凝土材料基因" --journal "硅酸盐学报" --limit 3
 ```
 
 ### 3.3 知网专业检索式检索（布尔逻辑）
 ```powershell
 $env:PYTHONIOENCODING="utf-8"
-C:\JunzanLi_project\skills_mcp\python\envs\ccc-docling\Scripts\cnki-mcp.exe tool search --advanced "TI='海上风电' and KY='灌浆料' and (AU % '华南理工大学' + '广东工业大学')" --limit 5
+C:\AI_projects\skills_mcp\python\envs\ccc-docling\Scripts\cnki-mcp.exe tool search --advanced "TI='海上风电' and KY='灌浆料' and (AU % '华南理工大学' + '广东工业大学')" --limit 5
 ```
 
 ### 3.4 Python API 原生调用示例

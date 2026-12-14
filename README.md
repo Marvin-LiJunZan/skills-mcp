@@ -1,3 +1,29 @@
+# Skills-MCP 科研与工程工具库
+
+[微信资料整理](docs/weixinskills/README.md) · [文献检索](skills/ccc-literature-scout/SKILL.md) · [科研绘图](skills/ccc-academic-figure-style/SKILL.md) · [研究项目模板](research-project-template/README.md) · [GitHub 原仓库](https://github.com/Marvin-LiJunZan/skills-mcp)
+
+## 课件技能下载
+
+**本课件演示的技能均可在这里下载。** [按页码查找技能和提示词](docs/course/README.md)　[下载 15 项课堂技能合集](docs/course/course-skills.zip)
+
+课堂技能包含操作步骤、试用提示词和验收样例。微信安装包单独下载。Origin、企业系统和模型服务需要另行安装或授权。
+
+[独立维护的技能与工具](docs/independent-projects.md) 保留上游项目和版本信息。
+
+## 微信技能下载
+
+[Windows 安装包](docs/weixinskills/weixinskills-Windows.zip) · [安装教程](docs/weixinskills/install.pdf) · [安装提示词](docs/weixinskills/install-prompt.txt)
+
+## 用一条提示词试试文献检索
+
+在电脑上下载并解压仓库，用 AI 助手打开含有 skills 文件夹的目录，复制下面这段话。
+
+> 请读取 skills/ccc-literature-scout/SKILL.md，用 OpenAlex 查找 5 篇关于再生骨料混凝土的期刊论文。把题名、年份和 DOI 整理成表，附上原文链接。查不到的字段留空。
+
+点击 DOI 链接，抽查一篇论文的题名和年份。需要配置依赖或访问外部数据源时，先查看技能说明。MCP 服务需要单独配置。
+
+---
+
 # 🚀 Skills & MCP Repository · 实用科研 Skills 与 MCP 超级工具库
 
 <div align="center">
@@ -9,7 +35,7 @@
 ---
 
 [![GitHub stars](https://img.shields.io/github/stars/Marvin-LiJunZan/skills-mcp?style=social)](https://github.com/Marvin-LiJunZan/skills-mcp)
-[![Gitee stars](https://gitee.com/LiJunZan/skills-mcp/badge/star.svg?theme=dark)](https://gitee.com/LiJunZan/skills-mcp)
+[![Gitee stars](https://gitee.com/LiJunZan/skills-mcp-public/badge/star.svg?theme=dark)](https://gitee.com/LiJunZan/skills-mcp-public)
 [![Skills: 80+](https://img.shields.io/badge/Agent_Skills-80+-success.svg)](#skills)
 [![MCP Servers: 11+](https://img.shields.io/badge/MCP_Servers-11+-orange.svg)](#services)
 [![Supported Agents](https://img.shields.io/badge/Agents-Claude_Code_|_Antigravity_|_Codex_|_Cursor_|_OpenClaw-purple.svg)](#agents)
@@ -171,7 +197,7 @@ flowchart LR
 * **`fund-research-content-writer` / `fund-technical-route-writer`**: 关键科学问题凝练、技术路线图设计与创新特色提炼。
 * **`k2f` / `k2f-grant-proposal`**: 面向国际顶级科研基金（NIH / NSF / DARPA）的高说服力提案引擎。
 * **`engineering-grant-reporting`**: 央企重大工程研发科技项目申报、中期检查、结题验收及十卷册合规审查系统。
-* **`rd-attendance-salary-allocator` / `rd-multisource-payroll-allocator`**: 研发费用加计扣除考勤工时率与职工薪酬合规分摊系统。
+* **`rd-attendance-salary-allocator` / `rd-multisource-payroll-allocator`**: 公开版提供人工费复核步骤与验收示例。
 * **`scan-project-merger`**: 工程研发档案扫描件批量旋转、校正与目录化智能合并。
 
 ### 6. ⚙️ 工业仿真、三维视觉与量化分析 (Engineering & Quant)
@@ -222,8 +248,8 @@ flowchart LR
 在装有 Git 和 Python 的环境中运行以下命令。第三行会列出检索参数，可用于检查本地入口。
 
 ```bash
-git clone --branch main https://github.com/Marvin-LiJunZan/skills-mcp.git
-cd skills-mcp
+git clone --branch main https://gitee.com/LiJunZan/skills-mcp-public.git
+cd skills-mcp-public
 python skills/ccc-literature-scout/ccc_literature_tool.py stage1-fetch --help
 ```
 

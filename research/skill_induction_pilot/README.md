@@ -19,15 +19,15 @@ executable and verifiable agent skills that improve downstream scientific tasks?
 - No remote model calls, no paid API usage, no actual agent performance claims.
 
 ## Run (Windows cmd, from repository root)
-C:\JunzanLi_project\skills_mcp\python\miniconda3\python.exe research\skill_induction_pilot\pilot.py
+C:\AI_projects\skills_mcp\python\miniconda3\python.exe research\skill_induction_pilot\pilot.py
 
-C:\JunzanLi_project\skills_mcp\python\miniconda3\python.exe research\skill_induction_pilot\quality_gates.py
+C:\AI_projects\skills_mcp\python\miniconda3\python.exe research\skill_induction_pilot\quality_gates.py
 
-C:\JunzanLi_project\skills_mcp\python\miniconda3\python.exe -m unittest discover -s research\skill_induction_pilot -p test_*.py -v
+C:\AI_projects\skills_mcp\python\miniconda3\python.exe -m unittest discover -s research\skill_induction_pilot -p test_*.py -v
 
-C:\JunzanLi_project\skills_mcp\python\miniconda3\python.exe research\skill_induction_pilot\seed_benchmark.py build
+C:\AI_projects\skills_mcp\python\miniconda3\python.exe research\skill_induction_pilot\seed_benchmark.py build
 
-C:\JunzanLi_project\skills_mcp\python\miniconda3\python.exe research\skill_induction_pilot\make_figures.py
+C:\AI_projects\skills_mcp\python\miniconda3\python.exe research\skill_induction_pilot\make_figures.py
 
 ## Directory
 pilot.py: extraction, data audit, evidence mapping, draft skill scaffolds

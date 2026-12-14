@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import json, urllib.request, urllib.parse, tempfile, pathlib
 
-ROOT = pathlib.Path(r"C:\JunzanLi_project")
+ROOT = pathlib.Path(r"C:\AI_projects")
 BASE = "http://127.0.0.1:8790"
 
 def api(path, data=None, key=None):

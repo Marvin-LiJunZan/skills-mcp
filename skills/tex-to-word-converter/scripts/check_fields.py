@@ -1,7 +1,7 @@
 import docx
 from docx import Document
 
-doc_path = r"C:\JunzanLi_project\skills_mcp\skills\tex-to-word-converter\demo_output\Publication_Grade_2x2_Subfigures_Demo.docx"
+doc_path = r"C:\AI_projects\skills_mcp\skills\tex-to-word-converter\demo_output\Publication_Grade_2x2_Subfigures_Demo.docx"
 doc = Document(doc_path)
 
 # Check paragraph 2 XML for field codes

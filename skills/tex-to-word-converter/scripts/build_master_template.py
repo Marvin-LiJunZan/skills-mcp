@@ -13,7 +13,7 @@ from docx.enum.style import WD_STYLE_TYPE
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 
-out_dir = r"C:\JunzanLi_project\skills_mcp\skills\tex-to-word-converter\demo_output"
+out_dir = r"C:\AI_projects\skills_mcp\skills\tex-to-word-converter\demo_output"
 os.makedirs(out_dir, exist_ok=True)
 master_doc_path = os.path.join(out_dir, "Publication_Grade_Master_Template.docx")
 

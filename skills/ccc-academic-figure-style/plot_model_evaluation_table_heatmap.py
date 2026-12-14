@@ -264,7 +264,7 @@ def plot_evaluation_heatmap_table(models_data, output_path="model_evaluation_hea
     pdf_out = f"{base}.pdf"
     plt.savefig(png_out, dpi=300, bbox_inches='tight', facecolor='#FFFFFF', edgecolor='none')
     plt.savefig(pdf_out, dpi=600, bbox_inches='tight', facecolor='#FFFFFF', edgecolor='none')
-    artifact_png = os.path.join(r"C:\Users\12830\.gemini\antigravity\brain\36a320c1-f064-4608-bded-3c20cecff9d2", "fig4_model_evaluation_heatmap_table.png")
+    artifact_png = os.path.join(r"C:\Users\User\.gemini\antigravity\brain\36a320c1-f064-4608-bded-3c20cecff9d2", "fig4_model_evaluation_heatmap_table.png")
     plt.savefig(artifact_png, dpi=300, bbox_inches='tight', facecolor='#FFFFFF', edgecolor='none')
     plt.close()
 
@@ -331,5 +331,5 @@ if __name__ == '__main__':
         },
     ]
     
-    out_file = os.path.join(r"c:\JunzanLi_project\灌浆材料\paper\figures", "fig4_model_evaluation_heatmap_table.png")
+    out_file = os.path.join(r"c:\AI_projects\灌浆材料\paper\figures", "fig4_model_evaluation_heatmap_table.png")
     plot_evaluation_heatmap_table(demo_models, output_path=out_file)

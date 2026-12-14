@@ -5,7 +5,7 @@ to lieflat-less-ai-tone/SKILL.md.
 """
 import os
 
-skill_path = r"c:\JunzanLi_project\skills_mcp\skills\lieflat-less-ai-tone\SKILL.md"
+skill_path = r"c:\AI_projects\skills_mcp\skills\lieflat-less-ai-tone\SKILL.md"
 
 with open(skill_path, 'r', encoding='utf-8') as f:
     text = f.read()

@@ -2,7 +2,7 @@ import os
 import win32com.client
 from pdf2image import convert_from_path
 
-out_dir = r"C:\JunzanLi_project\skills_mcp\skills\tex-to-word-converter\demo_output"
+out_dir = r"C:\AI_projects\skills_mcp\skills\tex-to-word-converter\demo_output"
 docx_path = os.path.abspath(os.path.join(out_dir, "Publication_Grade_Three_Line_Table_Demo.docx"))
 pdf_path = os.path.abspath(os.path.join(out_dir, "Publication_Grade_Three_Line_Table_Demo.pdf"))
 png_path = os.path.abspath(os.path.join(out_dir, "preview_three_line_table.png"))

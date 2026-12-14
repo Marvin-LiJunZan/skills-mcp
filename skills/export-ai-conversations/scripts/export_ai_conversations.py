@@ -618,6 +618,126 @@ def export_qoder(archive: IncrementalArchive):
             pass
 
 
+def export_claude_code(archive: IncrementalArchive):
+    """Export Claude Code sessions from ~/.claude/projects/**/*.jsonl (streaming to handle large logs)."""
+    projects_dir = configured_path("CLAUDE_CODE_PROJECTS_DIR", USER_HOME / ".claude" / "projects")
+    if not projects_dir.exists():
+        return
+
+    for p in sorted(projects_dir.rglob("*.jsonl")):
+        if not p.is_file():
+            continue
+        try:
+            sid = p.stem
+            cwd = ""
+            created, created_dt = "", None
+            title = ""
+            last_prompt = ""
+            dialogue = []
+
+            with p.open("r", encoding="utf-8", errors="ignore") as f:
+                for line in f:
+                    if not line.strip():
+                        continue
+                    if '"user"' not in line and '"assistant"' not in line and '"last-prompt"' not in line:
+                        continue
+                    try:
+                        rec = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+                    typ = rec.get("type")
+                    if typ == "last-prompt":
+                        lp = rec.get("lastPrompt")
+                        if isinstance(lp, str) and lp.strip():
+                            last_prompt = lp.strip()
+                        continue
+                    if typ not in ("user", "assistant"):
+                        continue
+                    if not cwd and rec.get("cwd"):
+                        cwd = str(rec["cwd"])
+                    if rec.get("sessionId"):
+                        sid = str(rec["sessionId"])
+                    ts = rec.get("timestamp")
+                    stamp, s_dt = local_time(ts) if ts else ("", None)
+                    if not created_dt and s_dt:
+                        created, created_dt = stamp, s_dt
+                    msg = rec.get("message", {})
+                    if not isinstance(msg, dict):
+                        continue
+                    role = msg.get("role") or typ
+                    content = msg.get("content", "")
+                    is_meta = bool(rec.get("isMeta"))
+
+                    if isinstance(content, str) and content.strip():
+                        c_str = content.strip()
+                        if is_meta:
+                            dialogue.append(("meta", stamp, c_str))
+                        else:
+                            dialogue.append((role, stamp, c_str))
+                            if role == "user" and not title:
+                                stripped = re.sub(r"<[^>]+>", " ", c_str).strip()
+                                if stripped:
+                                    title = stripped.splitlines()[0]
+                    elif isinstance(content, list):
+                        for c in content:
+                            if not isinstance(c, dict):
+                                continue
+                            ct = c.get("type")
+                            if ct == "text":
+                                t_val = str(c.get("text", "")).strip()
+                                if t_val:
+                                    dialogue.append(("meta" if is_meta else role, stamp, t_val))
+                                    if role == "user" and not is_meta and not title:
+                                        stripped = re.sub(r"<[^>]+>", " ", t_val).strip()
+                                        if stripped:
+                                            title = stripped.splitlines()[0]
+                            elif ct == "thinking":
+                                th = str(c.get("thinking", "")).strip()
+                                if th:
+                                    dialogue.append(("reasoning", stamp, th))
+                            elif ct == "tool_use":
+                                t_name = c.get("name", "tool")
+                                t_inp = text(c.get("input", {}))
+                                dialogue.append(("tool_call", stamp, f"{t_name}: {t_inp}"))
+                            elif ct == "tool_result":
+                                res_content = text(c.get("content", ""))
+                                if res_content.strip():
+                                    dialogue.append(("tool_result", stamp, res_content.strip()))
+
+            if not dialogue:
+                continue
+            if not created_dt:
+                created, created_dt = local_time(p.stat().st_mtime)
+            short_id = sid[-8:] if len(sid) >= 8 else sid
+            if not title and last_prompt:
+                title = re.sub(r"<[^>]+>", " ", last_prompt).strip().splitlines()[0] if last_prompt else ""
+            title = clean_title(title, f"ClaudeCode会话_{short_id}")
+            lines = md_header("Claude", title, sid, created, {
+                "来源模式": "Claude Code 本地记录",
+                "消息数": len(dialogue),
+                "工作区路径": cwd,
+            })
+            for role, stamp, body in dialogue:
+                if role == "user":
+                    lines += [f"## 👤 用户提问 ({stamp})", "", text(body), "", "---", ""]
+                elif role == "assistant":
+                    lines += [f"## 🤖 Claude Code 回答 ({stamp})", "", text(body), "", "---", ""]
+                elif role == "meta":
+                    lines += [f"<details><summary>📋 系统/上下文消息 ({stamp})</summary>", "", "```text", text(body)[:MAX_TOOL_OUTPUT], "```", "</details>", ""]
+                elif role == "reasoning":
+                    lines += [f"<details><summary>💭 思考过程 ({stamp})</summary>", "", text(body)[:MAX_TOOL_OUTPUT], "</details>", ""]
+                elif role == "tool_call":
+                    tool_name = body.split(":", 1)[0]
+                    lines += [f"<details><summary>🔧 工具调用: {tool_name}</summary>", "", "```json", text(body)[:MAX_TOOL_OUTPUT], "```", "</details>", ""]
+                elif role == "tool_result":
+                    lines += [f"<details><summary>🔧 工具执行结果</summary>", "", "```text", text(body)[:MAX_TOOL_OUTPUT], "```", "</details>", ""]
+
+            target_name = f"Claude_{created_dt.strftime('%Y-%m-%d_%H%M%S')}_{filename(title)}_{short_id}.md"
+            archive.save("Claude", sid, target_name, "\n".join(lines))
+        except Exception:
+            pass
+
+
 def export_workbuddy(archive: IncrementalArchive):
     """Export WorkBuddy sessions from ~/.workbuddy/workbuddy.db or Roaming vscdb."""
     exported_ids = set()
@@ -816,11 +936,19 @@ def main():
     archive = IncrementalArchive(output)
 
     errors = []
-    for exporter in (export_antigravity, export_codex, export_cursor, export_workbuddy, export_deepseek, export_qoder):
+    for exporter in (export_antigravity, export_codex, export_claude_code, export_cursor, export_workbuddy, export_deepseek, export_qoder):
         print(f"正在归档 {exporter.__name__.removeprefix('export_')} ...", flush=True)
         try:
             exporter(archive)
-            app = {"antigravity": "Antigravity", "codex": "Codex", "cursor": "Cursor", "workbuddy": "WorkBuddy", "deepseek": "DeepSeek", "qoder": "Qoder"}[exporter.__name__.removeprefix("export_")]
+            app = {
+                "antigravity": "Antigravity",
+                "codex": "Codex",
+                "claude_code": "Claude",
+                "cursor": "Cursor",
+                "workbuddy": "WorkBuddy",
+                "deepseek": "DeepSeek",
+                "qoder": "Qoder",
+            }[exporter.__name__.removeprefix("export_")]
             print(f"[{app}] 本次扫描 {archive.stats[app]['total']} 份会话", flush=True)
         except Exception as error:
             errors.append(f"{exporter.__name__}: {error}")

@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import urlparse, parse_qs, unquote, quote
 import json, mimetypes, time, threading, csv, io, zipfile, codecs, secrets
 
-ROOT = Path(r"C:\JunzanLi_project").resolve()
+ROOT = Path(r"C:\AI_projects").resolve()
 BASE = Path(__file__).resolve().parent
 QUEUE, REPLIES, LOCK = [], [], threading.Lock()
 TEXT_LIMIT = 512 * 1024

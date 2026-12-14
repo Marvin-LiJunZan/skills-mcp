@@ -21,4 +21,4 @@ IMG3：Research Project Template 目录结构
 IMG4：AI + Git 工作流卡片
 
 项目模板位置：
-C:\JunzanLi_project\skills_mcp\research-project-template
+C:\AI_projects\skills_mcp\research-project-template

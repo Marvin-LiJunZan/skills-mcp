@@ -1,7 +1,7 @@
 ﻿import docx
 from docx import Document
 
-doc = Document(r"C:\JunzanLi_project\skills_mcp\skills\tex-to-word-converter\demo_output\test_math.docx")
+doc = Document(r"C:\AI_projects\skills_mcp\skills\tex-to-word-converter\demo_output\test_math.docx")
 p0 = doc.paragraphs[0]
 print("Paragraph 0 text:", p0.text)
 print("Paragraph 0 runs count:", len(p0.runs))

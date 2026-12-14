@@ -10,7 +10,7 @@ import pyarrow as pa,pyarrow.parquet as pq
 import h5py,ezdxf
 import numpy as np
 from PIL import Image
-ROOT=Path(r"C:\JunzanLi_project")
+ROOT=Path(r"C:\AI_projects")
 URL="http://127.0.0.1:8790"
 with TemporaryDirectory(dir=str(BASE/"state"),prefix="formats_") as d:
     p=Path(d);pq.write_table(pa.table({"x":[1,2,3],"y":[4.4,5.5,6.6]}),p/"sample.parquet")

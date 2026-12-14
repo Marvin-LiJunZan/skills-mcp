@@ -66,7 +66,7 @@ metadata:
   * **三大物理落地执行方式（严禁脱离模板盲写）**：
     * **方式一：直接调用专用模板克隆脚本（推荐，100% 免手搓零失误）**：
       ```powershell
-      & "C:\JunzanLi_project\Python311\python.exe" C:\JunzanLi_project\skills_mcp\skills\tex-to-word-converter\scripts\subfigure_tool.py `
+      & "C:\AI_projects\Python311\python.exe" C:\AI_projects\skills_mcp\skills\tex-to-word-converter\scripts\subfigure_tool.py `
         --docx "目标论文.docx" `
         --template "templates/subfigure_template.docx" `
         --layout 2x2 `
@@ -113,7 +113,7 @@ metadata:
 
 ### 自动化程序自检命令：
 ```powershell
-& "C:\JunzanLi_project\Python311\python.exe" C:\JunzanLi_project\skills_mcp\skills\tex-to-word-converter\scripts\audit_docx_compliance.py --docx "输出文档路径.docx"
+& "C:\AI_projects\Python311\python.exe" C:\AI_projects\skills_mcp\skills\tex-to-word-converter\scripts\audit_docx_compliance.py --docx "输出文档路径.docx"
 ```
 
 ### 每次交付必附的审查核验清单报告：

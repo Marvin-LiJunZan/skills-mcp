@@ -1,7 +1,7 @@
 from PIL import Image
 import os
 
-out_dir = r"C:\JunzanLi_project\skills_mcp\skills\tex-to-word-converter\demo_output"
+out_dir = r"C:\AI_projects\skills_mcp\skills\tex-to-word-converter\demo_output"
 im_a = Image.open(os.path.join(out_dir, "sub_a.png"))
 im_b = Image.open(os.path.join(out_dir, "sub_b.png"))
 im_c = Image.open(os.path.join(out_dir, "sub_c.png"))

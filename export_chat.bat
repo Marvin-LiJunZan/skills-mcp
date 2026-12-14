@@ -5,7 +5,7 @@ echo   🚀 [AI Project Chat Exporter] 正在为当前项目导出对话记录..
 echo   📁 项目路径: %~dp0
 echo ============================================================
 
-set "PYTHON_EXE=C:\JunzanLi_project\skills_mcp\python\miniconda3\python.exe"
+set "PYTHON_EXE=C:\AI_projects\skills_mcp\python\miniconda3\python.exe"
 if not exist "%PYTHON_EXE%" (
     where python >nul 2>&1
     if not errorlevel 1 (
@@ -17,7 +17,7 @@ if not exist "%PYTHON_EXE%" (
     )
 )
 
-"%PYTHON_EXE%" "C:\JunzanLi_project\skills_mcp\tools\export_project_chat.py" --project "%~dp0" %*
+"%PYTHON_EXE%" "C:\AI_projects\skills_mcp\tools\export_project_chat.py" --project "%~dp0" %*
 if %errorlevel% neq 0 (
     echo [ERROR] 导出失败，退出代码: %errorlevel%
     pause

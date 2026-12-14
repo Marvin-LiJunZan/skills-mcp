@@ -1,18 +1,18 @@
 # 六篇科研论文的图件总规划（实施版）
 2026-10-22 ｜统一入口，来源仅为本机已读取的论文/日志/结果/代码和公开参考文献；尚未修改任何正文图或生成新结果。
-使用路径：C:\JunzanLi_project\skills_mcp\research\MULTI_PROJECT_FIGURE_MASTERPLAN_20261022.md
+使用路径：C:\AI_projects\skills_mcp\research\MULTI_PROJECT_FIGURE_MASTERPLAN_20261022.md
 
 ## 0. 最重要的结论
 科研主图不是“常见图类型套餐”。应该分别确立证据：边坡证明机制与外推，skills-mcp证明真实执行收益，P1证明视觉/地质标签对应且跨工点，P2证明有提前量的多源地质预报，P3证明方向性等级错误及风险，P4证明实测断面质量与工程受控优化。
 不得为了图数把未跑出的结果画成已完成图。
 
 ## 1. 六篇论文明细文件
-1. 边坡 SCMR-RNN（10主图候选）：C:\JunzanLi_project\岩土\paper_audit\FIGURE_STORYBOARD_SCMR_20261022.md
-2. skills-mcp（10主图候选）：C:\JunzanLi_project\skills_mcp\research\skill_induction_pilot\FIGURE_STORYBOARD_SKILL_INDUCTION_20261022.md
-3. 深南P1（8候选，中文短稿压至4–6图）：C:\JunzanLi_project\深南项目\paper\paper1\FIGURE_STORYBOARD_P1_20261022.md
-4. 深南P2（9候选）：C:\JunzanLi_project\深南项目\paper\paper2\FIGURE_STORYBOARD_P2_20261022.md
-5. 深南P3（8候选）：C:\JunzanLi_project\深南项目\paper\paper3\FIGURE_STORYBOARD_P3_20261022.md
-6. 深南P4（9候选）：C:\JunzanLi_project\深南项目\paper\paper4\FIGURE_STORYBOARD_P4_20261022.md
+1. 边坡 SCMR-RNN（10主图候选）：C:\AI_projects\岩土\paper_audit\FIGURE_STORYBOARD_SCMR_20261022.md
+2. skills-mcp（10主图候选）：C:\AI_projects\skills_mcp\research\skill_induction_pilot\FIGURE_STORYBOARD_SKILL_INDUCTION_20261022.md
+3. 深南P1（8候选，中文短稿压至4–6图）：C:\AI_projects\深南项目\paper\paper1\FIGURE_STORYBOARD_P1_20261022.md
+4. 深南P2（9候选）：C:\AI_projects\深南项目\paper\paper2\FIGURE_STORYBOARD_P2_20261022.md
+5. 深南P3（8候选）：C:\AI_projects\深南项目\paper\paper3\FIGURE_STORYBOARD_P3_20261022.md
+6. 深南P4（9候选）：C:\AI_projects\深南项目\paper\paper4\FIGURE_STORYBOARD_P4_20261022.md
 每篇同目录另有figure_manifest_*.csv，含Fig编号、证明目标、面板、数据、状态、优先级、审图门槛。
 
 ## 2. 各篇“代表性主图”的低保真视觉构图

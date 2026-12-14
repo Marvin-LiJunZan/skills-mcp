@@ -6,7 +6,7 @@ from openpyxl import Workbook
 from pptx import Presentation
 import fitz
 
-ROOT=pathlib.Path(r"C:\JunzanLi_project")
+ROOT=pathlib.Path(r"C:\AI_projects")
 B=ROOT/"skills_mcp"/"browser_bridge"
 BASE="http://127.0.0.1:8790"
 def api(path,data=None,key=None,timeout=15):

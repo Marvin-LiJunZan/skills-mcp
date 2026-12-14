@@ -3,7 +3,7 @@
 ' Launched by explorer.exe (login) so it never belongs to the WorkBuddy process tree.
 Option Explicit
 Dim sh, root, pyw, script, cmd
-root = "C:\JunzanLi_project\skills_mcp"
+root = "C:\AI_projects\skills_mcp"
 pyw = root & "\python\miniconda3\pythonw.exe"
 script = root & "\tools\cliproxyapi\relay_guardian.py"
 Set sh = CreateObject("WScript.Shell")

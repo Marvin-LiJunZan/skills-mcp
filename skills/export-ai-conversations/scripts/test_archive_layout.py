@@ -11,7 +11,7 @@ class ArchiveLayoutTests(unittest.TestCase):
             root = Path(directory)
             legacy = root / "项目" / "skills-mcp"
             legacy.mkdir(parents=True)
-            content = "# [Codex] 对话记录\n\n- **工作区路径**: `C:/JunzanLi_project/skills_mcp`\n正文"
+            content = "# [Codex] 对话记录\n\n- **工作区路径**: `C:/AI_projects/skills_mcp`\n正文"
             (legacy / "Codex_old.md").write_text(content, encoding="utf-8")
             (root / "WorkBuddy_old.md").write_text(content.replace("Codex", "WorkBuddy"), encoding="utf-8")
             layout = ArchiveLayout(root)
