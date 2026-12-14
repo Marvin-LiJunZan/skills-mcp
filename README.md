@@ -4,7 +4,7 @@
 
 ## 课件技能下载
 
-**本课件演示的技能均可在这里下载。** [按页码查找技能和提示词](docs/course/README.md)　[下载 15 项课堂技能合集](docs/course/course-skills.zip)
+**本课件演示的技能均可在这里下载。** [一键下载完整培训包（含微信安装包和教程）](docs/course/Skills-MCP-training.zip) [按页码查找技能和提示词](docs/course/README.md)　[仅下载 15 项课堂技能](docs/course/course-skills.zip)
 
 课堂技能包含操作步骤、试用提示词和验收样例。微信安装包单独下载。Origin、企业系统和模型服务需要另行安装或授权。
 
