@@ -1,41 +1,123 @@
-# hithink-finance CLI 入口
+# hithink-finance CLI 简介与首次接入
 
-CLI 是人类终端、Agent 执行与自动化的推荐路径，统一远端数据、本地 DuckDB、认证、稳定 JSON 信封和大结果落盘。
+官方 CLI 适合终端、Agent 命令执行、批量落盘和本地 DuckDB 工作流，包内自带一个 `hithink-finance-cli` Skill。本页覆盖安装前准备、首次接入和绑定当前 Agent；业务由该 Skill 的意图路由与命令 references 指导执行。
 
-## 先判断处于哪种状态
+## 1. 环境与版本
 
-1. 检查 PATH 中是否存在 `hithink-finance`，存在时读取 `hithink-finance --version`。
-2. 未安装、版本异常、需要配置认证、检查内置 Skills、诊断、升级或卸载时，读取 [安装、配置与生命周期](cli/setup.md)。
-3. **已经安装且确定使用 CLI 完成金融任务时，不要把本入口当成功能契约。**先运行：
+```bash
+node --version
+npm --version
+```
 
-   ```bash
-   hithink-finance skills status --format json
-   hithink-finance capabilities --format json
-   ```
+需要 Node.js `^22.13.0 || >=24.0.0`，推荐 Node 24。先检查 PATH 中是否已有 `hithink-finance`；已安装时读取实际版本，复用现有安装和当前有效凭据。
 
-   `skills status` 同时报告包内官方来源、保存策略、共享内容和逐目标文件验证。`ready` 不代表客户端已加载，必要时新建会话；通过后再读取 [CLI 内置 Skills 路由](cli/builtin-skills.md)，按用户意图打开对应 Skill。内置 Skill 与当前 CLI 版本同步，具有更准确的命令、参数、输出和本地数据指引。
+OAuth 首次接入支持 CLI 0.2.0 及以上版本；下述单 Skill 布局与绑定流程从 0.2.9 起适用。以 registry 和安装副本的实际版本为准。
 
-4. 当前 Agent 缺少任一配套 Skill 时，先按 setup 契约运行 `hithink-finance skills sync --agent <当前 Agent> --format json`，再用 `status` 复查。该命令追加目标；用户后来安装 Claude Code 等新客户端时同样追加，不移除已有目标。路径未知时读取 `skills sync --help` 或做必要确认，不要扩大到全部客户端，也不要把 `capabilities`、`schema <command-id>` 或 `<command> --help` 当成 Skill 已加载的替代证明。
+## 2. 安装并确认命令可用
 
-## 长时间本地初始化
+用户已选择 CLI 后执行：
 
-`data init` 的远端全量路径包含下载、导入和复权重建；下载完成不表示进程已完成或 DuckDB 已解锁。
+```bash
+npm install -g @hithink-tech/hithink-finance-cli
+hithink-finance --version
+```
 
-- 使用前台、可等待全部子进程的执行器，超时不少于 15 分钟；不要让外层 shell 超时后遗留 `node.exe`。
-- 只有退出码 0 且 JSON 信封 `ok=true` 后，才可对同一 `--db` 运行 `data status`、`market history`、`db query` 或其他本地命令。
-- 若执行器超时或返回非 0，先检查锁文件/报错中的存活 PID。PID 仍存活时继续等待，不得在该 DB 上继续执行，也不得删除活锁；只有用户明确要求取消时才终止该进程。
+安装成功后核对可执行命令、版本和运行时。`EACCES`、PATH、registry 或 `E404` 问题按原始错误定位；不要用目录存在、源码安装或打包成功代替正式包安装验证。旧版本需要升级时，先确认 registry 中有目标版本，再按用户授权更新。
 
-## 功能简述
+<a id="cli-first-login"></a>
+## 3. 首次登录：默认推荐 OAuth
 
-- `symbol`：标的搜索与代码表。
-- `market`：行情、公司行为、交易日历和本地面板。
-- `financials`：三张财务报表与财务指标。
-- `valuation`：A 股最新估值快照。
-- `index`：指数/板块目录、成分和行情。
-- `special`：涨停、异动、热榜与龙虎榜。
-- `futures`：期货品种、合约、持仓、仓单、基差、交易日程和行情。
-- `options`：期权品种、合约和行情。
-- `data` / `db`：本地数据初始化、同步、校验、修复、查询与导出。
-- `auth` / `skills` / `doctor` / `update` / `uninstall`：安装后配置和生命周期。
+先读取本地状态：
 
-机器读取显式使用 `--format json`。成功条件是进程退出码 0 且信封 `ok=true`；不要按上游 `code=0` 解析 CLI 输出。只有具体命令声明的 `--output` 才能落盘，它不是全局选项。
+```bash
+hithink-finance auth status --format json
+```
+
+- 已连接时退出 0，stdout 返回 `ok=true` 和 `data.connected=true`，沿用 `data.active_method`。
+- 未连接时退出 3，stdout 仍返回 `ok=true` 和 `data.connected=false`；这是需要登录的状态。
+- 读取或存储失败时，从 stderr 的 `ok=false` 信封读取 `error.code` 与指引。状态检查不联网、不刷新或写入凭据。
+
+CLI 默认推荐 OAuth。首次登录或当前 OAuth 失效时使用：
+
+```bash
+hithink-finance auth login --method oauth
+```
+
+在用户可见的浏览器中完成授权。Agent 或宿主负责打开链接时使用：
+
+```bash
+hithink-finance auth login --method oauth --background --no-browser
+```
+
+该命令在后台回调任务就绪后输出授权 URL；由用户或宿主打开一次，再轮询 `auth status` 等待完成。授权 URL 只用于本次登录，不保存到日志、文档或 Git。
+
+用户明确选择 API Key 时，先复用环境变量或用户级凭据文件；人工终端使用 `auth login --method api-key` 隐藏输入，Agent 通过执行器的标准输入传入 Key。创建与持久配置见 [API Key 指引](api-key-onboarding.md)，通过 stdin 登录：
+
+```bash
+hithink-finance auth login --method api-key --api-key-stdin
+```
+
+CLI 使用同一系统用户、同一服务环境下的共享认证文件。成功登录会保存并启用新凭据；后续调用复用当前有效凭据。
+
+## 4. Skills 同步与宿主发现
+
+全局 npm 安装默认把一个 `hithink-finance-cli` Skill 链接到用户的以下位置：
+
+| 入口 | Skills 根目录 |
+| --- | --- |
+| 通用目录 | `~/.agents/skills/` |
+| WorkBuddy | `~/.workbuddy/skills/` |
+
+领域路由放在该 Skill 的主文件，详细命令按需读取 references。其他 Agent 不会因被检测到而自动获得专用目录；用户或执行安装的 Agent 可以显式绑定。绑定会持久保存，CLI 升级继续更新。
+
+### Agent 自主安装后的操作
+
+Agent 为用户安装 CLI 后，应继续使用 CLI 将 Skill 同步到自己的实际发现目录，并检查结果。使用通用目录的宿主选择 `universal`；使用专用目录的宿主选择实际客户端标识，例如：
+
+```bash
+hithink-finance skills sync --agent universal --format json
+hithink-finance skills sync --agent claude-code --format json
+hithink-finance skills sync --agent dsh --format json
+```
+
+这些示例按当前宿主选择一条执行。自定义目录使用：
+
+```bash
+hithink-finance skills sync --agent <实际Agent标识> --directory <absolute-path> --format json
+hithink-finance skills status --format json
+```
+
+`--directory` 必须是当前宿主实际读取的绝对路径，并且只配合一个具体 Agent。支持标识可从 `skills sync --help` 获取。DSH 默认使用 `$DSH_HOME/skills`，缺省为 `~/.dsh/skills`。显式绑定会追加并保留已有授权目标，后续升级只更新默认位置和已绑定目标。
+
+核对 `strategy`、`content` 和当前实际目录对应的 `targets`。`ready` 表示文件、内容和链接验证通过；客户端可能仍需刷新或新建会话。宿主不能确定发现目录时，报告尚未完成绑定验证，不把 npm 安装成功当作接入成功。
+
+### 修复、迁移和移除
+
+npm 使用 `--ignore-scripts` 时，在安装后运行：
+
+```bash
+hithink-finance skills sync --repair --format json
+```
+
+首次从旧版多 Skill 升级时，CLI 清理可验证归属的旧托管内容，建立两个默认入口，并提示重新绑定其他 Agent。用户修改过的副本和未知同名目录保留并报告冲突，处理后再次同步完成剩余迁移。该迁移只执行一次。
+
+```bash
+hithink-finance skills remove --agent workbuddy --format json
+hithink-finance skills remove --format json
+```
+
+单目标移除会保存排除状态；全部移除会禁用自动安装。升级保留这些选择，用户显式同步时才重新启用。新安装采用目录链接：Windows 为 junction，其他平台为 symlink。冲突、权限或发现问题按 `skills status` 处理，保留用户自建内容。
+
+宿主暂时无法刷新时，可从 `canonical/hithink-finance-cli/SKILL.md` 读取主入口，按其中路由读取目标 reference。
+
+## 5. 首次接入验证
+
+```bash
+hithink-finance doctor --format json
+hithink-finance auth status --format json
+hithink-finance symbol search --q 600519 --limit 1 --format json
+```
+
+`doctor` 和本地登录状态检查完成后，再用一个有界真实请求验证当前凭据。只有业务命令退出码 0、信封 `ok=true` 且返回真实结果，才说明远端访问已验证；本地状态、帮助或文件出现不能代替业务验收。
+
+报告实际安装版本、认证方式、当前 Agent 的 Skill 文件状态和有界请求结果。后续业务读取 `hithink-finance-cli` 主入口，常见问题直接进入命令文档，领域说明按需读取。通用执行前提集中在主入口；单条与对应批量能力合页并优先推荐批量，命令页提供具体结果契约入口。

@@ -114,3 +114,9 @@ test_board.kicad_prl
 /page_2_fixed.png
 /test_font.*
 /export_workbuddy_chat_*.py
+
+android/
+rust/
+pandoc/
+tmp_cad_stage/
+/skills/agent-mail-delivery/contacts.json

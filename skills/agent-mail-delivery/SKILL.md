@@ -109,7 +109,7 @@ python send_mail.py --to your-address@example.com --subject "日报" --body "见
 - **外部发信是敏感操作**：务必在用户明确授权后再发送；批量 / 自动化发送前确认收件人无误。
 - **凭证隔离**：SMTP 用「邮箱授权码」而非登录密码；不要写进聊天、不要提交版本库
   （用 `config.example.json` + 本地 `config.json`，后者加入 `.gitignore`）。
-- **收件人固定**：自动化场景把收件人写死为受信地址（如 `your-address@example.com`），避免误发外部。
+- **收件人固定 / 联系人绑定**：常用联系人可保存在同目录本地 `contacts.json` 中（参考 `contacts.example.json` 配置姓名/别名到邮箱的映射，切勿将真实联系人隐私提交到公开版本库）。使用 `send_mail.py --to <联系人名>` 会自动解析为对应邮箱。
 - **附件体积**：单邮件建议 ≤ 20MB；超大文件改用网盘链接，邮件里贴地址。
 
 ---

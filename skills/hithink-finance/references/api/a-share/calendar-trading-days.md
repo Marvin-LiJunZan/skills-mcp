@@ -1,9 +1,9 @@
 # 交易日历
 
-[业务导航](README.md)
+[业务导航](../meta/README.md)
 
 交易日历模块，提供 A 股近一年交易日序列。
-返回统一响应信封 `ApiResponse`，业务错误经 `code` 字段表达，HTTP 状态码恒为 200。
+返回统一响应信封 `ApiResponse`，业务错误经 `code` 字段表达，账户秒限额或日限额触发时返回 HTTP 429，请按 `message` 提示调整请求。
 
 - 信封 `data.timestamp` 为毫秒级 Unix 时间戳；`item` 内同时返回毫秒戳 `date_ms` 与可读日期 `date`（`yyyyMMdd`），时区按 `Asia/Shanghai`。
 
@@ -36,18 +36,18 @@ curl 'https://fuyao.aicubes.cn/api/a-share/calendar/trading-days' \
   "message": "success",
   "request_id": "a1b2c3d4e5f6789012345678abcdef01",
   "data": {
-    "timestamp": 1748102400000,
+    "timestamp": 1748275200000,
     "item": [
       {
-        "date_ms": 1716566400000,
-        "date": "20250525"
+        "date_ms": 1747929600000,
+        "date": "20250523"
       },
       {
-        "date_ms": 1716652800000,
+        "date_ms": 1748188800000,
         "date": "20250526"
       },
       {
-        "date_ms": 1716739200000,
+        "date_ms": 1748275200000,
         "date": "20250527"
       }
     ]

@@ -31,6 +31,7 @@ from email.mime.application import MIMEApplication
 from email.mime.image import MIMEImage
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from email.utils import formatdate, make_msgid
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -45,6 +46,29 @@ def load_config():
             print(f"警告：config.json 解析失败，忽略（{e}）")
             return {}
     return {}
+
+
+def resolve_recipients(raw_list):
+    """Resolve contact names/aliases from contacts.json to email addresses."""
+    p = HERE / "contacts.json"
+    lookup = {}
+    if p.exists():
+        try:
+            contacts = json.loads(p.read_text(encoding="utf-8")).get("contacts", {})
+            for name, info in contacts.items():
+                email = info.get("email") if isinstance(info, dict) else str(info)
+                if not email:
+                    continue
+                lookup[name.strip().lower()] = email
+                for alias in (info.get("aliases", []) if isinstance(info, dict) else []):
+                    lookup[str(alias).strip().lower()] = email
+        except Exception:
+            pass
+    resolved = []
+    for item in raw_list:
+        key = str(item).strip().lower()
+        resolved.append(lookup.get(key, item))
+    return resolved
 
 
 def auto_zip_code_files(file_list):
@@ -92,6 +116,9 @@ def send(to, subject, body, files, host, port, user, pwd,
     targets = to if isinstance(to, (list, tuple)) else [to]
     m["To"] = ", ".join(targets)
     m["Subject"] = subject
+    m["Date"] = formatdate(localtime=True)
+    domain = user.split("@")[1] if "@" in user else "qq.com"
+    m["Message-ID"] = make_msgid(domain=domain)
     m.attach(MIMEText(body, "html" if html else "plain", "utf-8"))
 
     sent_files = 0
@@ -104,9 +131,10 @@ def send(to, subject, body, files, host, port, user, pwd,
         data = p.read_bytes()
         if ctype and ctype.startswith("image/"):
             part = MIMEImage(data, _subtype=ctype.split("/")[-1])
+            part.add_header("Content-Disposition", "attachment", filename=p.name)
         else:
-            part = MIMEApplication(data, Name=p.name)
-            part["Content-Disposition"] = f'attachment; filename="{p.name}"'
+            part = MIMEApplication(data)
+            part.add_header("Content-Disposition", "attachment", filename=p.name)
         m.attach(part)
         sent_files += 1
 
@@ -185,8 +213,9 @@ def main():
     use_tls = args.tls or cfg.get("use_tls", False)
 
     processed_files = auto_zip_code_files(args.files)
+    recipients = resolve_recipients(args.to)
 
-    send(args.to, args.subject, args.body, processed_files,
+    send(recipients, args.subject, args.body, processed_files,
          host, port, user, pwd, use_ssl, use_tls, args.html)
 
 

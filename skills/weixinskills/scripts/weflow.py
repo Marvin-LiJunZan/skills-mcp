@@ -8,6 +8,7 @@ import re
 import sys
 import tempfile
 import time
+import uuid
 from pathlib import Path
 
 import requests
@@ -19,7 +20,7 @@ ERRORS = {
     'AUTHORIZATION_REVOKED': 'WeFlow 授权已撤销或过期，请重新连接。',
     'APPLICATION_LOCKED': '请先解锁 WeFlow。',
     'ACCOUNT_NOT_ACTIVE': '请在 WeFlow 选中创建授权时的账号。',
-    'ACCOUNT_CONTEXT_CHANGED': 'WeFlow 当前账号发生变化，请核对账号后重试。',
+    'ACCOUNT_CONTEXT_CHANGED': 'WeFlow 暂时无法确认当前授权上下文（ACCOUNT_CONTEXT_CHANGED），请稍后重试。',
     'TIME_RANGE_DENIED': '查询时间超出授权范围，请核对应用的消息起止时间。',
     'SCOPE_DENIED': '查询超出了应用的授权范围。',
     'RATE_LIMITED': 'WeFlow 请求频率受限，请稍后重试。',
@@ -28,6 +29,14 @@ ERRORS = {
     'BACKEND_UNAVAILABLE': '请先确认 WeFlow 本身能查看该账号的聊天记录。',
 }
 NOT_CONFIGURED = '本机尚未连接，请在 WeFlow 的「数据集成」开启服务并运行「连接微信数据源.cmd」。'
+
+
+class AccountContextUnavailable(ValueError):
+    """The integration could not confirm its context. This does not identify a user action."""
+    code = 'ACCOUNT_CONTEXT_CHANGED'
+
+    def __init__(self):
+        super().__init__(ERRORS[self.code])
 
 
 def config_path():
@@ -132,6 +141,8 @@ class Lite:
                 return True
             raise ValueError('该端口未返回预期的 WeFlow 授权提示，已停止连接。')
         if r.status_code != 200 or error:
+            if code == AccountContextUnavailable.code:
+                raise AccountContextUnavailable()
             raise ValueError(ERRORS.get(str(code), f'WeFlow 查询失败（HTTP {r.status_code}）。'))
         return data
 
@@ -139,15 +150,31 @@ class Lite:
         return self._request(probe=True)
 
     def check(self):
+        # Only repeat the read-only capabilities check on this same authorized client.
+        # Never replay a query page, an export or a different permission failure here.
+        for delay in (2, 5):
+            try:
+                return self._check_once()
+            except AccountContextUnavailable:
+                time.sleep(delay)
+        return self._check_once()
+
+    def _check_once(self):
         data = self._request()
         if data.get('version') != '1' or not isinstance(data.get('capabilities'), list):
             raise ValueError('WeFlow 数据集成接口版本不匹配。')
         caps = {x.get('operation'): x for x in data['capabilities'] if isinstance(x, dict)}
+        context_pending = False
         for op in ACTIONS:
             if op not in caps:
                 raise ValueError('请给应用同时授权「会话列表（不含消息预览）」和「消息分页」。')
             if caps[op].get('available') is not True:
+                if caps[op].get('reason') == AccountContextUnavailable.code:
+                    context_pending = True
+                    continue
                 raise ValueError(ERRORS.get(str(caps[op].get('reason')), 'WeFlow 暂时无法读取会话或消息。'))
+        if context_pending:
+            raise AccountContextUnavailable()
         return True
 
     def pages(self, operation, args):
@@ -255,6 +282,78 @@ class Lite:
                 raise ValueError('该时段的消息超出查询上限，无法确认最新记录。请缩短时间范围或提高查询上限。')
             more = more or upper > 0
         return dict(talker=chat, messages=rows, hasMore=more)
+
+
+    def export_media(self, chat, start_ms, end_ms, kinds, folder, wait=240):
+        """Fetch original attachments through WeFlow's own background export (POST /v1/tasks).
+
+        The paging API never carries files. The export task writes them into a WeFlow-owned
+        folder and serves them back over the same authorized port, so nothing outside this
+        conversation and time window is read. Returns {message_id: [Path, ...]} and notes.
+        """
+        kinds = sorted(set(kinds) & {'image', 'video', 'voice', 'file'})
+        if not kinds:
+            return {}, []
+        args = dict(conversationIds=[chat], format='json', media=kinds,
+                    startTimeUnixMs=max(1, int(start_ms)), endTimeUnixMs=int(end_ms))
+        body = {'operation': 'exports.start', 'input': args, 'idempotencyKey': str(uuid.uuid4())}
+        try:
+            r = self.session.post(self.base + 'tasks', json=body, allow_redirects=False, timeout=(2, 30))
+            task = r.json()
+        except (requests.RequestException, ValueError):
+            return {}, ['WeFlow 后台导出未响应，附件原件未取得']
+        if r.status_code != 202 or not isinstance(task, dict) or not task.get('id'):
+            code = (task.get('error') or {}).get('code') if isinstance(task, dict) else ''
+            return {}, [f'WeFlow 后台导出被拒绝（{code or r.status_code}），请在「数据集成」为应用勾选「后台聊天导出」']
+        tid = str(task['id'])
+        if not re.fullmatch(r'[0-9a-f-]{36}', tid):
+            return {}, ['WeFlow 返回了异常任务编号']
+        deadline = time.time() + wait
+        while True:
+            state = self.session.get(self.base + f'tasks/{tid}', timeout=(2, 20)).json().get('state')
+            if state in ('completed', 'partial'):
+                break
+            if state not in ('queued', 'running') or time.time() > deadline:
+                return {}, [f'WeFlow 后台导出未完成（{state or "超时"}），附件原件未取得']
+            time.sleep(1.5)
+        result = self.session.get(self.base + f'tasks/{tid}/result', timeout=(2, 30)).json()
+        listed = {f['name']: f for f in result.get('files', []) if isinstance(f, dict)}
+        manifest = next((f for n, f in listed.items() if n.endswith('/media-manifest.json')), None)
+        if not manifest:
+            return {}, ['WeFlow 导出结果缺少媒体清单']
+
+        def fetch(entry):
+            name = entry['name']
+            if '..' in name.split('/') or '\\' in name or not re.fullmatch(r'[0-9a-f]{64}', entry['id']):
+                raise ValueError('导出文件路径异常')
+            path = folder / 'weflow-export' / Path(*name.split('/'))
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with self.session.get(self.base + f"tasks/{tid}/files/{entry['id']}", stream=True,
+                                  allow_redirects=False, timeout=(3, 60)) as resp:
+                if resp.status_code != 200:
+                    raise ValueError('导出文件不可用')
+                with path.open('wb') as out:
+                    for chunk in resp.iter_content(131072):
+                        out.write(chunk)
+            if path.stat().st_size != entry['size']:
+                raise ValueError('导出文件大小不符')
+            return path
+
+        notes = []
+        items = json.loads(fetch(manifest).read_text(encoding='utf-8')).get('items', [])
+        prefix = manifest['name'].rsplit('/', 1)[0] + '/'
+        found = {}
+        for it in items:
+            rel = str(it.get('relative_path') or '')
+            entry = listed.get(prefix + rel)
+            if it.get('status') != 'included' or not entry:
+                notes.append(f"消息 {it.get('message_id', '')[:12]} 的{it.get('media_kind', '附件')}导出失败 · {it.get('error_code') or '无文件'}")
+                continue
+            try:
+                found.setdefault(str(it.get('message_id')), []).append(fetch(entry))
+            except (ValueError, OSError, requests.RequestException):
+                notes.append(f'{rel} 下载失败')
+        return found, notes
 
 
 def normalize(item):

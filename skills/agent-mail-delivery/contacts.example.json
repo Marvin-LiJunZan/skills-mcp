@@ -1,0 +1,12 @@
+{
+  "contacts": {
+    "Alice": {
+      "email": "alice@example.com",
+      "aliases": ["alice", "组长"]
+    },
+    "Bob": {
+      "email": "bob@example.com",
+      "aliases": ["bob"]
+    }
+  }
+}
